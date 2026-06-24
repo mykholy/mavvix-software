@@ -18,7 +18,7 @@ export default async function FAQPage({ params }: { params: LocaleParams }) {
 
   return (
     <>
-      <PageIntro title={dict.pages.faqTitle} text={dict.pages.faqText} eyebrow="FAQ" />
+      <PageIntro title={dict.pages.faqTitle} text={dict.pages.faqText} eyebrow={dict.pages.eyebrows.faq} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <FAQAccordion locale={locale} />

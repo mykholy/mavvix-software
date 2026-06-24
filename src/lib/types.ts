@@ -7,7 +7,7 @@ export type Localized<T = string> = Record<Locale, T>;
 export type WhatsAppIntent =
   | "general"
   | "social"
-  | "easyorders"
+  | "store"
   | "software"
   | "addons"
   | "contact";
@@ -17,7 +17,7 @@ export type SeoKey =
   | "about"
   | "services"
   | "softwareDevelopment"
-  | "ecommerceEasyorders"
+  | "ecommerceStores"
   | "socialMedia"
   | "whatsappAutomation"
   | "packages"
@@ -79,7 +79,7 @@ export type ComparisonRow = {
 };
 
 export type PackageGroup = {
-  id: "social" | "easyorders" | "software";
+  id: "social" | "stores" | "software";
   title: Localized;
   description: Localized;
   pricingNote?: Localized;

@@ -13,6 +13,8 @@ type FooterProps = {
 
 export function Footer({ locale }: FooterProps) {
   const dict = getDictionary(locale);
+  const brandName = locale === "ar" ? siteConfig.nameAr : siteConfig.name;
+  const brandDescriptor = locale === "ar" ? "أنظمة ومواقع ومتاجر" : "Systems + Websites + Stores";
 
   return (
     <footer className="border-t border-white/10 bg-[#05070d]">
@@ -23,8 +25,8 @@ export function Footer({ locale }: FooterProps) {
               M
             </span>
             <div>
-              <p className="font-bold text-white">Mavvix Software</p>
-              <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Software + Growth</p>
+              <p className="font-bold text-white">{brandName}</p>
+              <p className="text-xs font-semibold text-slate-500">{brandDescriptor}</p>
             </div>
           </div>
           <p className="max-w-sm text-sm leading-7 text-slate-400">{dict.footer.summary}</p>
@@ -50,15 +52,15 @@ export function Footer({ locale }: FooterProps) {
           <span className="footer-link">{siteConfig.email}</span>
           <span className="footer-link">{siteConfig.phone}</span>
           <a href={siteConfig.facebookUrl} className="footer-link" target="_blank" rel="noopener noreferrer">
-            Facebook
+            {locale === "ar" ? "فيسبوك" : "Facebook"}
           </a>
           <TrackedWhatsAppLink locale={locale} intent="general" source="footer" className="footer-link">
-            WhatsApp: {siteConfig.whatsappLabel}
+            {locale === "ar" ? "واتساب" : "WhatsApp"}: {siteConfig.whatsappLabel}
           </TrackedWhatsAppLink>
         </FooterColumn>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}
+        &copy; {new Date().getFullYear()} {brandName}. {dict.footer.rights}
       </div>
     </footer>
   );

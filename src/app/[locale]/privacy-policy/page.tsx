@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { legalContent } from "@/data/legal";
 import { seoEntries } from "@/data/seo";
 import { text } from "@/lib/i18n";
+import { getDictionary } from "@/data/dictionary";
 import { buildMetadata } from "@/lib/seo";
 import { LocaleParams, resolveLocale } from "@/lib/route";
 
@@ -15,10 +16,11 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function PrivacyPolicyPage({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params);
   const content = legalContent.privacy;
+  const dict = getDictionary(locale);
 
   return (
     <>
-      <PageIntro title={text(content.title, locale)} text={text(content.intro, locale)} eyebrow="Legal" />
+      <PageIntro title={text(content.title, locale)} text={text(content.intro, locale)} eyebrow={dict.pages.eyebrows.legal} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
           {content.sections.map((section) => (

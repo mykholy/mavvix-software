@@ -2,7 +2,7 @@ export const legalContent = {
   privacy: {
     title: { ar: "سياسة الخصوصية", en: "Privacy Policy" },
     intro: {
-      ar: "هذه الصفحة توضّح كيف تتعامل Mavvix Software مع بيانات التواصل التي يرسلها العملاء المحتملون عبر الموقع.",
+      ar: "هذه الصفحة توضح كيف تتعامل مافكس للبرمجيات مع بيانات التواصل التي يرسلها العملاء المحتملون عبر الموقع.",
       en: "This page explains how Mavvix Software handles contact details shared by potential clients through the website.",
     },
     sections: [
@@ -16,7 +16,7 @@ export const legalContent = {
       {
         title: { ar: "مشاركة البيانات", en: "Data sharing" },
         body: {
-          ar: "لا نبيع بيانات التواصل ولا نشاركها مع معلنين. قد نستخدم أدوات تشغيل داخلية لاستلام الطلبات ومتابعتها، ضمن الغرض نفسه فقط.",
+          ar: "لا نبيع بيانات التواصل ولا نشاركها مع معلنين. قد نستخدم أدوات تشغيل داخلية لاستلام الطلبات ومتابعتها ضمن الغرض نفسه فقط.",
           en: "We do not sell contact data or share it with advertisers. We may use internal operational tools to receive and follow up inquiries for the same purpose only.",
         },
       },
@@ -30,7 +30,7 @@ export const legalContent = {
       {
         title: { ar: "التتبع والتحليلات", en: "Tracking and analytics" },
         body: {
-          ar: "قد نستخدم أدوات مثل Google Analytics أو Facebook Pixel لقياس النقرات والتحويلات وتحسين تجربة الموقع، بدون بيع بياناتك.",
+          ar: "قد نستخدم أدوات مثل جوجل أناليتكس أو فيسبوك بكسل لقياس النقرات والتحويلات وتحسين تجربة الموقع، بدون بيع بياناتك.",
           en: "We may use tools like Google Analytics or Facebook Pixel to measure clicks and conversions and improve the website experience, without selling your data.",
         },
       },
@@ -39,14 +39,14 @@ export const legalContent = {
   terms: {
     title: { ar: "الشروط والأحكام", en: "Terms and Conditions" },
     intro: {
-      ar: "هذه الشروط توضّح الإطار العام للتعامل مع Mavvix Software قبل بدء أي مشروع أو باقة.",
+      ar: "هذه الشروط توضح الإطار العام للتعامل مع مافكس للبرمجيات قبل بدء أي مشروع أو باقة.",
       en: "These terms explain the general framework for working with Mavvix Software before starting any project or package.",
     },
     sections: [
       {
         title: { ar: "الأسعار والنطاق", en: "Pricing and scope" },
         body: {
-          ar: "الأسعار المعروضة تبدأ من وليست أسعاراً نهائية. السعر النهائي يعتمد على النطاق، عدد المنصات، حجم المحتوى، المتطلبات التقنية، واحتياجات التشغيل.",
+          ar: "الأسعار المعروضة تبدأ من وليست أسعارًا نهائية. السعر النهائي يعتمد على النطاق، عدد المنصات، حجم المحتوى، المتطلبات التقنية، واحتياجات التشغيل.",
           en: "Displayed prices are starts-from prices, not final fixed prices. Final pricing depends on scope, platforms, content volume, technical requirements, and operational needs.",
         },
       },
@@ -60,8 +60,8 @@ export const legalContent = {
       {
         title: { ar: "الرسوم الخارجية", en: "Third-party fees" },
         body: {
-          ar: "رسوم EasyOrders، الدومين، الاستضافة، بوابات الدفع، أدوات التتبع، أو أي خدمات خارجية ليست شاملة إلا إذا ذُكرت صراحة في العرض.",
-          en: "EasyOrders fees, domains, hosting, payment gateways, tracking tools, or external services are not included unless explicitly stated in the proposal.",
+          ar: "رسوم المنصات، الدومين، الاستضافة، بوابات الدفع، أدوات التتبع، أو أي خدمات خارجية ليست شاملة إلا إذا ذُكرت صراحة في العرض.",
+          en: "Platform fees, domains, hosting, payment gateways, tracking tools, or external services are not included unless explicitly stated in the proposal.",
         },
       },
       {

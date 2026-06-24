@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CTASection } from "@/components/CTASection";
 import { PageIntro } from "@/components/PageIntro";
 import { legalContent } from "@/data/legal";
+import { getDictionary } from "@/data/dictionary";
 import { seoEntries } from "@/data/seo";
 import { text } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -15,10 +16,11 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function TermsPage({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params);
   const content = legalContent.terms;
+  const dict = getDictionary(locale);
 
   return (
     <>
-      <PageIntro title={text(content.title, locale)} text={text(content.intro, locale)} eyebrow="Legal" />
+      <PageIntro title={text(content.title, locale)} text={text(content.intro, locale)} eyebrow={dict.pages.eyebrows.legal} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
           {content.sections.map((section) => (

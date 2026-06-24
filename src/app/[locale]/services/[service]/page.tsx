@@ -18,7 +18,7 @@ type ServicePageParams = Promise<{ locale: string; service: string }>;
 
 const serviceSeoKey: Record<string, SeoKey> = {
   "software-development": "softwareDevelopment",
-  "ecommerce-easyorders": "ecommerceEasyorders",
+  "ecommerce-stores": "ecommerceStores",
   "social-media": "socialMedia",
   "whatsapp-automation": "whatsappAutomation",
 };

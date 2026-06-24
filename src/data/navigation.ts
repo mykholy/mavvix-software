@@ -4,8 +4,8 @@ export const navItems: NavItem[] = [
   { href: "/", label: { ar: "الرئيسية", en: "Home" } },
   { href: "/services", label: { ar: "الخدمات", en: "Services" } },
   { href: "/packages", label: { ar: "الباقات", en: "Packages" } },
-  { href: "/portfolio", label: { ar: "الأعمال", en: "Portfolio" } },
-  { href: "/about", label: { ar: "عن Mavvix", en: "About" } },
+  { href: "/portfolio", label: { ar: "نماذج العمل", en: "Portfolio" } },
+  { href: "/about", label: { ar: "عن مافكس", en: "About" } },
   { href: "/contact", label: { ar: "تواصل", en: "Contact" } },
 ];
 

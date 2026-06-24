@@ -13,24 +13,39 @@ type ContactFormProps = {
 };
 
 type FormState = "idle" | "sending" | "success" | "error" | "whatsapp";
-
-const initialLead = {
-  name: "",
-  phone: "",
-  email: "",
-  businessType: "",
-  requestedService: "",
-  currentLink: "",
-  budget: "",
-  contentReady: "",
-  startTime: "",
-  description: "",
-  preferredContact: "WhatsApp",
+type LeadState = {
+  name: string;
+  phone: string;
+  email: string;
+  businessType: string;
+  requestedService: string;
+  currentLink: string;
+  budget: string;
+  contentReady: string;
+  startTime: string;
+  description: string;
+  preferredContact: string;
 };
+
+function createInitialLead(locale: Locale): LeadState {
+  return {
+    name: "",
+    phone: "",
+    email: "",
+    businessType: "",
+    requestedService: "",
+    currentLink: "",
+    budget: "",
+    contentReady: "",
+    startTime: "",
+    description: "",
+    preferredContact: locale === "ar" ? "واتساب" : "WhatsApp",
+  };
+}
 
 export function ContactForm({ locale }: ContactFormProps) {
   const dict = getDictionary(locale);
-  const [lead, setLead] = useState(initialLead);
+  const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale));
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
@@ -51,7 +66,7 @@ export function ContactForm({ locale }: ContactFormProps) {
 
     trackEvent("contact_form_submit", { locale, requestedService: lead.requestedService });
 
-    if (lead.preferredContact.toLowerCase() === "whatsapp") {
+    if (isWhatsAppPreference(lead.preferredContact)) {
       trackEvent("whatsapp_click", { locale, source: "contact_form_preferred_whatsapp", intent: "contact" });
       window.open(whatsappHref, "_blank", "noopener,noreferrer");
       setState("whatsapp");
@@ -73,7 +88,7 @@ export function ContactForm({ locale }: ContactFormProps) {
 
       trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
       setState("success");
-      setLead(initialLead);
+      setLead(createInitialLead(locale));
     } catch {
       trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
       setState("error");
@@ -187,18 +202,23 @@ function Select({
 }
 
 function updateLead(
-  setLead: React.Dispatch<React.SetStateAction<typeof initialLead>>,
-  field: keyof typeof initialLead,
+  setLead: React.Dispatch<React.SetStateAction<LeadState>>,
+  field: keyof LeadState,
   value: string,
 ) {
   setLead((current) => ({ ...current, [field]: value }));
 }
 
-function buildLeadMessage(locale: Locale, lead: typeof initialLead): string {
+function isWhatsAppPreference(value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  return normalized === "whatsapp" || normalized === "واتساب";
+}
+
+function buildLeadMessage(locale: Locale, lead: LeadState): string {
   const labels =
     locale === "ar"
       ? {
-          title: "مرحبًا Mavvix، أريد متابعة تفاصيل مشروع:",
+          title: "مرحبًا مافكس، أريد متابعة تفاصيل مشروع:",
           name: "الاسم",
           phone: "الهاتف",
           email: "الإيميل",

@@ -8,6 +8,7 @@ import { navItems } from "@/data/navigation";
 import { getDictionary } from "@/data/dictionary";
 import { localizePath, switchLocalePath, text } from "@/lib/i18n";
 import { Locale } from "@/lib/types";
+import { siteConfig } from "@/lib/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 
 type SiteHeaderProps = {
@@ -19,6 +20,8 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
   const pathname = usePathname();
   const dict = getDictionary(locale);
   const otherLocale = locale === "ar" ? "en" : "ar";
+  const brandName = locale === "ar" ? "مافكس" : "Mavvix";
+  const brandDescriptor = locale === "ar" ? "للبرمجيات" : "Software";
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-surface-primary/85 backdrop-blur-xl">
@@ -28,8 +31,11 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
             M
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-wide text-white">Mavvix</span>
-            <span className="text-[11px] uppercase tracking-[0.22em] text-slate-400">Software</span>
+            <span className="text-base font-bold tracking-wide text-white">{brandName}</span>
+            <span className={`text-[11px] text-slate-400 ${locale === "ar" ? "font-bold" : "uppercase tracking-[0.22em]"}`}>
+              {brandDescriptor}
+            </span>
+            <span className="sr-only">{locale === "ar" ? siteConfig.nameAr : siteConfig.name}</span>
           </span>
         </Link>
 

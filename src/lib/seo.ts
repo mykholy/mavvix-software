@@ -37,7 +37,7 @@ export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: "Mavvix Software premium software and digital growth website",
+          alt: "Mavvix Software premium web systems and digital growth website",
         },
       ],
     },

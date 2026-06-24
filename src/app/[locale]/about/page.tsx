@@ -20,7 +20,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
 
   return (
     <>
-      <PageIntro title={dict.pages.aboutTitle} text={dict.pages.aboutText} eyebrow="About Mavvix" />
+      <PageIntro title={dict.pages.aboutTitle} text={dict.pages.aboutText} eyebrow={dict.pages.eyebrows.about} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <SectionHeader

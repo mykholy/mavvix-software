@@ -19,7 +19,7 @@ export function FloatingWhatsAppButton({ locale }: FloatingWhatsAppButtonProps) 
     >
       <MessageCircle aria-hidden="true" className="size-5" />
       <span className="hidden sm:inline">{dict.common.talkWhatsapp}</span>
-      <span className="sm:hidden">WhatsApp</span>
+      <span className="sm:hidden">{locale === "ar" ? "واتساب" : "WhatsApp"}</span>
     </TrackedWhatsAppLink>
   );
 }

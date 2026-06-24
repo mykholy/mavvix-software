@@ -21,7 +21,7 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
 
   return (
     <>
-      <PageIntro title={dict.pages.contactTitle} text={dict.pages.contactText} eyebrow="Contact" />
+      <PageIntro title={dict.pages.contactTitle} text={dict.pages.contactText} eyebrow={dict.pages.eyebrows.contact} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <ContactForm locale={locale} />
@@ -31,7 +31,7 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
                 {siteConfig.whatsappLabel}
               </TrackedWhatsAppLink>
             </ContactBox>
-            <ContactBox title="Facebook" icon={<span className="text-base font-black" aria-hidden="true">f</span>}>
+            <ContactBox title={locale === "ar" ? "فيسبوك" : "Facebook"} icon={<span className="text-base font-black" aria-hidden="true">f</span>}>
               <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 hover:text-white">
                 {siteConfig.facebookUrl}
               </a>

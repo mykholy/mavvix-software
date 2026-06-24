@@ -18,7 +18,7 @@ export default async function PortfolioPage({ params }: { params: LocaleParams }
 
   return (
     <>
-      <PageIntro title={dict.pages.portfolioTitle} text={dict.pages.portfolioText} eyebrow="Portfolio" />
+      <PageIntro title={dict.pages.portfolioTitle} text={dict.pages.portfolioText} eyebrow={dict.pages.eyebrows.portfolio} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioFilter locale={locale} />
