@@ -21,7 +21,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
   const otherLocale = locale === "ar" ? "en" : "ar";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070b12]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-surface-primary/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href={localizePath(locale, "/")} className="group flex items-center gap-3">
           <span className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 text-sm font-black text-white shadow-[0_0_40px_rgba(37,99,235,0.35)]">
@@ -73,6 +73,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
           type="button"
           className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
           aria-label={dict.header.menu}
+          aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
         >
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -80,7 +81,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
       </div>
 
       {isOpen ? (
-        <div className="border-t border-white/10 bg-[#070b12] px-4 py-4 lg:hidden">
+        <div className="border-t border-white/10 bg-surface-primary px-4 py-4 lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-2" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link

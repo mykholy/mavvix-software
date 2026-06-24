@@ -8,7 +8,7 @@ export const dictionary = {
       viewPackages: "شاهد الباقات",
       learnMore: "اعرف المزيد",
       viewDetails: "شاهد التفاصيل",
-      askPricing: "Ask for pricing",
+      askPricing: "اسأل عن السعر",
       mostPopular: "الأكثر طلبًا",
       included: "يشمل",
       excluded: "لا يشمل",
@@ -21,6 +21,11 @@ export const dictionary = {
       solution: "الحل",
       result: "النتيجة",
       projectModels: "نماذج أعمال قابلة للتخصيص",
+      viewAllModels: "شاهد كل النماذج",
+      phone: "الهاتف",
+      email: "البريد الإلكتروني",
+      submissionError: "تعذر الإرسال حالياً. يمكنك التواصل معنا مباشرة على واتساب.",
+      comparisonItem: "المعيار",
     },
     header: {
       menu: "القائمة",
@@ -68,7 +73,21 @@ export const dictionary = {
       ctaText:
         "احكي لنا عن الخدمة، وسنرد عليك بخطوة عملية: باقة مناسبة أو Scope واضح.",
     },
+    hero: {
+      growthOs: "Mavvix Growth OS",
+      growthOsSubtitle: "موقع • متجر • سوشيال • واتساب",
+      liveScope: "نطاق مباشر",
+      conversionPath: "مسار التحويل",
+      whatsappFirst: "واتساب أولاً",
+      features: [
+        ["01", "مصدر العملاء", "واتساب + تتبع النماذج"],
+        ["02", "وضوح العرض", "باقات وإضافات"],
+        ["03", "رحلة الطلب", "تصميم Mobile-first"],
+        ["04", "القياس", "أحداث التحويل"],
+      ],
+    },
     before: {
+      eyebrow: "وضوح النطاق",
       title: "قبل ما نبدأ",
       text:
         "نوضح الأساسيات قبل التنفيذ حتى يكون القرار واضحاً والنطاق متفقاً عليه من البداية.",
@@ -82,6 +101,17 @@ export const dictionary = {
       aboutTitle: "Mavvix Software: فريق يبني التكنولوجيا حول هدف البيزنس",
       aboutText:
         "نمزج البرمجة، تجربة المستخدم، المحتوى، وتتبع التحويلات حتى لا يتحول المشروع إلى واجهة جميلة بلا أثر. نشتغل مع الشركات والمتاجر والخدمات التي تريد حضوراً رقمياً منظماً وقابلاً للنمو.",
+      aboutTeamTitle: "نشتغل كفريق يفهم التنفيذ والقرار التجاري",
+      aboutTeamText:
+        "الهدف ليس تسليم ملف أو صفحة فقط. الهدف أن يعرف العميل ماذا يبيع، كيف يظهر، كيف يستقبل lead، وكيف يقيس الخطوة التالية.",
+      aboutCapabilities: [
+        "تفكير برمجي",
+        "تدفق تجربة المستخدم",
+        "كتابة تسويقية",
+        "أزرار جاهزة للتتبع",
+        "باقات واضحة",
+        "نطاق قبل التنفيذ",
+      ],
       servicesTitle: "خدمات Mavvix",
       servicesText:
         "اختر الخدمة الأقرب لاحتياجك. إذا كان المشروع غير واضح بعد، نبدأ بتحليل بسيط قبل العرض.",
@@ -100,6 +130,13 @@ export const dictionary = {
       contactText:
         "املأ النموذج أو تحدث معنا مباشرة على واتساب. سنرد عليك بخطوة واضحة لا برسالة عامة.",
     },
+    serviceDetail: {
+      suitedFor: "مناسبة لـ",
+      whatIncluded: "ماذا تشمل الخدمة؟",
+      technologiesTitle: "تقنيات نستخدمها عند الحاجة",
+      technologiesText: "نذكر التقنية عندما تخدم المشروع، وليس كقائمة بلا سياق.",
+      importantNotes: "ملاحظات مهمة",
+    },
     packages: {
       pricingNoteLabel: "ملاحظة الأسعار",
       comparison: "مقارنة سريعة",
@@ -109,7 +146,7 @@ export const dictionary = {
       timelineNote: "المواعيد تبدأ بعد استلام المواد المطلوبة وتأكيد نطاق العمل.",
     },
     portfolio: {
-      label: "Project Models / Selected Work Samples",
+      label: "نماذج مشاريع / أمثلة أعمال مختارة",
       honestNote:
         "لا نعرض هذه البطاقات كأعمال منتهية أو نتائج حقيقية. هي Templates قابلة للتعديل حتى يتم استبدالها بدراسات حالة فعلية.",
     },
@@ -161,6 +198,11 @@ export const dictionary = {
       solution: "Solution",
       result: "Result",
       projectModels: "Editable case study templates",
+      viewAllModels: "View all models",
+      phone: "Phone",
+      email: "Email",
+      submissionError: "Submission failed. You can reach us directly on WhatsApp.",
+      comparisonItem: "Item",
     },
     header: {
       menu: "Menu",
@@ -208,13 +250,27 @@ export const dictionary = {
       ctaText:
         "Tell us about the service and we will reply with a practical next step: the right package or a clear scope.",
     },
+    hero: {
+      growthOs: "Mavvix Growth OS",
+      growthOsSubtitle: "Website • Store • Social • WhatsApp",
+      liveScope: "Live scope",
+      conversionPath: "Conversion path",
+      whatsappFirst: "WhatsApp first",
+      features: [
+        ["01", "Lead source", "WhatsApp + form tracking"],
+        ["02", "Offer clarity", "Packages and add-ons"],
+        ["03", "Order journey", "Mobile-first flow"],
+        ["04", "Measurement", "Conversion events"],
+      ],
+    },
     before: {
+      eyebrow: "Scope clarity",
       title: "Before We Start",
       text:
         "We clarify the essentials before execution so the decision is clear and the scope is agreed from the beginning.",
     },
     dontPromise: {
-      title: "What We Don’t Promise",
+      title: "What We Don't Promise",
       text:
         "Trust starts with clarity. That is why we define work boundaries and result expectations before execution.",
     },
@@ -222,6 +278,17 @@ export const dictionary = {
       aboutTitle: "Mavvix Software: a team that builds technology around business goals",
       aboutText:
         "We combine software, UX, content, and conversion tracking so the project does not become a pretty interface with no impact. We work with companies, stores, and service businesses that need organized, scalable digital presence.",
+      aboutTeamTitle: "We work like a team that understands execution and business decisions",
+      aboutTeamText:
+        "The goal is not to hand off a file or a page only. The goal is to clarify what the client sells, how they appear, how they receive a lead, and how the next step is measured.",
+      aboutCapabilities: [
+        "Software thinking",
+        "UX flow",
+        "Commercial copy",
+        "Tracking-ready CTAs",
+        "Clear packages",
+        "Scope before execution",
+      ],
       servicesTitle: "Mavvix services",
       servicesText:
         "Choose the service closest to your need. If the project is not clear yet, we start with simple analysis before the proposal.",
@@ -239,6 +306,13 @@ export const dictionary = {
       contactTitle: "Tell us about your project",
       contactText:
         "Fill the form or talk to us directly on WhatsApp. We will reply with a clear next step, not a generic message.",
+    },
+    serviceDetail: {
+      suitedFor: "Best suited for",
+      whatIncluded: "What is included?",
+      technologiesTitle: "Technologies used when needed",
+      technologiesText: "We mention technology when it serves the project, not as a noisy list without context.",
+      importantNotes: "Important notes",
     },
     packages: {
       pricingNoteLabel: "Pricing note",

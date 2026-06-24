@@ -6,7 +6,7 @@ type PageIntroProps = {
 
 export function PageIntro({ eyebrow, title, text }: PageIntroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#070b12] py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-surface-primary py-16 sm:py-20">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(37,99,235,0.22),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(20,184,166,0.14),transparent_24%)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {eyebrow ? (

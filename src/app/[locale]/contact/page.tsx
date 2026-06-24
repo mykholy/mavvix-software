@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
   return (
     <>
       <PageIntro title={dict.pages.contactTitle} text={dict.pages.contactText} eyebrow="Contact" />
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <ContactForm locale={locale} />
           <aside className="space-y-4">
@@ -36,10 +36,10 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
                 {siteConfig.facebookUrl}
               </a>
             </ContactBox>
-            <ContactBox title={locale === "ar" ? "الهاتف" : "Phone"} icon={<Phone className="size-5" aria-hidden="true" />}>
+            <ContactBox title={dict.common.phone} icon={<Phone className="size-5" aria-hidden="true" />}>
               <span className="font-bold text-white">{siteConfig.phone}</span>
             </ContactBox>
-            <ContactBox title={locale === "ar" ? "البريد الإلكتروني" : "Email"} icon={<Mail className="size-5" aria-hidden="true" />}>
+            <ContactBox title={dict.common.email} icon={<Mail className="size-5" aria-hidden="true" />}>
               <span className="font-bold text-white">{siteConfig.email}</span>
             </ContactBox>
           </aside>

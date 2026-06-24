@@ -28,7 +28,7 @@ export function PackageCard({ plan, locale }: PackageCardProps) {
       <h3 className="pe-24 text-xl font-black text-white">{text(plan.title, locale)}</h3>
       <p className="mt-3 text-sm leading-7 text-slate-300">{text(plan.description, locale)}</p>
       <p className="mt-5 text-2xl font-black text-white">{text(plan.price, locale)}</p>
-      <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-[#070b12]/60 px-3 py-2 text-sm text-slate-200">
+      <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-surface-primary/60 px-3 py-2 text-sm text-slate-200">
         <Clock3 aria-hidden="true" className="size-4 text-teal-300" />
         {text(plan.timeline, locale)}
       </div>
