@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
@@ -21,11 +21,6 @@ const arabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 type LocaleLayoutProps = {
@@ -65,8 +60,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   };
 
   return (
-    <html lang={locale} dir={direction} className={`${inter.variable} ${arabic.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh bg-[#070b12] text-slate-50 antialiased">
+    <html lang={locale} dir={direction} className={`${inter.variable} ${arabic.variable}`}>
+      <body className="min-h-dvh bg-surface-primary text-slate-50 antialiased">
         <Script
           id="mavvix-organization-schema"
           type="application/ld+json"

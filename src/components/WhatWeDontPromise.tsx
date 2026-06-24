@@ -11,7 +11,7 @@ export function WhatWeDontPromise({ locale }: WhatWeDontPromiseProps) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="section-pad bg-[#070b12]">
+    <section className="section-pad bg-surface-primary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={dict.dontPromise.title} text={dict.dontPromise.text} />
         <div className="mt-8 grid gap-3 md:grid-cols-2">

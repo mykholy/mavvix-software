@@ -58,7 +58,7 @@ export function Footer({ locale }: FooterProps) {
         </FooterColumn>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}
+        &copy; {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}
       </div>
     </footer>
   );

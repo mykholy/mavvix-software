@@ -21,27 +21,16 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
   return (
     <>
       <PageIntro title={dict.pages.aboutTitle} text={dict.pages.aboutText} eyebrow="About Mavvix" />
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <SectionHeader
-            title={locale === "ar" ? "نشتغل كفريق يفهم التنفيذ والقرار التجاري" : "We work like a team that understands execution and business decisions"}
-            text={
-              locale === "ar"
-                ? "الهدف ليس تسليم ملف أو صفحة فقط. الهدف أن يعرف العميل ماذا يبيع، كيف يظهر، كيف يستقبل lead، وكيف يقيس الخطوة التالية."
-                : "The goal is not to hand off a file or a page only. The goal is to clarify what the client sells, how they appear, how they receive a lead, and how the next step is measured."
-            }
+            title={dict.pages.aboutTeamTitle}
+            text={dict.pages.aboutTeamText}
           />
           <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { ar: "Software thinking", en: "Software thinking" },
-              { ar: "UX flow", en: "UX flow" },
-              { ar: "Commercial copy", en: "Commercial copy" },
-              { ar: "Tracking-ready CTAs", en: "Tracking-ready CTAs" },
-              { ar: "Clear packages", en: "Clear packages" },
-              { ar: "Scope before execution", en: "Scope before execution" },
-            ].map((item) => (
-              <div key={item.en} className="rounded-xl border border-white/10 bg-white/[0.045] p-5 text-lg font-bold text-white">
-                {item[locale]}
+            {dict.pages.aboutCapabilities.map((item) => (
+              <div key={item} className="rounded-xl border border-white/10 bg-white/[0.045] p-5 text-lg font-bold text-white">
+                {item}
               </div>
             ))}
           </div>

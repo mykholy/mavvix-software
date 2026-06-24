@@ -77,7 +77,7 @@ export function ContactForm({ locale }: ContactFormProps) {
     } catch {
       trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
       setState("error");
-      setError(locale === "ar" ? "تعذر الإرسال حالياً." : "Submission failed for now.");
+      setError(dict.common.submissionError);
     }
   }
 
@@ -86,16 +86,16 @@ export function ContactForm({ locale }: ContactFormProps) {
       <h2 className="text-2xl font-black text-white">{dict.contact.formTitle}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={dict.contact.name}>
-          <input className="form-field" value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
+          <input className="form-field" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
         </Field>
         <Field label={dict.contact.phone}>
-          <input className="form-field" value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
+          <input className="form-field" required value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
         </Field>
         <Field label={dict.contact.email}>
           <input className="form-field" type="email" value={lead.email} onChange={(event) => updateLead(setLead, "email", event.target.value)} />
         </Field>
         <Field label={dict.contact.businessType}>
-          <input className="form-field" value={lead.businessType} onChange={(event) => updateLead(setLead, "businessType", event.target.value)} />
+          <input className="form-field" required value={lead.businessType} onChange={(event) => updateLead(setLead, "businessType", event.target.value)} />
         </Field>
         <Field label={dict.contact.requestedService}>
           <Select value={lead.requestedService} options={dict.contact.options.service} onChange={(value) => updateLead(setLead, "requestedService", value)} />
@@ -119,6 +119,7 @@ export function ContactForm({ locale }: ContactFormProps) {
           <Field label={dict.contact.description}>
             <textarea
               className="form-field min-h-32 resize-y"
+              required
               value={lead.description}
               onChange={(event) => updateLead(setLead, "description", event.target.value)}
             />
@@ -172,7 +173,7 @@ function Select({
   onChange: (value: string) => void;
 }) {
   return (
-    <select className="form-field" value={value} onChange={(event) => onChange(event.target.value)}>
+    <select className="form-field" required value={value} onChange={(event) => onChange(event.target.value)}>
       <option value="" disabled>
         -
       </option>

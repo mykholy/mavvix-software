@@ -13,7 +13,7 @@ export function Hero({ locale }: HeroProps) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="relative overflow-hidden bg-[#070b12]">
+    <section className="relative overflow-hidden bg-surface-primary">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.28),transparent_34%),radial-gradient(circle_at_75%_15%,rgba(20,184,166,0.18),transparent_26%)]" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
       <div className="relative mx-auto grid min-h-[calc(100svh-72px)] max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
@@ -52,25 +52,20 @@ export function Hero({ locale }: HeroProps) {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative animate-fade-in-up">
           <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 shadow-[0_30px_100px_rgba(0,0,0,0.35)] backdrop-blur">
-            <div className="rounded-xl border border-white/10 bg-[#0b1220] p-4">
+            <div className="rounded-xl border border-white/10 bg-surface-deep p-4">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-white">Mavvix Growth OS</p>
-                  <p className="text-xs text-slate-500">Website • Store • Social • WhatsApp</p>
+                  <p className="text-sm font-semibold text-white">{dict.hero.growthOs}</p>
+                  <p className="text-xs text-slate-500">{dict.hero.growthOsSubtitle}</p>
                 </div>
                 <span className="rounded-full bg-teal-300/10 px-3 py-1 text-xs font-bold text-teal-200">
-                  Live scope
+                  {dict.hero.liveScope}
                 </span>
               </div>
               <div className="grid gap-3">
-                {[
-                  ["01", "Lead source", "WhatsApp + form tracking"],
-                  ["02", "Offer clarity", "Packages and add-ons"],
-                  ["03", "Order journey", "Mobile-first flow"],
-                  ["04", "Measurement", "Conversion events"],
-                ].map(([number, title, value]) => (
+                {dict.hero.features.map(([number, title, value]) => (
                   <div key={number} className="grid grid-cols-[auto_1fr] gap-3 rounded-lg border border-white/10 bg-white/[0.04] p-3">
                     <span className="flex size-9 items-center justify-center rounded-md bg-blue-500/15 text-xs font-black text-blue-200">
                       {number}
@@ -85,8 +80,8 @@ export function Hero({ locale }: HeroProps) {
             </div>
           </div>
           <div className="absolute -bottom-5 -right-2 hidden rounded-xl border border-white/10 bg-white p-4 text-slate-950 shadow-2xl sm:block rtl:-left-2 rtl:right-auto">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Conversion path</p>
-            <p className="mt-1 text-2xl font-black">WhatsApp first</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">{dict.hero.conversionPath}</p>
+            <p className="mt-1 text-2xl font-black">{dict.hero.whatsappFirst}</p>
           </div>
         </div>
       </div>

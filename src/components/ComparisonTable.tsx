@@ -18,11 +18,11 @@ export function ComparisonTable({ locale, plans, rows }: ComparisonTableProps) {
         <table className="min-w-[720px] w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 rounded-s-lg bg-[#101827] p-3 text-start font-black text-slate-200 rtl:left-auto rtl:right-0">
-                {locale === "ar" ? "المعيار" : "Item"}
+              <th className="sticky left-0 z-10 rounded-s-lg bg-surface-deep p-3 text-start font-black text-slate-200 rtl:left-auto rtl:right-0">
+                {dict.common.comparisonItem}
               </th>
               {plans.map((plan) => (
-                <th key={plan.id} className="bg-[#101827] p-3 text-start font-black text-white">
+                <th key={plan.id} className="bg-surface-deep p-3 text-start font-black text-white">
                   <span>{text(plan.title, locale)}</span>
                   {plan.isFeatured ? (
                     <span className="ms-2 rounded-full bg-teal-300 px-2 py-0.5 text-[10px] font-black text-slate-950">
@@ -36,7 +36,7 @@ export function ComparisonTable({ locale, plans, rows }: ComparisonTableProps) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.label.en} className="border-t border-white/10">
-                <td className="sticky left-0 z-10 bg-[#0b1220] p-3 font-bold text-slate-200 rtl:left-auto rtl:right-0">
+                <td className="sticky left-0 z-10 bg-surface-deep p-3 font-bold text-slate-200 rtl:left-auto rtl:right-0">
                   {text(row.label, locale)}
                 </td>
                 {plans.map((plan) => (

@@ -19,7 +19,7 @@ export default async function TermsPage({ params }: { params: LocaleParams }) {
   return (
     <>
       <PageIntro title={text(content.title, locale)} text={text(content.intro, locale)} eyebrow="Legal" />
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
           {content.sections.map((section) => (
             <article key={section.title.en} className="rounded-xl border border-white/10 bg-white/[0.045] p-5">

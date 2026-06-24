@@ -50,10 +50,10 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
   return (
     <>
       <PageIntro eyebrow={text(service.eyebrow, locale)} title={text(service.headline, locale)} text={text(service.body, locale)} />
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <SectionHeader title={locale === "ar" ? "مناسبة لـ" : "Best suited for"} />
+            <SectionHeader title={dict.serviceDetail.suitedFor} />
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {text(service.suitedFor, locale).map((item) => (
                 <div key={item} className="rounded-xl border border-white/10 bg-white/[0.045] p-4 text-sm font-bold text-slate-200">
@@ -63,7 +63,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
             </div>
           </div>
           <div>
-            <SectionHeader title={locale === "ar" ? "ماذا تشمل الخدمة؟" : "What is included?"} />
+            <SectionHeader title={dict.serviceDetail.whatIncluded} />
             <ul className="mt-6 space-y-3">
               {text(service.includes, locale).map((item) => (
                 <li key={item} className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.045] p-4 text-sm text-slate-200">
@@ -77,15 +77,11 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
       </section>
 
       {service.technologies ? (
-        <section className="section-pad bg-[#070b12]">
+        <section className="section-pad bg-surface-primary">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
-              title={locale === "ar" ? "تقنيات نستخدمها عند الحاجة" : "Technologies used when needed"}
-              text={
-                locale === "ar"
-                  ? "نذكر التقنية عندما تخدم المشروع، وليس كقائمة مزعجة بلا سياق."
-                  : "We mention technology when it serves the project, not as a noisy list without context."
-              }
+              title={dict.serviceDetail.technologiesTitle}
+              text={dict.serviceDetail.technologiesText}
             />
             <div className="mt-8 flex flex-wrap gap-3">
               {service.technologies.map((technology) => (
@@ -99,9 +95,9 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
       ) : null}
 
       {service.notes ? (
-        <section className="section-pad bg-[#070b12]">
+        <section className="section-pad bg-surface-primary">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeader title={locale === "ar" ? "ملاحظات مهمة" : "Important notes"} />
+            <SectionHeader title={dict.serviceDetail.importantNotes} />
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {text(service.notes, locale).map((note) => (
                 <div key={note} className="rounded-xl border border-teal-300/20 bg-teal-300/[0.06] p-5 text-sm leading-7 text-teal-50">
@@ -115,7 +111,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
 
       <BeforeWeStart locale={locale} />
 
-      <section className="bg-[#070b12] pb-16">
+      <section className="bg-surface-primary pb-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
           <Link href={localizePath(locale, "/packages")} className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-4 text-sm font-bold text-white hover:bg-white/[0.06]">
             {dict.common.viewPackages}

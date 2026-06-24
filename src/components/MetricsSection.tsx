@@ -11,7 +11,7 @@ export function MetricsSection({ locale }: MetricsSectionProps) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="section-pad bg-[#070b12]">
+    <section className="section-pad bg-surface-primary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={dict.home.metricsTitle} text={dict.home.metricsText} align="center" />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

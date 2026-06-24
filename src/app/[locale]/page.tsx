@@ -18,7 +18,7 @@ import { packageGroups } from "@/data/packages";
 import { caseModels } from "@/data/portfolio";
 import { seoEntries } from "@/data/seo";
 import { services } from "@/data/services";
-import { localizePath, text } from "@/lib/i18n";
+import { localizePath } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { LocaleParams, resolveLocale } from "@/lib/route";
 
@@ -36,7 +36,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
     <>
       <Hero locale={locale} />
 
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={dict.home.servicesTitle} text={dict.home.servicesText} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,7 +47,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      <section className="section-pad bg-[#070b12]">
+      <section className="section-pad bg-surface-primary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
           <SectionHeader title={dict.home.whyTitle} text={dict.home.whyText} />
           <div className="grid gap-3 sm:grid-cols-2">
@@ -60,7 +60,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={dict.home.industriesTitle} align="center" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +73,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
 
       <MetricsSection locale={locale} />
 
-      <section className="section-pad bg-[#09101d]">
+      <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader title={dict.home.packagesTitle} text={dict.home.packagesText} />
@@ -90,7 +90,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
         </div>
       </section>
 
-      <section className="section-pad bg-[#070b12]">
+      <section className="section-pad bg-surface-primary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={dict.home.portfolioTitle} text={dict.home.portfolioText} />
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -99,7 +99,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
             ))}
           </div>
           <Link href={localizePath(locale, "/portfolio")} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">
-            {text({ ar: "شاهد كل النماذج", en: "View all models" }, locale)}
+            {dict.common.viewAllModels}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -108,7 +108,7 @@ export default async function HomePage({ params }: { params: LocaleParams }) {
       <WhatWeDontPromise locale={locale} />
       <BeforeWeStart locale={locale} />
 
-      <section className="section-pad bg-[#070b12]">
+      <section className="section-pad bg-surface-primary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={dict.home.processTitle} align="center" />
           <div className="mt-10">

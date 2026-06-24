@@ -16,7 +16,7 @@ export function CTASection({ locale, title, text, intent = "general" }: CTASecti
   const dict = getDictionary(locale);
 
   return (
-    <section className="section-pad bg-[#09101d]">
+    <section className="section-pad bg-surface-secondary">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-blue-500/20 via-white/[0.06] to-teal-400/15 p-7 sm:p-10">
           <h2 className="text-3xl font-black text-white sm:text-4xl">{title ?? dict.home.ctaTitle}</h2>
