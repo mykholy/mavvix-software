@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { CTASection } from "@/components/CTASection";
+import { FAQAccordion } from "@/components/FAQAccordion";
+import { PageIntro } from "@/components/PageIntro";
+import { getDictionary } from "@/data/dictionary";
+import { seoEntries } from "@/data/seo";
+import { buildMetadata } from "@/lib/seo";
+import { LocaleParams, resolveLocale } from "@/lib/route";
+
+export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
+  const locale = await resolveLocale(params);
+  return buildMetadata(locale, seoEntries.faq);
+}
+
+export default async function FAQPage({ params }: { params: LocaleParams }) {
+  const locale = await resolveLocale(params);
+  const dict = getDictionary(locale);
+
+  return (
+    <>
+      <PageIntro title={dict.pages.faqTitle} text={dict.pages.faqText} eyebrow="FAQ" />
+      <section className="section-pad bg-[#09101d]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <FAQAccordion locale={locale} />
+        </div>
+      </section>
+      <CTASection locale={locale} />
+    </>
+  );
+}

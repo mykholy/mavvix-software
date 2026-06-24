@@ -1,0 +1,73 @@
+import { CaseModel } from "@/lib/types";
+
+export const portfolioFilters = [
+  { id: "all", label: { ar: "الكل", en: "All" } },
+  { id: "websites", label: { ar: "مواقع", en: "Websites" } },
+  { id: "ecommerce", label: { ar: "متاجر", en: "E-commerce" } },
+  { id: "saas", label: { ar: "SaaS", en: "SaaS" } },
+  { id: "social", label: { ar: "سوشيال", en: "Social Media" } },
+  { id: "automation", label: { ar: "Automation", en: "Automation" } },
+] as const;
+
+export const caseModels: CaseModel[] = [
+  {
+    id: "fashion-store",
+    category: "ecommerce",
+    title: { ar: "E-commerce Fashion Store", en: "E-commerce Fashion Store" },
+    serviceType: { ar: "متجر إلكتروني", en: "E-commerce" },
+    problem: { ar: "منتجات كثيرة بدون ترتيب واضح أو رحلة طلب مريحة.", en: "Many products without clear structure or a comfortable order journey." },
+    solution: { ar: "تنظيم الأقسام، تحسين عرض المنتجات، وتجهيز واتساب والتتبع.", en: "Organize categories, improve product display, and prepare WhatsApp and tracking." },
+    result: { ar: "تم تحسين رحلة الطلب وتجهيز تجربة أوضح للإعلانات.", en: "The order journey is clearer and more ready for campaigns." },
+    servicesUsed: { ar: ["EasyOrders", "Tracking", "WhatsApp"], en: ["EasyOrders", "Tracking", "WhatsApp"] },
+  },
+  {
+    id: "clinic-booking",
+    category: "websites",
+    title: { ar: "Clinic Booking Website", en: "Clinic Booking Website" },
+    serviceType: { ar: "موقع حجوزات", en: "Booking website" },
+    problem: { ar: "الخدمات الطبية غير معروضة بطريقة تساعد المريض يختار ويتواصل.", en: "Medical services are not presented in a way that helps patients choose and contact." },
+    solution: { ar: "صفحات خدمات واضحة، CTA للحجز، ونموذج يجمع بيانات مهمة.", en: "Clear service pages, booking CTA, and a form that collects key details." },
+    result: { ar: "تم تجهيز تجربة استخدام أوضح للاستفسارات والحجوزات.", en: "A clearer inquiry and booking experience is prepared." },
+    servicesUsed: { ar: ["Website", "UX", "Lead Form"], en: ["Website", "UX", "Lead Form"] },
+  },
+  {
+    id: "restaurant-launch",
+    category: "social",
+    title: { ar: "Restaurant Social Media Launch", en: "Restaurant Social Media Launch" },
+    serviceType: { ar: "إطلاق سوشيال", en: "Social media launch" },
+    problem: { ar: "البراند يحتاج ظهور منظم للمنيو والعروض ونقاط التميز.", en: "The brand needs organized presence for menu, offers, and differentiators." },
+    solution: { ar: "خطة محتوى، تنسيق الصفحة، وأفكار منشورات مرتبطة بالطلب.", en: "Content plan, page coordination, and post ideas connected to ordering." },
+    result: { ar: "تم تنظيم ظهور البراند بطريقة أوضح للعملاء.", en: "The brand presence is organized more clearly for customers." },
+    servicesUsed: { ar: ["Social Media", "Content", "Design"], en: ["Social Media", "Content", "Design"] },
+  },
+  {
+    id: "whatsapp-leads",
+    category: "automation",
+    title: { ar: "WhatsApp Leads Automation", en: "WhatsApp Leads Automation" },
+    serviceType: { ar: "واتساب وأتمتة", en: "WhatsApp automation" },
+    problem: { ar: "الـ leads تصل من أكثر من مكان ولا توجد طريقة متابعة واضحة.", en: "Leads arrive from different places without a clear follow-up flow." },
+    solution: { ar: "رسائل مبدئية، أسئلة تأهيل، وتجميع بيانات في Sheet أو CRM بسيط.", en: "Initial replies, qualification questions, and data collection in a Sheet or simple CRM." },
+    result: { ar: "تم توضيح خطوات المتابعة وتقليل ضياع المحادثات.", en: "Follow-up steps are clearer and fewer conversations are lost." },
+    servicesUsed: { ar: ["WhatsApp", "Automation", "Sheets"], en: ["WhatsApp", "Automation", "Sheets"] },
+  },
+  {
+    id: "saas-dashboard",
+    category: "saas",
+    title: { ar: "SaaS Dashboard", en: "SaaS Dashboard" },
+    serviceType: { ar: "Dashboard / SaaS", en: "Dashboard / SaaS" },
+    problem: { ar: "الفريق يحتاج لوحة متابعة للأدوار والبيانات والتقارير.", en: "The team needs a dashboard for roles, data, and reports." },
+    solution: { ar: "UX flow، roles، صفحات إدارة، وتقارير حسب احتياج التشغيل.", en: "UX flow, roles, admin pages, and reports based on operational needs." },
+    result: { ar: "تم تجهيز تصور أوضح للنظام قبل التطوير.", en: "A clearer system blueprint is prepared before development." },
+    servicesUsed: { ar: ["SaaS", "Dashboard", "UX Flow"], en: ["SaaS", "Dashboard", "UX Flow"] },
+  },
+  {
+    id: "easyorders-setup",
+    category: "ecommerce",
+    title: { ar: "EasyOrders Store Setup", en: "EasyOrders Store Setup" },
+    serviceType: { ar: "EasyOrders", en: "EasyOrders" },
+    problem: { ar: "المتجر يحتاج إعداد سريع ومنظم لاستقبال أول طلبات.", en: "The store needs a fast, structured setup to receive first orders." },
+    solution: { ar: "إعداد بيانات، منتجات، أقسام، كوبونات، واتساب، واختبار طلب كامل.", en: "Set up data, products, categories, coupons, WhatsApp, and full order testing." },
+    result: { ar: "تم تجهيز المتجر للتشغيل والتدريب على الإدارة.", en: "The store is prepared for launch and management training." },
+    servicesUsed: { ar: ["EasyOrders", "Products", "Training"], en: ["EasyOrders", "Products", "Training"] },
+  },
+];

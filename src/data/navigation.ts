@@ -1,0 +1,18 @@
+import { NavItem } from "@/lib/types";
+
+export const navItems: NavItem[] = [
+  { href: "/", label: { ar: "الرئيسية", en: "Home" } },
+  { href: "/services", label: { ar: "الخدمات", en: "Services" } },
+  { href: "/packages", label: { ar: "الباقات", en: "Packages" } },
+  { href: "/portfolio", label: { ar: "الأعمال", en: "Portfolio" } },
+  { href: "/about", label: { ar: "عن Mavvix", en: "About" } },
+  { href: "/contact", label: { ar: "تواصل", en: "Contact" } },
+];
+
+export const footerPageLinks: NavItem[] = [
+  ...navItems,
+  { href: "/process", label: { ar: "طريقة العمل", en: "Process" } },
+  { href: "/faq", label: { ar: "الأسئلة الشائعة", en: "FAQ" } },
+  { href: "/privacy-policy", label: { ar: "سياسة الخصوصية", en: "Privacy Policy" } },
+  { href: "/terms", label: { ar: "الشروط والأحكام", en: "Terms" } },
+];

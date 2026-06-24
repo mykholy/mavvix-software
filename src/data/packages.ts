@@ -1,0 +1,373 @@
+import { PackageGroup } from "@/lib/types";
+
+const socialRequired = {
+  ar: [
+    "اللوجو وأصول الهوية إن وجدت",
+    "تفاصيل المنتجات أو الخدمات",
+    "العروض والأسعار",
+    "صلاحيات الصفحة",
+    "أي صور أو فيديوهات متاحة",
+    "الموافقة على calendar المحتوى",
+  ],
+  en: [
+    "Logo and brand assets if available",
+    "Product or service details",
+    "Offers and pricing",
+    "Page access",
+    "Any existing photos or videos",
+    "Approval on the content calendar",
+  ],
+};
+
+const easyOrdersRequired = {
+  ar: [
+    "اللوجو",
+    "أسماء المنتجات",
+    "صور المنتجات",
+    "الأسعار",
+    "وصف المنتجات إن وجد",
+    "تفاصيل الشحن",
+    "طرق الدفع",
+    "سياسة الاستبدال والاسترجاع",
+    "رقم واتساب",
+    "صلاحية EasyOrders إذا كان الحساب موجوداً",
+  ],
+  en: [
+    "Logo",
+    "Product names",
+    "Product photos",
+    "Prices",
+    "Product descriptions if available",
+    "Shipping details",
+    "Payment methods",
+    "Return/exchange policy",
+    "WhatsApp number",
+    "EasyOrders access if an account exists",
+  ],
+};
+
+const softwareRequired = {
+  ar: [
+    "أهداف المشروع",
+    "الصفحات أو الخصائص المطلوبة",
+    "أصول الهوية",
+    "المحتوى",
+    "صلاحيات الدومين أو الاستضافة إن وجدت",
+    "الربط المطلوب مع أدوات خارجية",
+    "المستخدمون والأدوار الإدارية إن وجدت",
+  ],
+  en: [
+    "Project goals",
+    "Required pages or features",
+    "Brand assets",
+    "Content",
+    "Domain or hosting access if available",
+    "Required integrations",
+    "Admin users and roles if needed",
+  ],
+};
+
+export const packageGroups: PackageGroup[] = [
+  {
+    id: "social",
+    title: { ar: "باقات إدارة السوشيال ميديا", en: "Social Media Packages" },
+    description: {
+      ar: "باقات واضحة لإدارة Facebook وInstagram بمخرجات محددة وحدود ردود معلنة.",
+      en: "Clear Facebook and Instagram management packages with defined deliverables and reply limits.",
+    },
+    plans: [
+      {
+        id: "start",
+        title: { ar: "Start Package", en: "Start Package" },
+        price: { ar: "تبدأ من 6,000 جنيه / شهريًا", en: "Starts from 6,000 EGP / month" },
+        description: {
+          ar: "مناسبة لبداية منظمة لصفحة تحتاج محتوى ثابت وردود محدودة.",
+          en: "For a structured start when the page needs consistent content and limited replies.",
+        },
+        timeline: { ar: "Onboarding خلال 3-5 أيام عمل", en: "Onboarding in 3-5 business days" },
+        whatsappIntent: "social",
+        requiredFromClient: socialRequired,
+        included: {
+          ar: [
+            "إدارة Facebook و Instagram",
+            "خطة محتوى شهرية مبسطة",
+            "8 بوستات شهرياً: فكرة + كابشن + تصميم + نشر",
+            "4 ستوري شهرياً: فكرة + تصميم + نشر",
+            "جدولة المحتوى",
+            "تنسيق أساسي لشكل الصفحة",
+            "رد على الرسائل والكومنتات حتى 30 تفاعل شهرياً",
+            "تقرير شهري مبسط",
+          ],
+          en: [
+            "Facebook and Instagram management",
+            "Simple monthly content plan",
+            "8 posts/month: idea + caption + design + publishing",
+            "4 stories/month: idea + design + publishing",
+            "Content scheduling",
+            "Basic page visual coordination",
+            "Replies up to 30 interactions/month",
+            "Simple monthly report",
+          ],
+        },
+        excluded: {
+          ar: ["ميزانية الإعلانات", "إدارة حملات ممولة", "تصوير منتجات", "فيديوهات أو ريلز", "خدمة عملاء طوال اليوم", "إدخال طلبات أو متابعة شحنات"],
+          en: ["Ad budget", "Paid campaign management", "Product photography", "Videos or reels", "All-day customer service", "Order entry or shipment follow-up"],
+        },
+      },
+      {
+        id: "growth",
+        title: { ar: "Growth Package", en: "Growth Package" },
+        price: { ar: "تبدأ من 10,000 جنيه / شهريًا", en: "Starts from 10,000 EGP / month" },
+        description: {
+          ar: "الأكثر طلباً لمن يحتاج محتوى أقوى وحملات محدودة ومتابعة شهرية.",
+          en: "Most requested for stronger content, limited campaigns, and monthly follow-up.",
+        },
+        isFeatured: true,
+        timeline: { ar: "Onboarding خلال 3-5 أيام عمل", en: "Onboarding in 3-5 business days" },
+        whatsappIntent: "social",
+        requiredFromClient: socialRequired,
+        included: {
+          ar: [
+            "إدارة Facebook و Instagram",
+            "خطة محتوى شهرية كاملة",
+            "12 بوست شهرياً: فكرة + كابشن + تصميم + نشر",
+            "8 ستوري شهرياً",
+            "4 ريلز بسيطة شهرياً: فكرة + سكريبت قصير + مونتاج بسيط من خامات العميل",
+            "تحسين شكل الصفحة والهايلايتس",
+            "اقتراح عروض شهرية",
+            "إدارة حتى 2 حملة إعلانية شهرياً",
+            "متابعة نتائج الإعلانات",
+            "رد على الرسائل والكومنتات حتى 100 تفاعل شهرياً",
+            "تقرير أداء شهري",
+            "مكالمة متابعة شهرية",
+          ],
+          en: [
+            "Facebook and Instagram management",
+            "Full monthly content plan",
+            "12 posts/month: idea + caption + design + publishing",
+            "8 stories/month",
+            "4 simple reels/month: idea + short script + light editing from client material",
+            "Page and highlights improvement",
+            "Monthly offer suggestions",
+            "Management of up to 2 ad campaigns/month",
+            "Ad results follow-up",
+            "Replies up to 100 interactions/month",
+            "Monthly performance report",
+            "Monthly follow-up call",
+          ],
+        },
+        excluded: {
+          ar: ["ميزانية الإعلانات", "تصوير احترافي", "خدمة عملاء كاملة", "متابعة الشحن أو الأوردرات", "الرد خارج ساعات العمل", "إدارة أكثر من منصتين"],
+          en: ["Ad budget", "Professional photography", "Full customer service", "Shipment or order follow-up", "Replies outside working hours", "Managing more than two platforms"],
+        },
+      },
+      {
+        id: "scale",
+        title: { ar: "Scale Package", en: "Scale Package" },
+        price: { ar: "تبدأ من 18,000 جنيه / شهريًا", en: "Starts from 18,000 EGP / month" },
+        description: {
+          ar: "للنشاط الذي يحتاج ظهور أقوى وحملات أكثر وتنظيم أعمق للمحتوى والردود.",
+          en: "For businesses needing stronger presence, more campaigns, and deeper content and reply organization.",
+        },
+        timeline: { ar: "Onboarding خلال 3-5 أيام عمل", en: "Onboarding in 3-5 business days" },
+        whatsappIntent: "social",
+        requiredFromClient: socialRequired,
+        included: {
+          ar: [
+            "إدارة Facebook و Instagram",
+            "استراتيجية محتوى شهرية",
+            "18 بوست شهرياً: فكرة + كابشن + تصميم + نشر",
+            "12 ستوري شهرياً",
+            "8 ريلز شهرياً: فكرة + سكريبت + مونتاج بسيط من خامات العميل",
+            "تحسين الصفحة بالكامل",
+            "تنظيم الهايلايتس",
+            "اقتراح عروض وحملات شهرية",
+            "إدارة حتى 4 حملات إعلانية شهرياً",
+            "متابعة وتحسين الحملات",
+            "تحليل مبسط للجمهور والمنافسين",
+            "رد على الرسائل والكومنتات حتى 300 تفاعل شهرياً",
+            "تقرير شهري تفصيلي",
+            "مكالمتين متابعة شهرياً",
+          ],
+          en: [
+            "Facebook and Instagram management",
+            "Monthly content strategy",
+            "18 posts/month: idea + caption + design + publishing",
+            "12 stories/month",
+            "8 reels/month: idea + script + light editing from client material",
+            "Full page improvement",
+            "Highlights organization",
+            "Monthly offers and campaign suggestions",
+            "Management of up to 4 ad campaigns/month",
+            "Campaign monitoring and optimization",
+            "Basic audience and competitor analysis",
+            "Replies up to 300 interactions/month",
+            "Detailed monthly report",
+            "Two monthly follow-up calls",
+          ],
+        },
+        excluded: {
+          ar: ["ميزانية الإعلانات", "تصوير احترافي", "كول سنتر", "خدمة عملاء 24/7", "متابعة الشحنات", "إدارة واتساب بالكامل إلا باتفاق منفصل"],
+          en: ["Ad budget", "Professional photography", "Call center", "24/7 customer service", "Shipment follow-up", "Full WhatsApp management unless agreed separately"],
+        },
+      },
+    ],
+    comparisonRows: [
+      { label: { ar: "البوستات", en: "Posts" }, values: { start: { ar: "8", en: "8" }, growth: { ar: "12", en: "12" }, scale: { ar: "18", en: "18" } } },
+      { label: { ar: "الستوري", en: "Stories" }, values: { start: { ar: "4", en: "4" }, growth: { ar: "8", en: "8" }, scale: { ar: "12", en: "12" } } },
+      { label: { ar: "الريلز", en: "Reels" }, values: { start: { ar: "غير شامل", en: "Not included" }, growth: { ar: "4 بسيطة", en: "4 simple" }, scale: { ar: "8", en: "8" } } },
+      { label: { ar: "الحملات", en: "Campaigns" }, values: { start: { ar: "غير شامل", en: "Not included" }, growth: { ar: "حتى 2", en: "Up to 2" }, scale: { ar: "حتى 4", en: "Up to 4" } } },
+      { label: { ar: "حد الردود", en: "Reply limit" }, values: { start: { ar: "30 تفاعل", en: "30 interactions" }, growth: { ar: "100 تفاعل", en: "100 interactions" }, scale: { ar: "300 تفاعل", en: "300 interactions" } } },
+      { label: { ar: "المتابعة", en: "Follow-up" }, values: { start: { ar: "تقرير مبسط", en: "Simple report" }, growth: { ar: "تقرير + مكالمة", en: "Report + call" }, scale: { ar: "تقرير تفصيلي + مكالمتين", en: "Detailed report + two calls" } } },
+    ],
+  },
+  {
+    id: "easyorders",
+    title: { ar: "باقات متاجر EasyOrders", en: "EasyOrders Store Packages" },
+    description: {
+      ar: "تجهيز متجر EasyOrders بشكل عملي وواضح حسب حجم المنتجات واحتياج الإطلاق.",
+      en: "Practical EasyOrders setup based on product count and launch needs.",
+    },
+    plans: [
+      {
+        id: "starter-store",
+        title: { ar: "Starter Store", en: "Starter Store" },
+        price: { ar: "تبدأ من 5,000 جنيه / مرة واحدة", en: "Starts from 5,000 EGP / one-time" },
+        description: { ar: "إعداد أساسي لمتجر صغير جاهز لاستقبال الطلبات.", en: "Basic setup for a small store ready to receive orders." },
+        timeline: { ar: "2-4 أيام عمل", en: "2-4 business days" },
+        whatsappIntent: "easyorders",
+        requiredFromClient: easyOrdersRequired,
+        included: {
+          ar: ["إنشاء وتجهيز متجر EasyOrders", "ضبط بيانات المتجر", "إضافة اللوجو", "ضبط الألوان الأساسية", "ضبط بيانات التواصل", "رفع حتى 15 منتج", "إنشاء حتى 3 أقسام", "ضبط طرق الشحن الأساسية", "ضبط طرق الدفع المتاحة", "ربط واتساب", "إنشاء كوبون خصم واحد", "تجربة طلب كاملة قبل التسليم", "تدريب بسيط للعميل", "دعم لمدة 3 أيام بعد التسليم"],
+          en: ["EasyOrders store setup", "Store data setup", "Logo placement", "Basic colors", "Contact details", "Upload up to 15 products", "Up to 3 categories", "Basic shipping setup", "Available payment methods", "WhatsApp connection", "One discount coupon", "Full test order before handoff", "Simple client training", "3 days support after delivery"],
+        },
+        excluded: {
+          ar: ["رسوم EasyOrders", "الدومين", "تصوير المنتجات", "كتابة وصف تسويقي طويل", "إدارة المتجر بعد التسليم", "إدخال أكثر من 15 منتج"],
+          en: ["EasyOrders fees", "Domain", "Product photography", "Long marketing copy", "Store management after handoff", "More than 15 products"],
+        },
+      },
+      {
+        id: "professional-store",
+        title: { ar: "Professional Store", en: "Professional Store" },
+        price: { ar: "تبدأ من 7,500 جنيه / مرة واحدة", en: "Starts from 7,500 EGP / one-time" },
+        description: { ar: "الأكثر طلباً لمتجر يحتاج تنظيم أفضل وتجهيز للإعلانات.", en: "Most requested for stores that need better structure and ad-readiness." },
+        isFeatured: true,
+        timeline: { ar: "4-7 أيام عمل", en: "4-7 business days" },
+        whatsappIntent: "easyorders",
+        requiredFromClient: easyOrdersRequired,
+        included: {
+          ar: ["كل مميزات Starter Store", "رفع حتى 30 منتج", "إنشاء حتى 6 أقسام", "تحسين شكل الصفحة الرئيسية", "ترتيب المنتجات بشكل أفضل", "كتابة وصف محسّن للمنتجات", "تجهيز حتى 3 كوبونات خصم", "تجهيز عرض أو عرضين داخل المتجر", "ضبط تجربة الطلب على الموبايل", "ربط Facebook Pixel لو متاح", "ربط Google Analytics لو متاح", "تجهيز المتجر لاستقبال الإعلانات", "اختبار كامل لرحلة العميل", "تدريب عملي للعميل", "دعم لمدة 7 أيام بعد التسليم"],
+          en: ["Everything in Starter Store", "Upload up to 30 products", "Up to 6 categories", "Homepage improvement", "Better product ordering", "Improved product descriptions", "Up to 3 discount coupons", "One or two store offers", "Mobile order journey setup", "Facebook Pixel if available", "Google Analytics if available", "Ad-readiness setup", "Full customer journey test", "Practical client training", "7 days support after delivery"],
+        },
+        excluded: {
+          ar: ["رسوم EasyOrders", "ميزانية الإعلانات", "إنشاء حملات إعلانية", "الدومين", "تصوير المنتجات", "إدارة الطلبات بعد التسليم"],
+          en: ["EasyOrders fees", "Ad budget", "Creating ad campaigns", "Domain", "Product photography", "Order management after handoff"],
+        },
+      },
+      {
+        id: "launch-store",
+        title: { ar: "Launch Store", en: "Launch Store" },
+        price: { ar: "تبدأ من 12,000 جنيه / مرة واحدة", en: "Starts from 12,000 EGP / one-time" },
+        description: { ar: "لإطلاق متجر أكبر يحتاج عروض وتنظيم وسياسات وتتبع أوضح.", en: "For larger store launches needing offers, structure, policies, and clearer tracking." },
+        timeline: { ar: "7-10 أيام عمل", en: "7-10 business days" },
+        whatsappIntent: "easyorders",
+        requiredFromClient: easyOrdersRequired,
+        included: {
+          ar: ["كل مميزات Professional Store", "رفع حتى 60 منتج", "إنشاء حتى 10 أقسام", "تنظيم الصفحة الرئيسية بشكل بيعي", "ترتيب المنتجات حسب الأولوية", "كتابة وصف تسويقي أفضل للمنتجات", "تجهيز عروض Launch", "تجهيز حتى 5 كوبونات خصم", "تجهيز Bundles أو عروض مجمعة حسب النشاط", "إعداد صفحة سياسة الاستبدال والاسترجاع", "إعداد صفحة الشحن والدفع", "ضبط أدوات التتبع والتحليل", "تجهيز المتجر للإعلانات", "مراجعة تجربة العميل بالكامل", "اختبار الطلبات قبل التسليم", "جلسة تدريب كاملة", "دعم لمدة 14 يوم بعد التسليم"],
+          en: ["Everything in Professional Store", "Upload up to 60 products", "Up to 10 categories", "Sales-focused homepage organization", "Product ordering by priority", "Better product marketing copy", "Launch offers", "Up to 5 discount coupons", "Bundles or grouped offers by business type", "Return/exchange policy page", "Shipping and payment page", "Tracking and analytics setup", "Ad-readiness setup", "Full customer experience review", "Order testing before delivery", "Full training session", "14 days support after delivery"],
+        },
+        excluded: {
+          ar: ["رسوم EasyOrders", "الدومين", "ميزانية الإعلانات", "تصوير المنتجات", "إدارة يومية للمتجر", "خدمة عملاء", "متابعة شحنات"],
+          en: ["EasyOrders fees", "Domain", "Ad budget", "Product photography", "Daily store management", "Customer service", "Shipment follow-up"],
+        },
+      },
+    ],
+    comparisonRows: [
+      { label: { ar: "عدد المنتجات", en: "Products" }, values: { "starter-store": { ar: "حتى 15", en: "Up to 15" }, "professional-store": { ar: "حتى 30", en: "Up to 30" }, "launch-store": { ar: "حتى 60", en: "Up to 60" } } },
+      { label: { ar: "الأقسام", en: "Categories" }, values: { "starter-store": { ar: "حتى 3", en: "Up to 3" }, "professional-store": { ar: "حتى 6", en: "Up to 6" }, "launch-store": { ar: "حتى 10", en: "Up to 10" } } },
+      { label: { ar: "الكوبونات", en: "Coupons" }, values: { "starter-store": { ar: "1", en: "1" }, "professional-store": { ar: "حتى 3", en: "Up to 3" }, "launch-store": { ar: "حتى 5", en: "Up to 5" } } },
+      { label: { ar: "Tracking", en: "Tracking" }, values: { "starter-store": { ar: "أساسي", en: "Basic" }, "professional-store": { ar: "Pixel / Analytics لو متاح", en: "Pixel / Analytics if available" }, "launch-store": { ar: "أدوات تتبع وتحليل", en: "Tracking and analytics tools" } } },
+      { label: { ar: "الدعم", en: "Support" }, values: { "starter-store": { ar: "3 أيام", en: "3 days" }, "professional-store": { ar: "7 أيام", en: "7 days" }, "launch-store": { ar: "14 يوم", en: "14 days" } } },
+      { label: { ar: "المدة", en: "Timeline" }, values: { "starter-store": { ar: "2-4 أيام عمل", en: "2-4 business days" }, "professional-store": { ar: "4-7 أيام عمل", en: "4-7 business days" }, "launch-store": { ar: "7-10 أيام عمل", en: "7-10 business days" } } },
+    ],
+  },
+  {
+    id: "software",
+    title: { ar: "باقات البرمجيات", en: "Software Packages" },
+    description: {
+      ar: "باقات مبدئية لتحديد نوع المشروع. السعر النهائي بعد تحليل المتطلبات.",
+      en: "Starter software package directions. Final pricing is defined after requirements analysis.",
+    },
+    plans: [
+      {
+        id: "landing-page",
+        title: { ar: "Landing Page Package", en: "Landing Page Package" },
+        price: { ar: "تبدأ حسب Scope الصفحة", en: "Starts based on page scope" },
+        description: { ar: "لإطلاق منتج، حملة إعلانية، جمع leads، أو صفحة خدمة واحدة.", en: "For product launches, campaigns, lead collection, or one service page." },
+        timeline: { ar: "5-10 أيام عمل", en: "5-10 business days" },
+        whatsappIntent: "software",
+        requiredFromClient: softwareRequired,
+        included: {
+          ar: ["تصميم صفحة واحدة احترافية", "كتابة محتوى تسويقي", "نموذج تواصل", "زر واتساب", "Responsive Design", "Basic SEO", "ربط Pixel / Analytics حسب الحاجة"],
+          en: ["Professional one-page design", "Conversion copywriting", "Contact form", "WhatsApp button", "Responsive design", "Basic SEO", "Pixel / Analytics connection as needed"],
+        },
+        excluded: {
+          ar: ["أنظمة مخصصة", "لوحة تحكم متقدمة", "اشتراكات أدوات خارجية", "إنتاج صور أو فيديوهات"],
+          en: ["Custom systems", "Advanced admin dashboard", "External tool subscriptions", "Photo or video production"],
+        },
+      },
+      {
+        id: "business-website",
+        title: { ar: "Business Website Package", en: "Business Website Package" },
+        price: { ar: "تبدأ حسب عدد الصفحات والخصائص", en: "Starts based on pages and features" },
+        description: { ar: "الأكثر طلباً للشركات التي تحتاج موقع تعريفي كامل وقابل للقياس.", en: "Most requested for companies that need a full measurable business website." },
+        isFeatured: true,
+        timeline: { ar: "2-4 أسابيع", en: "2-4 weeks" },
+        whatsappIntent: "software",
+        requiredFromClient: softwareRequired,
+        included: {
+          ar: ["موقع تعريفي كامل", "5 إلى 8 صفحات", "صفحة خدمات", "صفحة تواصل", "صفحة أعمال", "محتوى احترافي", "Responsive Design", "SEO أساسي", "سرعة وأداء جيد", "لوحة تحكم بسيطة إن لزم"],
+          en: ["Full business website", "5 to 8 pages", "Services page", "Contact page", "Portfolio page", "Professional content", "Responsive design", "Basic SEO", "Good speed and performance", "Simple CMS if needed"],
+        },
+        excluded: {
+          ar: ["أنظمة تشغيل داخلية", "متجر كامل", "تكاملات معقدة", "استضافة مدفوعة إلا إذا ذُكرت في العرض"],
+          en: ["Internal operating systems", "Full e-commerce store", "Complex integrations", "Paid hosting unless stated in the proposal"],
+        },
+      },
+      {
+        id: "custom-system",
+        title: { ar: "Custom System / SaaS Package", en: "Custom System / SaaS Package" },
+        price: { ar: "السعر بعد تحليل المتطلبات", en: "Pricing after scope analysis" },
+        description: { ar: "للأنظمة الأكبر التي تحتاج تحليل، roles، dashboards، APIs، وتقارير.", en: "For larger systems needing analysis, roles, dashboards, APIs, and reports." },
+        timeline: { ar: "حسب Scope المشروع", en: "Based on project scope" },
+        whatsappIntent: "software",
+        requiredFromClient: softwareRequired,
+        included: {
+          ar: ["تحليل المتطلبات", "UX Flow", "Database Structure", "Dashboard", "User Roles", "APIs", "Payment Integration إذا مطلوب", "Reports", "Deployment", "Support Plan"],
+          en: ["Requirements analysis", "UX flow", "Database structure", "Dashboard", "User roles", "APIs", "Payment integration if needed", "Reports", "Deployment", "Support plan"],
+        },
+        excluded: {
+          ar: ["أي خصائص خارج Scope المتفق عليه", "رسوم بوابات الدفع أو الأدوات الخارجية", "تشغيل النظام يومياً بعد التسليم إلا بعقد دعم"],
+          en: ["Features outside agreed scope", "Payment gateway or external tool fees", "Daily operation after handoff unless covered by a support agreement"],
+        },
+      },
+    ],
+    comparisonRows: [
+      { label: { ar: "الاستخدام", en: "Best for" }, values: { "landing-page": { ar: "حملة أو خدمة واحدة", en: "Campaign or single service" }, "business-website": { ar: "شركة تحتاج موقع كامل", en: "Company website" }, "custom-system": { ar: "نظام أو SaaS", en: "System or SaaS" } } },
+      { label: { ar: "الصفحات / الخصائص", en: "Pages / features" }, values: { "landing-page": { ar: "صفحة واحدة", en: "One page" }, "business-website": { ar: "5-8 صفحات", en: "5-8 pages" }, "custom-system": { ar: "حسب التحليل", en: "Based on analysis" } } },
+      { label: { ar: "النماذج والواتساب", en: "Forms and WhatsApp" }, values: { "landing-page": { ar: "شامل", en: "Included" }, "business-website": { ar: "شامل", en: "Included" }, "custom-system": { ar: "حسب الحاجة", en: "As needed" } } },
+      { label: { ar: "Admin / Dashboard", en: "Admin / dashboard" }, values: { "landing-page": { ar: "غير شامل", en: "Not included" }, "business-website": { ar: "بسيط عند الحاجة", en: "Simple if needed" }, "custom-system": { ar: "شامل حسب Scope", en: "Included by scope" } } },
+      { label: { ar: "المدة", en: "Timeline" }, values: { "landing-page": { ar: "5-10 أيام عمل", en: "5-10 business days" }, "business-website": { ar: "2-4 أسابيع", en: "2-4 weeks" }, "custom-system": { ar: "حسب Scope", en: "Based on scope" } } },
+    ],
+  },
+];
+
+export const pricingNote = {
+  ar: "السعر النهائي قد يختلف حسب نطاق المشروع، عدد المنصات، حجم المحتوى، المتطلبات التقنية، واحتياجات التشغيل.",
+  en: "Final pricing may vary based on project scope, number of platforms, content volume, technical requirements, and operational needs.",
+};
+
+export const timelineNote = {
+  ar: "المواعيد تبدأ بعد استلام المواد المطلوبة وتأكيد نطاق العمل.",
+  en: "Timelines start after receiving required materials and confirming the scope.",
+};

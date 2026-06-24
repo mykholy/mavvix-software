@@ -1,0 +1,242 @@
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
+import { FormEvent, useMemo, useState } from "react";
+import { getDictionary } from "@/data/dictionary";
+import { contactLeadSchema, ContactLeadInput } from "@/lib/validation";
+import { createWhatsAppHref } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/tracking";
+import { Locale } from "@/lib/types";
+
+type ContactFormProps = {
+  locale: Locale;
+};
+
+type FormState = "idle" | "sending" | "success" | "error" | "whatsapp";
+
+const initialLead = {
+  name: "",
+  phone: "",
+  email: "",
+  businessType: "",
+  requestedService: "",
+  currentLink: "",
+  budget: "",
+  contentReady: "",
+  startTime: "",
+  description: "",
+  preferredContact: "WhatsApp",
+};
+
+export function ContactForm({ locale }: ContactFormProps) {
+  const dict = getDictionary(locale);
+  const [lead, setLead] = useState(initialLead);
+  const [state, setState] = useState<FormState>("idle");
+  const [error, setError] = useState("");
+  const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
+  const whatsappHref = createWhatsAppHref(message);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+
+    const payload: ContactLeadInput = { ...lead, locale };
+    const parsed = contactLeadSchema.safeParse(payload);
+
+    if (!parsed.success) {
+      setState("error");
+      setError(parsed.error.issues[0]?.message ?? "Invalid form data");
+      return;
+    }
+
+    trackEvent("contact_form_submit", { locale, requestedService: lead.requestedService });
+
+    if (lead.preferredContact.toLowerCase() === "whatsapp") {
+      trackEvent("whatsapp_click", { locale, source: "contact_form_preferred_whatsapp", intent: "contact" });
+      window.open(whatsappHref, "_blank", "noopener,noreferrer");
+      setState("whatsapp");
+      return;
+    }
+
+    setState("sending");
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Lead submission failed");
+      }
+
+      trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
+      setState("success");
+      setLead(initialLead);
+    } catch {
+      trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
+      setState("error");
+      setError(locale === "ar" ? "تعذر الإرسال حالياً." : "Submission failed for now.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6">
+      <h2 className="text-2xl font-black text-white">{dict.contact.formTitle}</h2>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <Field label={dict.contact.name}>
+          <input className="form-field" value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
+        </Field>
+        <Field label={dict.contact.phone}>
+          <input className="form-field" value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
+        </Field>
+        <Field label={dict.contact.email}>
+          <input className="form-field" type="email" value={lead.email} onChange={(event) => updateLead(setLead, "email", event.target.value)} />
+        </Field>
+        <Field label={dict.contact.businessType}>
+          <input className="form-field" value={lead.businessType} onChange={(event) => updateLead(setLead, "businessType", event.target.value)} />
+        </Field>
+        <Field label={dict.contact.requestedService}>
+          <Select value={lead.requestedService} options={dict.contact.options.service} onChange={(value) => updateLead(setLead, "requestedService", value)} />
+        </Field>
+        <Field label={dict.contact.budget}>
+          <Select value={lead.budget} options={dict.contact.options.budget} onChange={(value) => updateLead(setLead, "budget", value)} />
+        </Field>
+        <Field label={dict.contact.currentLink}>
+          <input className="form-field" value={lead.currentLink} onChange={(event) => updateLead(setLead, "currentLink", event.target.value)} />
+        </Field>
+        <Field label={dict.contact.contentReady}>
+          <Select value={lead.contentReady} options={dict.contact.options.content} onChange={(value) => updateLead(setLead, "contentReady", value)} />
+        </Field>
+        <Field label={dict.contact.startTime}>
+          <Select value={lead.startTime} options={dict.contact.options.start} onChange={(value) => updateLead(setLead, "startTime", value)} />
+        </Field>
+        <Field label={dict.contact.preferredContact}>
+          <Select value={lead.preferredContact} options={dict.contact.options.contact} onChange={(value) => updateLead(setLead, "preferredContact", value)} />
+        </Field>
+        <div className="md:col-span-2">
+          <Field label={dict.contact.description}>
+            <textarea
+              className="form-field min-h-32 resize-y"
+              value={lead.description}
+              onChange={(event) => updateLead(setLead, "description", event.target.value)}
+            />
+          </Field>
+        </div>
+      </div>
+
+      {error ? <p className="mt-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-100">{error}</p> : null}
+      {state === "success" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.success}</p> : null}
+      {state === "whatsapp" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.whatsappFallback}</p> : null}
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button
+          type="submit"
+          disabled={state === "sending"}
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-4 text-sm font-black text-slate-950 transition hover:bg-teal-100 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {state === "sending" ? dict.contact.sending : dict.contact.submit}
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </button>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-lg border border-white/15 px-5 py-4 text-sm font-bold text-white hover:bg-white/[0.06]"
+          onClick={() => trackEvent("whatsapp_click", { locale, source: "contact_form_fallback", intent: "contact" })}
+        >
+          {dict.common.talkWhatsapp}
+        </a>
+      </div>
+    </form>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-bold text-slate-200">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function Select({
+  value,
+  options,
+  onChange,
+}: {
+  value: string;
+  options: string[];
+  onChange: (value: string) => void;
+}) {
+  return (
+    <select className="form-field" value={value} onChange={(event) => onChange(event.target.value)}>
+      <option value="" disabled>
+        -
+      </option>
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+function updateLead(
+  setLead: React.Dispatch<React.SetStateAction<typeof initialLead>>,
+  field: keyof typeof initialLead,
+  value: string,
+) {
+  setLead((current) => ({ ...current, [field]: value }));
+}
+
+function buildLeadMessage(locale: Locale, lead: typeof initialLead): string {
+  const labels =
+    locale === "ar"
+      ? {
+          title: "مرحبًا Mavvix، أريد متابعة تفاصيل مشروع:",
+          name: "الاسم",
+          phone: "الهاتف",
+          email: "الإيميل",
+          businessType: "نوع النشاط",
+          service: "الخدمة",
+          currentLink: "الرابط الحالي",
+          budget: "الميزانية",
+          content: "المحتوى/الصور",
+          start: "موعد البدء",
+          contact: "طريقة التواصل",
+          description: "وصف المشروع",
+        }
+      : {
+          title: "Hello Mavvix, I want to discuss this project:",
+          name: "Name",
+          phone: "Phone",
+          email: "Email",
+          businessType: "Business type",
+          service: "Service",
+          currentLink: "Current link",
+          budget: "Budget",
+          content: "Content/photos",
+          start: "Start time",
+          contact: "Preferred contact",
+          description: "Project description",
+        };
+
+  return [
+    labels.title,
+    `${labels.name}: ${lead.name || "-"}`,
+    `${labels.phone}: ${lead.phone || "-"}`,
+    `${labels.email}: ${lead.email || "-"}`,
+    `${labels.businessType}: ${lead.businessType || "-"}`,
+    `${labels.service}: ${lead.requestedService || "-"}`,
+    `${labels.currentLink}: ${lead.currentLink || "-"}`,
+    `${labels.budget}: ${lead.budget || "-"}`,
+    `${labels.content}: ${lead.contentReady || "-"}`,
+    `${labels.start}: ${lead.startTime || "-"}`,
+    `${labels.contact}: ${lead.preferredContact || "-"}`,
+    `${labels.description}: ${lead.description || "-"}`,
+  ].join("\n");
+}
