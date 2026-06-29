@@ -49,11 +49,20 @@ export function Footer({ locale }: FooterProps) {
         </FooterColumn>
 
         <FooterColumn title={dict.footer.contact}>
-          <span className="footer-link">{siteConfig.email}</span>
-          <span className="footer-link">{siteConfig.phone}</span>
-          <a href={siteConfig.facebookUrl} className="footer-link" target="_blank" rel="noopener noreferrer">
-            {locale === "ar" ? "فيسبوك" : "Facebook"}
+          <a href={`mailto:${siteConfig.email}`} className="footer-link">
+            {siteConfig.email}
           </a>
+          <a href={siteConfig.telHref} className="footer-link" dir="ltr">
+            {siteConfig.phone}
+          </a>
+          <a href={siteConfig.mapUrl} className="footer-link" target="_blank" rel="noopener noreferrer">
+            {siteConfig.address[locale]}
+          </a>
+          {siteConfig.facebookUrl ? (
+            <a href={siteConfig.facebookUrl} className="footer-link" target="_blank" rel="noopener noreferrer">
+              {locale === "ar" ? "فيسبوك" : "Facebook"}
+            </a>
+          ) : null}
           <TrackedWhatsAppLink locale={locale} intent="general" source="footer" className="footer-link">
             {locale === "ar" ? "واتساب" : "WhatsApp"}: {siteConfig.whatsappLabel}
           </TrackedWhatsAppLink>

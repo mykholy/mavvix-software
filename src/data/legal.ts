@@ -1,3 +1,5 @@
+import type { LegalDocument } from "@/lib/types";
+
 export const legalContent = {
   privacy: {
     title: { ar: "سياسة الخصوصية", en: "Privacy Policy" },
@@ -80,4 +82,48 @@ export const legalContent = {
       },
     ],
   },
-};
+  refundPolicy: {
+    title: { ar: "سياسة الاسترداد", en: "Refund Policy" },
+    intro: {
+      ar: "توضح هذه السياسة الإطار العام لمراجعة طلبات الاسترداد الخاصة بالخدمات والمشاريع التي تقدمها مافكس للبرمجيات.",
+      en: "This policy explains the general framework Mavvix Software uses to review refund requests for its services and projects.",
+    },
+    sections: [
+      {
+        title: { ar: "نطاق السياسة", en: "Policy scope" },
+        body: {
+          ar: "تنطبق هذه السياسة على الخدمات والباقات التي تقدمها مافكس للبرمجيات. ويظل عرض السعر أو اتفاق نطاق العمل المعتمد للمشروع هو المرجع الأول عند وجود شروط دفع أو استرداد خاصة.",
+          en: "This policy applies to services and packages offered by Mavvix Software. An approved proposal or signed scope of work remains the primary reference where project-specific payment or refund terms apply.",
+        },
+      },
+      {
+        title: { ar: "العمل المنفذ والخدمات المستخدمة", en: "Delivered work and used services" },
+        body: {
+          ar: "الخدمات التي تم تنفيذها أو تسليمها أو اعتمادها، بما يشمل التخطيط أو التصميم أو التطوير أو إعداد المحتوى أو الإعدادات التقنية، لا تكون مؤهلة للاسترداد التلقائي لأنها تمثل وقتًا وجهدًا مهنيًا تم تقديمه ضمن النطاق المتفق عليه.",
+          en: "Services that have been performed, delivered, or approved, including planning, design, development, content preparation, or technical setup, are not automatically refundable because they represent professional time and work delivered within the agreed scope.",
+        },
+      },
+      {
+        title: { ar: "الرسوم الخارجية", en: "Third-party fees" },
+        body: {
+          ar: "رسوم الدومين والاستضافة والمنصات وبوابات الدفع والإعلانات وأدوات التتبع أو أي خدمة يقدمها طرف ثالث لا تدخل ضمن الاسترداد من مافكس، إلا إذا نص العرض المعتمد صراحة على خلاف ذلك.",
+          en: "Domain, hosting, platform, payment gateway, advertising, tracking, or any other third-party fees are not refundable by Mavvix unless the approved proposal explicitly states otherwise.",
+        },
+      },
+      {
+        title: { ar: "طلب مراجعة الاسترداد", en: "Refund review requests" },
+        body: {
+          ar: "إذا تعذر بدء الخدمة بسبب من داخل مافكس قبل تنفيذ أي عمل فعلي، أو ظهر سبب استثنائي يتعلق بالتنفيذ، يمكن للعميل التواصل معنا لمراجعة الحالة على حدة. لا يعد إرسال الطلب قبولًا تلقائيًا للاسترداد.",
+          en: "If Mavvix is unable to begin a service for an internal reason before any actual work starts, or an exceptional delivery issue arises, the client may contact us for a case-by-case review. Submitting a request does not mean that a refund is automatically approved.",
+        },
+      },
+      {
+        title: { ar: "الإلغاء قبل التجديد", en: "Cancellation before renewal" },
+        body: {
+          ar: "في الخدمات الشهرية، يتم تحديد الإلغاء أو عدم التجديد قبل بدء دورة العمل أو الفاتورة التالية وفق الاتفاق المطبق. الأعمال الجارية والمواد أو ساعات العمل المحجوزة ضمن الدورة الحالية تخضع للنطاق المعتمد.",
+          en: "For monthly services, cancellation or non-renewal should be confirmed before the next work cycle or invoice begins, according to the applicable agreement. Work in progress, approved materials, and reserved hours in the current cycle remain subject to the approved scope.",
+        },
+      },
+    ],
+  },
+} satisfies Record<"privacy" | "terms" | "refundPolicy", LegalDocument>;

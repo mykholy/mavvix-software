@@ -1,27 +1,20 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { seoEntries } from "@/data/seo";
 import { getDirection } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
+import { getSiteSchema } from "@/lib/schema";
 import { locales } from "@/lib/types";
 import { LocaleParams, resolveLocale } from "@/lib/route";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const arabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-});
+export const viewport: Viewport = {
+  themeColor: "#070b12",
+  colorScheme: "dark",
+};
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -41,32 +34,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const locale = await resolveLocale(params);
   const direction = getDirection(locale);
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    sameAs: [siteConfig.facebookUrl],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        telephone: siteConfig.phone,
-        availableLanguage: ["Arabic", "English"],
-      },
-    ],
-  };
-
   return (
-    <html lang={locale} dir={direction} className={`${inter.variable} ${arabic.variable}`}>
+    <html lang={locale} dir={direction}>
       <body className="min-h-dvh bg-surface-primary text-slate-50 antialiased">
-        <Script
-          id="mavvix-organization-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
         <SiteHeader locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />

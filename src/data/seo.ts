@@ -1,17 +1,7 @@
+import { siteConfig } from "@/lib/site";
 import { SeoEntry, SeoKey } from "@/lib/types";
 
-const keywords = [
-  "شركة برمجيات في مصر",
-  "تطوير أنظمة ويب",
-  "تصميم مواقع للشركات",
-  "إنشاء متجر إلكتروني",
-  "تجهيز متجر إلكتروني",
-  "إدارة سوشيال ميديا",
-  "شركة تسويق إلكتروني",
-  "أتمتة واتساب",
-  "WhatsApp Automation",
-  "Web Systems Development",
-];
+const keywords = siteConfig.defaultKeywords;
 
 export const seoEntries: Record<SeoKey, SeoEntry> = {
   home: {
@@ -139,6 +129,14 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
     description: {
       ar: "الشروط الأساسية للتعامل مع مافكس: النطاق، الأسعار، المواعيد، الرسوم الخارجية، والمسؤوليات.",
       en: "Core terms for working with Mavvix: scope, pricing, timelines, external fees, and responsibilities.",
+    },
+  },
+  refundPolicy: {
+    path: "/refund-policy",
+    title: { ar: "سياسة الاسترداد | مافكس للبرمجيات", en: "Refund Policy | Mavvix Software" },
+    description: {
+      ar: "سياسة مافكس العامة للاسترداد: نطاق العمل، الخدمات المنفذة، الرسوم الخارجية، وكيفية مراجعة أي طلب.",
+      en: "Mavvix's general refund policy covering scope, delivered work, third-party fees, and how refund requests are reviewed.",
     },
   },
 };

@@ -15,4 +15,5 @@ export const footerPageLinks: NavItem[] = [
   { href: "/faq", label: { ar: "الأسئلة الشائعة", en: "FAQ" } },
   { href: "/privacy-policy", label: { ar: "سياسة الخصوصية", en: "Privacy Policy" } },
   { href: "/terms", label: { ar: "الشروط والأحكام", en: "Terms" } },
+  { href: "/refund-policy", label: { ar: "سياسة الاسترداد", en: "Refund Policy" } },
 ];

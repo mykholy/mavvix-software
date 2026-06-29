@@ -26,6 +26,7 @@ export const dictionary = {
       email: "البريد الإلكتروني",
       submissionError: "تعذر الإرسال حاليًا. يمكنك التواصل معنا مباشرة على واتساب.",
       comparisonItem: "المعيار",
+      companyDetails: "بيانات الشركة",
     },
     header: {
       menu: "القائمة",
@@ -213,6 +214,7 @@ export const dictionary = {
       email: "Email",
       submissionError: "Submission failed. You can reach us directly on WhatsApp.",
       comparisonItem: "Item",
+      companyDetails: "Company details",
     },
     header: {
       menu: "Menu",

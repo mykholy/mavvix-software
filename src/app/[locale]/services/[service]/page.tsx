@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { BeforeWeStart } from "@/components/BeforeWeStart";
 import { CTASection } from "@/components/CTASection";
+import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getDictionary } from "@/data/dictionary";
@@ -11,6 +12,7 @@ import { seoEntries } from "@/data/seo";
 import { servicePages } from "@/data/services";
 import { localizePath, text } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
+import { getBreadcrumbSchema, getServiceSchema } from "@/lib/schema";
 import { locales, SeoEntry, SeoKey } from "@/lib/types";
 import { resolveLocale } from "@/lib/route";
 
@@ -47,9 +49,30 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
     notFound();
   }
 
+  const homeLabel = locale === "ar" ? "الرئيسية" : "Home";
+  const servicesLabel = locale === "ar" ? "الخدمات" : "Services";
+  const serviceTitle = text(service.title, locale);
+  const breadcrumbs = [
+    { name: homeLabel, path: "/" },
+    { name: servicesLabel, path: "/services" },
+    { name: serviceTitle, path: service.href },
+  ];
+
   return (
     <>
-      <PageIntro eyebrow={text(service.eyebrow, locale)} title={text(service.headline, locale)} text={text(service.body, locale)} />
+      <JsonLd id={`mavvix-service-breadcrumb-${service.slug}-${locale}`} data={getBreadcrumbSchema(locale, breadcrumbs)} />
+      <JsonLd id={`mavvix-service-schema-${service.slug}-${locale}`} data={getServiceSchema(locale, service)} />
+      <PageIntro
+        eyebrow={text(service.eyebrow, locale)}
+        title={text(service.headline, locale)}
+        text={text(service.body, locale)}
+        locale={locale}
+        breadcrumbs={[
+          { label: homeLabel, href: "/" },
+          { label: servicesLabel, href: "/services" },
+          { label: serviceTitle },
+        ]}
+      />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>

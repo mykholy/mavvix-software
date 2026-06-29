@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import { Locale, SeoEntry } from "@/lib/types";
 
 const ogLocale: Record<Locale, string> = {
@@ -10,34 +10,48 @@ const ogLocale: Record<Locale, string> = {
 export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
   const localizedPath = `/${locale}${entry.path}`;
   const alternatePath = entry.path;
-  const ogImageUrl = `${siteConfig.url}/opengraph-image`;
+  const canonicalUrl = absoluteUrl(localizedPath);
+  const ogImageUrl = absoluteUrl(siteConfig.defaultOgImagePath);
 
   return {
     metadataBase: new URL(siteConfig.url),
     title: entry.title[locale],
     description: entry.description[locale],
-    keywords: entry.keywords,
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name }],
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    category: "technology",
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [{ url: absoluteUrl(siteConfig.logoPath), type: "image/svg+xml" }],
+      shortcut: [absoluteUrl("/favicon.ico")],
+    },
+    keywords: entry.keywords ?? siteConfig.defaultKeywords,
     alternates: {
-      canonical: localizedPath,
+      canonical: canonicalUrl,
       languages: {
-        ar: `/ar${alternatePath}`,
-        en: `/en${alternatePath}`,
-        "x-default": `/ar${alternatePath}`,
+        ar: absoluteUrl(`/ar${alternatePath}`),
+        en: absoluteUrl(`/en${alternatePath}`),
+        "x-default": absoluteUrl(`/ar${alternatePath}`),
       },
     },
     openGraph: {
       title: entry.title[locale],
       description: entry.description[locale],
-      url: localizedPath,
+      url: canonicalUrl,
       siteName: siteConfig.name,
       locale: ogLocale[locale],
+      alternateLocale: Object.entries(ogLocale)
+        .filter(([supportedLocale]) => supportedLocale !== locale)
+        .map(([, openGraphLocale]) => openGraphLocale),
       type: "website",
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: "Mavvix Software premium web systems and digital growth website",
+          alt: locale === "ar" ? "مافكس للبرمجيات - أنظمة ومواقع وحلول رقمية للشركات" : "Mavvix Software - web systems and digital solutions for businesses",
         },
       ],
     },
@@ -47,16 +61,6 @@ export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
       description: entry.description[locale],
       images: [ogImageUrl],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    robots: siteConfig.defaultRobots,
   };
 }

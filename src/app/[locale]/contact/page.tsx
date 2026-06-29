@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, Phone } from "lucide-react";
 import { BeforeWeStart } from "@/components/BeforeWeStart";
+import { CompanyDetails } from "@/components/CompanyDetails";
 import { ContactForm } from "@/components/ContactForm";
 import { PageIntro } from "@/components/PageIntro";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
@@ -31,17 +31,14 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
                 {siteConfig.whatsappLabel}
               </TrackedWhatsAppLink>
             </ContactBox>
-            <ContactBox title={locale === "ar" ? "فيسبوك" : "Facebook"} icon={<span className="text-base font-black" aria-hidden="true">f</span>}>
-              <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 hover:text-white">
-                {siteConfig.facebookUrl}
-              </a>
-            </ContactBox>
-            <ContactBox title={dict.common.phone} icon={<Phone className="size-5" aria-hidden="true" />}>
-              <span className="font-bold text-white">{siteConfig.phone}</span>
-            </ContactBox>
-            <ContactBox title={dict.common.email} icon={<Mail className="size-5" aria-hidden="true" />}>
-              <span className="font-bold text-white">{siteConfig.email}</span>
-            </ContactBox>
+            {siteConfig.facebookUrl ? (
+              <ContactBox title={locale === "ar" ? "فيسبوك" : "Facebook"} icon={<span className="text-base font-black" aria-hidden="true">f</span>}>
+                <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 hover:text-white">
+                  {siteConfig.facebookUrl}
+                </a>
+              </ContactBox>
+            ) : null}
+            <CompanyDetails locale={locale} />
           </aside>
         </div>
       </section>

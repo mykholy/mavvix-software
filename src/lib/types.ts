@@ -26,7 +26,8 @@ export type SeoKey =
   | "faq"
   | "contact"
   | "privacyPolicy"
-  | "terms";
+  | "terms"
+  | "refundPolicy";
 
 export type SeoEntry = {
   title: Localized;
@@ -111,6 +112,15 @@ export type CaseModel = {
 export type FAQItem = {
   question: Localized;
   answer: Localized;
+};
+
+export type LegalDocument = {
+  title: Localized;
+  intro: Localized;
+  sections: {
+    title: Localized;
+    body: Localized;
+  }[];
 };
 
 export type ProcessStep = {

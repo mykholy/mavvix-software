@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Mavvix Software</title>
+  <defs>
+    <linearGradient id="brand-gradient" x1="12" y1="10" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="#070b12"/>
+  <path d="M22 69V28h11l15 23 15-23h11v41H62V47L51.5 63h-7L34 47v22H22Z" fill="url(#brand-gradient)"/>
+</svg>

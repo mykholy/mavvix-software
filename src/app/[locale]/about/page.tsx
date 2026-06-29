@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CTASection } from "@/components/CTASection";
+import { CompanyDetails } from "@/components/CompanyDetails";
 import { PageIntro } from "@/components/PageIntro";
 import { SectionHeader } from "@/components/SectionHeader";
 import { WhatWeDontPromise } from "@/components/WhatWeDontPromise";
@@ -34,6 +35,11 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section-pad bg-surface-primary">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <CompanyDetails locale={locale} />
         </div>
       </section>
       <WhatWeDontPromise locale={locale} />

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Mavvix Software - Web systems, websites, and e-commerce stores";
+export const alt = "Mavvix Software | مافكس للبرمجيات";
 export const size = {
   width: 1200,
   height: 630,
@@ -38,7 +38,7 @@ export default function Image() {
         >
           M
         </div>
-        <div style={{ marginTop: 42, fontSize: 72, fontWeight: 900, letterSpacing: -1 }}>
+        <div style={{ marginTop: 42, fontSize: 72, fontWeight: 900, letterSpacing: 0 }}>
           Mavvix Software
         </div>
         <div style={{ marginTop: 20, maxWidth: 850, fontSize: 34, lineHeight: 1.35, color: "#cbd5e1" }}>
