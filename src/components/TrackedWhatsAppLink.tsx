@@ -1,7 +1,4 @@
-"use client";
-
 import { createWhatsAppHref, getWhatsAppMessage } from "@/lib/whatsapp";
-import { trackEvent } from "@/lib/tracking";
 import { Locale, WhatsAppIntent } from "@/lib/types";
 
 type TrackedWhatsAppLinkProps = {
@@ -29,7 +26,10 @@ export function TrackedWhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={() => trackEvent("whatsapp_click", { locale, source, intent })}
+      data-track-event="whatsapp_click"
+      data-track-locale={locale}
+      data-track-source={source}
+      data-track-intent={intent}
     >
       {children}
     </a>

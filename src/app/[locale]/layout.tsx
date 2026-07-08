@@ -4,6 +4,7 @@ import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TrackingBridge } from "@/components/TrackingBridge";
 import { seoEntries } from "@/data/seo";
 import { getDirection } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -38,6 +39,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html lang={locale} dir={direction}>
       <body className="min-h-dvh bg-surface-primary text-slate-50 antialiased">
         <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
+        <TrackingBridge />
         <SiteHeader locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />
