@@ -1,5 +1,6 @@
-import Image from "next/image";
 "use client";
+
+import Image from "next/image";
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
