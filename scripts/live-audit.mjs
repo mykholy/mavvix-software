@@ -7,7 +7,6 @@
  * No GitHub credentials, site passwords or private data are required.
  */
 const origin = process.env.LIVE_SITE_ORIGIN || "https://mavvix.com";
-const tasks = [];
 const timeoutMs = 18000;
 const fail = [];
 const warnings = [];
