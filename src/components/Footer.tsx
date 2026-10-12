@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { footerPageLinks } from "@/data/navigation";
 import { services } from "@/data/services";
@@ -21,9 +22,7 @@ export function Footer({ locale }: FooterProps) {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1fr] lg:px-8">
         <div>
           <div className="mb-4 flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 text-sm font-black text-white">
-              M
-            </span>
+            <Image src="/brand-mark.svg" width={40} height={40} alt="" className="size-10 shrink-0 rounded-lg" />
             <div>
               <p className="font-bold text-white">{brandName}</p>
               <p className="text-xs font-semibold text-slate-500">{brandDescriptor}</p>
