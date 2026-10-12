@@ -13,7 +13,7 @@ type ContactFormProps = {
   locale: Locale;
 };
 
-type FormState = "idle" | "sending" | "success" | "error" | "whatsapp";
+type FormState = "idle" | "sending" | "success" | "error" | "handoff";
 type LeadState = {
   name: string;
   phone: string;
@@ -52,6 +52,12 @@ export function ContactForm({ locale }: ContactFormProps) {
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
   const whatsappHref = createWhatsAppHref(message);
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
+  // Only activate background lead submissions after verifying that the
+  // production webhook is configured and durably receives real enquiries.
+  const leadApiEnabled = process.env.NEXT_PUBLIC_LEADS_API_ENABLED === "true";
+  const prefersWhatsApp = isWhatsAppPreference(lead.preferredContact);
+  const prefersEmail = isEmailPreference(lead.preferredContact);
+  const directHandoff = prefersWhatsApp || !leadApiEnabled;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,10 +74,17 @@ export function ContactForm({ locale }: ContactFormProps) {
 
     trackEvent("contact_form_submit", { locale, requestedService: lead.requestedService });
 
-    if (isWhatsAppPreference(lead.preferredContact)) {
-      trackEvent("whatsapp_click", { locale, source: "contact_form_preferred_whatsapp", intent: "contact" });
-      window.open(whatsappHref, "_blank", "noopener,noreferrer");
-      setState("whatsapp");
+    if (directHandoff) {
+      const channel = prefersEmail ? "email" : "whatsapp";
+      trackEvent("contact_handoff_open", { locale, channel, source: "contact_form" });
+      if (channel === "email") {
+        // The visitor must still press Send in their email application.
+        window.location.assign(emailHref);
+      } else {
+        // Phone preference results in a WhatsApp message requesting a callback.
+        window.open(whatsappHref, "_blank", "noopener,noreferrer");
+      }
+      setState("handoff");
       return;
     }
 
@@ -154,7 +167,13 @@ export function ContactForm({ locale }: ContactFormProps) {
         </div>
       ) : null}
       {state === "success" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.success}</p> : null}
-      {state === "whatsapp" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.whatsappFallback}</p> : null}
+      {state === "handoff" ? (
+        <p role="status" className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm leading-7 text-teal-50">
+          {locale === "ar"
+            ? "جهّزنا تفاصيل طلبك في وسيلة التواصل المختارة. اضغط إرسال في واتساب أو تطبيق البريد؛ لم يتم تسجيل الطلب تلقائيًا في الموقع."
+            : "Your inquiry is prepared in your messaging app. Press Send in WhatsApp or email; the website has not stored this request automatically."}
+        </p>
+      ) : null}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
@@ -162,7 +181,13 @@ export function ContactForm({ locale }: ContactFormProps) {
           disabled={state === "sending"}
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-4 text-sm font-black text-slate-950 transition hover:bg-teal-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {state === "sending" ? dict.contact.sending : dict.contact.submit}
+          {state === "sending"
+            ? dict.contact.sending
+            : !directHandoff
+              ? dict.contact.submit
+              : prefersEmail
+                ? locale === "ar" ? "افتح البريد لإرسال الطلب" : "Open email to send"
+                : locale === "ar" ? "افتح واتساب لإرسال الطلب" : "Open WhatsApp to send"}
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </button>
         <a
@@ -175,6 +200,13 @@ export function ContactForm({ locale }: ContactFormProps) {
           {dict.common.talkWhatsapp}
         </a>
       </div>
+      {directHandoff ? (
+        <p className="mt-3 text-xs leading-6 text-slate-400">
+          {locale === "ar"
+            ? "الطلب لن يصل للشركة إلا بعد الضغط على إرسال في التطبيق الذي سيُفتح. لو اخترت الهاتف، ستُفتح رسالة واتساب تطلب من الفريق الاتصال بك."
+            : "Your request reaches us only after you press Send in the opened app. If you selected Phone, the WhatsApp draft asks our team to call you."}
+        </p>
+      ) : null}
     </form>
   );
 }
@@ -217,6 +249,11 @@ function updateLead(
   value: string,
 ) {
   setLead((current) => ({ ...current, [field]: value }));
+}
+
+function isEmailPreference(value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  return normalized === "email" || normalized === "بريد إلكتروني";
 }
 
 function isWhatsAppPreference(value: string): boolean {
