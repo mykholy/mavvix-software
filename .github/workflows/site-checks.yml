@@ -34,3 +34,5 @@ jobs:
         run: npm run build
       - name: Smoke-test localized routes, SEO output, and lead handling
         run: node scripts/smoke.mjs
+      - name: Audit production site and test one marked QA lead
+        run: node scripts/live-audit.mjs --lead-probe
