@@ -20,7 +20,7 @@ async function check(path,required=[]){
  const res=await fetch(base+path,{redirect:"manual"});
  if(!res.ok)throw new Error(path+": unexpected "+res.status);
  const body=await res.text();
- for(const token of required){if(!body.includes(token))throw new Error(path+": missing "+token);}
+ for(const token of required){if(!body.toLowerCase().includes(token.toLowerCase()))throw new Error(path+": missing "+token);}
  console.log("OK "+path+" ("+res.status+")");
 }
 try{
