@@ -15,6 +15,10 @@ export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
 
   return {
     metadataBase: new URL(siteConfig.url),
+    verification: {
+      ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+    },
     title: entry.title[locale],
     description: entry.description[locale],
     applicationName: siteConfig.name,

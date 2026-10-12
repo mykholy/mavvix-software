@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import { insights } from "@/data/insights";
+import { seoEntries } from "@/data/seo";
+import { localizePath } from "@/lib/i18n";
+import { LocaleParams, resolveLocale } from "@/lib/route";
+import { getBreadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
+
+export async function generateMetadata({params}:{params:LocaleParams}):Promise<Metadata>{
+ const locale=await resolveLocale(params);
+ return buildMetadata(locale,seoEntries.insights);
+}
+
+export default async function InsightsPage({params}:{params:LocaleParams}){
+ const locale=await resolveLocale(params);
+ const ar=locale==="ar";
+ return <>
+  <JsonLd id={"insights-breadcrumb-"+locale} data={getBreadcrumbSchema(locale,[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"المقالات والأدلة":"Insights & Guides",path:"/insights"}])}/>
+  <section className="relative overflow-hidden border-b border-white/10 bg-[#081320]">
+   <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+    <div>
+     <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-300"><BookOpen size={16}/>{ar?"مكتبة مافكس المعرفية":"Mavvix technical insights"}</span>
+     <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">{ar?"أدلة عملية لاختيار الأنظمة وتطويرها":"Useful answers before the next software decision"}</h1>
+     <p className="mt-6 max-w-xl text-base leading-8 text-slate-300">{ar?"مقالات توضّح متى تختار برنامجًا جاهزًا، ومتى تحتاج تكاملًا أو تطويرًا مخصصًا. محتوى تقني يساعدك تسأل الأسئلة الصح قبل التعاقد.":"Practical perspectives on buying, building and integrating systems. We explain trade-offs, implementation decisions and the questions worth asking before a contract."}</p>
+    </div>
+    <Image src="/visuals/editorial-library.svg" width={1200} height={720} alt={ar?"رسم توضيحي لمكتبة أدلة تقنية وأنظمة أعمال":"Editorial illustration of software system guides"} className="h-auto w-full rounded-2xl border border-white/10" priority/>
+   </div>
+  </section>
+  <section className="section-pad bg-surface-primary">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+     <div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-black text-white">{ar?"أحدث الأدلة":"Featured guides"}</h2><p className="mt-2 text-sm text-slate-400">{ar?"اختيار النظام، عمليات التشغيل، والتكاملات":"Buying decisions, operations and integrations"}</p></div><span className="text-xs text-slate-400">{insights.length} {ar?"أدلة":"guides"}</span></div>
+     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+       {insights.map(article=><Link key={article.slug} href={localizePath(locale,"/insights/"+article.slug)} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition hover:-translate-y-1 hover:border-teal-300/35">
+         <div className="relative h-44 overflow-hidden border-b border-white/10 bg-[#0d1a2a]"><Image src="/visuals/editorial-library.svg" alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover opacity-80 transition duration-500 group-hover:scale-105"/></div>
+         <div className="flex flex-1 flex-col p-6"><span className="text-xs font-semibold text-teal-300">{article.category[locale]}</span><h3 className="mt-3 text-xl font-bold leading-snug text-white">{article.title[locale]}</h3><p className="mt-3 flex-1 text-sm leading-7 text-slate-400">{article.description[locale]}</p><div className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-400"><span className="inline-flex items-center gap-2"><Clock3 size={14}/>{article.minutes} {ar?"دقائق قراءة":"min read"}</span><span className="inline-flex items-center gap-1 font-bold text-teal-200">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={15}/></span></div></div>
+       </Link>)}
+     </div>
+    </div>
+  </section>
+ </>;
+}

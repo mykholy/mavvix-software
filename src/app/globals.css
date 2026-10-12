@@ -88,3 +88,9 @@ html {
 .animate-fade-in-up {
   animation: fade-in-up 0.7s ease-out both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in-up { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

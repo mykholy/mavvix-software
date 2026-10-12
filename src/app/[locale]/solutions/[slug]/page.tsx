@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowUpRight, CheckCircle2, CircleHelp, ClipboardCheck } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
+import { solutionGuides, getSolution } from "@/data/solutions";
+import { insights } from "@/data/insights";
+import { localizePath } from "@/lib/i18n";
+import { getBreadcrumbSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
+import { absoluteUrl, siteConfig } from "@/lib/site";
+import { locales } from "@/lib/types";
+import { resolveLocale } from "@/lib/route";
+type Params=Promise<{locale:string;slug:string}>;
+export const dynamicParams=false;
+export function generateStaticParams(){return locales.flatMap(locale=>solutionGuides.map(item=>({locale,slug:item.slug})))}
+export async function generateMetadata({params}:{params:Params}):Promise<Metadata>{
+ const {slug}=await params;const locale=await resolveLocale(params);const item=getSolution(slug);if(!item)notFound();
+ return buildMetadata(locale,{path:"/solutions/"+slug,title:item.title,description:item.description});
+}
+export default async function SolutionPage({params}:{params:Params}){
+ const {slug}=await params;const locale=await resolveLocale(params);const item=getSolution(slug);if(!item)notFound();const ar=locale==="ar";
+ const breadcrumbs=[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"الحلول":"Solutions",path:"/solutions"},{name:item.title[locale],path:"/solutions/"+slug}];
+ const schema={"@context":"https://schema.org","@type":"Service",name:item.title[locale],description:item.description[locale],serviceType:item.title[locale],url:absoluteUrl("/"+locale+"/solutions/"+slug),provider:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},areaServed:{"@type":"Country",name:"Egypt"}};
+ const articles=insights.filter(x=>x.relatedSolution===slug);
+ return <>
+  <JsonLd id={"solution-schema-"+slug+"-"+locale} data={schema}/><JsonLd id={"solution-crumb-"+slug+"-"+locale} data={getBreadcrumbSchema(locale,breadcrumbs)}/>
+  <section className="border-b border-white/10 bg-[#081320]"><div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+    <div><nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-xs text-slate-400"><Link href={localizePath(locale,"/")} className="hover:text-white">{ar?"الرئيسية":"Home"}</Link><span>/</span><Link href={localizePath(locale,"/solutions")} className="hover:text-white">{ar?"الحلول":"Solutions"}</Link></nav>
+     <p className="mt-8 text-xs font-bold uppercase tracking-widest text-teal-300">{item.title[locale]}</p>
+     <h1 className="mt-4 text-3xl font-black leading-tight text-white sm:text-5xl">{item.headline[locale]}</h1><p className="mt-6 text-base leading-8 text-slate-300">{item.intro[locale]}</p>
+     <Link href={localizePath(locale,"/contact")} className="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 hover:bg-teal-200">{ar?"ناقش متطلبات شركتك":"Discuss your requirements"}<ArrowUpRight size={16}/></Link>
+    </div><Image src="/visuals/operations-map.svg" width={1200} height={720} alt={ar?"مخطط توضيحي لتدفق عمليات النظام":"Illustrative business workflow architecture"} className="w-full rounded-2xl border border-white/10" priority/>
+  </div></section>
+  <section className="section-pad bg-surface-primary"><div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8"><div><h2 className="text-3xl font-black text-white">{ar?"فين بتظهر المشكلة؟":"Where the operational gap appears"}</h2><p className="mt-5 text-base leading-9 text-slate-300">{item.problem[locale]}</p></div><div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8"><h2 className="mb-5 flex items-center gap-2 text-xl font-bold text-white"><ClipboardCheck size={22} className="text-teal-300"/>{ar?"نطاق الحل اللي يستحق التقييم":"What a useful scope should include"}</h2><ul className="space-y-4">{item.scope[locale].map(x=><li key={x} className="flex items-start gap-3 text-sm leading-7 text-slate-200"><CheckCircle2 size={18} className="mt-1 shrink-0 text-teal-300"/>{x}</li>)}</ul></div></div></section>
+  <section className="section-pad border-y border-white/10 bg-surface-secondary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="mb-7 flex items-center gap-2 text-3xl font-black text-white"><CircleHelp size={26} className="text-teal-300"/>{ar?"أسئلة لازم نحسمها قبل التسعير":"Decisions before asking for a quote"}</h2><div className="grid gap-4 sm:grid-cols-2">{item.decisions[locale].map((x,i)=><div key={x} className="rounded-xl border border-white/10 bg-white/[0.04] p-5"><span className="font-mono text-sm font-bold text-teal-300">0{i+1}</span><p className="mt-3 text-sm leading-7 text-slate-200">{x}</p></div>)}</div></div></section>
+  <section className="section-pad bg-surface-primary"><div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8"><div className="rounded-2xl border border-teal-300/20 bg-teal-300/[0.05] p-7"><h2 className="text-xl font-black text-white">{ar?"بداية تنفيذ واقعية":"A sensible first rollout"}</h2><p className="mt-4 text-sm leading-8 text-slate-200">{item.rollout[locale]}</p></div><div className="rounded-2xl border border-white/10 bg-white/[0.04] p-7"><h2 className="text-xl font-black text-white">{ar?"ملاحظة قبل الاستثمار":"Before investing"}</h2><p className="mt-4 text-sm leading-8 text-slate-300">{item.caution[locale]}</p></div></div></section>
+  {articles.length?<section className="section-pad bg-surface-secondary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="mb-6 text-2xl font-black text-white">{ar?"مقالات مرتبطة":"Related reading"}</h2><div className="grid gap-4 md:grid-cols-2">{articles.map(x=><Link key={x.slug} href={localizePath(locale,"/insights/"+x.slug)} className="rounded-xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-teal-300/30"><h3 className="font-bold text-white">{x.title[locale]}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{x.description[locale]}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-300">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={15}/></span></Link>)}</div></div></section>:null}
+  <section className="border-t border-white/10 bg-surface-primary py-12"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><h2 className="text-2xl font-black text-white">{ar?"نبدأ بتقييم الموجود قبل ما نبني جديد":"Assess existing software before building more"}</h2><p className="mt-3 text-sm leading-7 text-slate-300">{ar?"ابعت وصف العملية الحالية وأهم مشكلة بتمر بيها.":"Send us your current process and the main bottleneck."}</p></div><Link href={localizePath(locale,"/contact")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-950 hover:bg-teal-100">{ar?"اطلب مناقشة":"Start a conversation"}<ArrowUpRight size={16}/></Link></div></section>
+ </>;
+}

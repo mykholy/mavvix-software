@@ -17,6 +17,8 @@ export type SeoKey =
   | "about"
   | "services"
   | "partners"
+  | "insights"
+  | "solutions"
   | "softwareDevelopment"
   | "ecommerceStores"
   | "socialMedia"

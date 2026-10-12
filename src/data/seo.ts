@@ -7,12 +7,12 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
   home: {
     path: "",
     title: {
-      ar: "مافكس للبرمجيات | تطوير أنظمة ومواقع ومتاجر للشركات",
-      en: "Mavvix Software | Web Systems, Websites, and Digital Growth",
+      ar: "شركة تطوير أنظمة وبرمجيات وتكاملات للشركات | مافكس",
+      en: "Business Systems, Laravel & API Integrations | Mavvix",
     },
     description: {
-      ar: "مافكس للبرمجيات تطور أنظمة ويب ومواقع ومتاجر إلكترونية، وتدعم الشركات بإدارة السوشيال وأتمتة واتساب بدون وعود مبالغ فيها.",
-      en: "Mavvix Software builds web systems, websites, e-commerce stores, social media operations, and WhatsApp flows without inflated promises.",
+      ar: "مافكس تطور أنظمة أعمال ومواقع وتكاملات API، وتساعد الشركات على تنظيم التشغيل وربط الأدوات الحالية بخطة واضحة للتنفيذ والتسليم.",
+      en: "Mavvix Software designs business systems, Laravel backends and API integrations, with clear scope, practical workflows and accountable delivery.",
     },
     keywords,
   },
@@ -33,6 +33,18 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
       en: "Clear software and digital marketing services: web systems, websites, e-commerce stores, social media, ads, and WhatsApp automation.",
     },
     keywords,
+  },
+  insights: {
+    path: "/insights",
+    title: { ar: "مقالات وأدلة اختيار الأنظمة والتكاملات | مافكس", en: "Software Guides & Engineering Insights | Mavvix" },
+    description: { ar: "أدلة عملية لاختيار الأنظمة، المقارنة بين الأوفلاين والسحابي، ربط المتاجر ومراكز الصيانة، وإدارة الحجوزات والتدريب.", en: "Practical guides to software buying, offline versus cloud systems, Laravel delivery, workshop management and reliable business integrations." },
+    keywords: ["دليل اختيار برنامج", "مقالات برمجيات الشركات", "software buying guide", "business systems", "Laravel engineering"],
+  },
+  solutions: {
+    path: "/solutions",
+    title: { ar: "حلول وأنظمة للشركات حسب النشاط | مافكس", en: "Business Systems by Industry | Mavvix" },
+    description: { ar: "أدلة أنظمة الصيانة والتوزيع والعيادات ومراكز التدريب والخدمات الميدانية والمتاجر وتحديد متى تحتاج تطويرًا خاصًا.", en: "Explore practical system requirements for maintenance, wholesale, field services, clinics, training centers and e-commerce." },
+    keywords: ["أنظمة إدارة الشركات", "برنامج مركز صيانة", "برنامج مركز تدريب", "business systems integration"],
   },
   partners: {
     path: "/partners",
@@ -100,10 +112,10 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
   },
   portfolio: {
     path: "/portfolio",
-    title: { ar: "نماذج أعمال مافكس | أمثلة قابلة للتخصيص", en: "Mavvix Work Models | Selected Work Samples" },
+    title: { ar: "نماذج تطبيقية توضيحية للأنظمة | مافكس", en: "Illustrative Software Implementation Briefs | Mavvix" },
     description: {
       ar: "نماذج أعمال قابلة للتخصيص توضح طريقة التفكير في المواقع، المتاجر، الأنظمة، السوشيال، وأتمتة واتساب بدون ادعاءات وهمية.",
-      en: "Editable project models showing how Mavvix approaches websites, stores, SaaS, social media, and automation without fake claims.",
+      en: "Illustrative implementation briefs—not customer case studies—showing common workflows for websites, software, e-commerce and automation.",
     },
     keywords,
   },
