@@ -34,4 +34,6 @@ jobs:
         run: npm run build
       - name: Smoke-test localized routes, SEO output, and lead handling
         run: node scripts/smoke.mjs
+      - name: Verify every sitemap route and internal link
+        run: node scripts/site-integrity.mjs
 
