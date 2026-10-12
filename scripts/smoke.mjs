@@ -3,7 +3,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const port = "3107";
 const base = "http://127.0.0.1:" + port;
-const child = spawn("npm",["run","start","--","-p",port],{env:{...process.env,NEXT_PUBLIC_SITE_URL:"https://mavvix.com"},stdio:"pipe"});
+const child = spawn("npm",["run","start","--","-p",port],{env:{...process.env,NEXT_PUBLIC_SITE_URL:"https://mavvix.com"},stdio:"pipe",detached:true});
 let logs="";
 child.stdout.on("data",chunk=>{logs+=chunk.toString()});
 child.stderr.on("data",chunk=>{logs+=chunk.toString()});
@@ -36,5 +36,10 @@ try{
  if(!process.env.LEADS_WEBHOOK_URL && bad.status!==503)throw new Error("Contact endpoint must not accept leads silently; status "+bad.status);
  console.log("Contact API fallback checked");
 }finally{
- child.kill("SIGTERM");
+  // Terminate the whole process group: Next's child server may outlive npm.
+  if (child.pid) {
+    try { process.kill(-child.pid,"SIGTERM"); } catch { child.kill("SIGTERM"); }
+  }
+  child.stdout.destroy();
+  child.stderr.destroy();
 }
