@@ -7,6 +7,7 @@ import { contactLeadSchema, ContactLeadInput } from "@/lib/validation";
 import { createWhatsAppHref } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/tracking";
 import { Locale } from "@/lib/types";
+import { siteConfig } from "@/lib/site";
 
 type ContactFormProps = {
   locale: Locale;
@@ -50,6 +51,7 @@ export function ContactForm({ locale }: ContactFormProps) {
   const [error, setError] = useState("");
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
   const whatsappHref = createWhatsAppHref(message);
+  const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -142,7 +144,15 @@ export function ContactForm({ locale }: ContactFormProps) {
         </div>
       </div>
 
-      {error ? <p className="mt-4 rounded-lg bg-red-500/10 p-3 text-sm text-red-100">{error}</p> : null}
+      {error ? (
+        <div className="mt-4 rounded-lg border border-red-500/25 bg-red-500/10 p-4 text-sm leading-7 text-red-100" role="alert">
+          <p>{error}</p>
+          <p className="mt-2 text-slate-200">{locale === "ar" ? "لم نؤكد استلام الطلب. يمكنك إرسال نفس التفاصيل بنفسك بدل فقدها:" : "We could not confirm that your request was received. Send the same details yourself instead:"}</p>
+          <a href={emailHref} className="mt-2 inline-block font-bold text-teal-200 underline underline-offset-4 hover:text-white">
+            {locale === "ar" ? "افتح رسالة بريد جاهزة بالتفاصيل" : "Open a prefilled email"}
+          </a>
+        </div>
+      ) : null}
       {state === "success" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.success}</p> : null}
       {state === "whatsapp" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.whatsappFallback}</p> : null}
 

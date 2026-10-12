@@ -25,6 +25,15 @@ async function check(path,required=[]){
 }
 try{
  await ready();
+ const canonicalRedirect = await fetch(base+"/en/insights", {
+   redirect: "manual",
+   headers: { Host: "www.mavvix.com", "X-Forwarded-Host": "www.mavvix.com" },
+ });
+ const target = canonicalRedirect.headers.get("location") ?? "";
+ if (![307,308].includes(canonicalRedirect.status) || !target.startsWith("https://mavvix.com/en/insights")) {
+   throw new Error("www canonical redirect failed: " + canonicalRedirect.status + " -> " + target);
+ }
+ console.log("OK www to canonical hostname redirect ("+canonicalRedirect.status+")");
  await check("/ar",['lang="ar"','dir="rtl"','<h1']);
  await check("/en",['lang="en"','dir="ltr"','/en/insights']);
  await check("/en/insights",["software","/en/insights/offline-vs-cloud-business-software"]);

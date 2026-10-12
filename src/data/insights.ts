@@ -33,7 +33,7 @@ export const insights: InsightArticle[] = [
   {
     slug: "custom-software-vs-ready-made",
     category: { ar: "قرارات الاستثمار", en: "Buying decisions" },
-    title: { ar: "نظام جاهز أم تطوير خاص؟ 9 أسئلة توفر عليك تكلفة غلط", en: "Custom software vs off-the-shelf: nine questions before you buy" },
+    title: { ar: "نظام جاهز أم تطوير خاص؟ أسئلة تساعدك تختار من غير تكلفة غلط", en: "Custom software vs off-the-shelf: nine questions before you buy" },
     description: { ar: "متى يكون البرنامج الجاهز كافيًا؟ ومتى يصبح التطوير الخاص أو التكامل بين الأنظمة قرارًا اقتصاديًا أفضل؟", en: "Know when standard software is sufficient, when configuration wins and when custom development or integration is justified." },
     intro: { ar: "فكرة إن «المبرمج هيعمل حاجة على مقاسي» جذابة، لكن تخصيص كل شيء له تكلفة مستمرة في الاختبار والتحديث والدعم. في المقابل، فرض نظام جاهز على عملية مختلفة فعلًا قد يخلق أعمالًا يدوية أكثر. السؤال مش جاهز ولا خاص فقط؛ أحيانًا أفضل إجابة هي نظام جاهز مع ربط واحد صغير.", en: "Building everything yourself sounds flexible, but custom software also brings testing, upgrades and support responsibilities. Forcing a generic tool onto a truly unusual process can be equally costly. Often the best answer is an existing product plus one targeted integration." },
     date:"2026-10-12", minutes:8, relatedSolution:"wholesale-distribution-operations",
