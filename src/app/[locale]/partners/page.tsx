@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowUpRight, CheckCircle2, Code2, Database, GitPullRequest, Gauge,
-  Handshake, Layers3, LockKeyhole, PlugZap, ShieldCheck, Workflow,
+  ArrowUpRight, CheckCircle2, Code2, GitPullRequest, Gauge,
+  Handshake, Layers3, LockKeyhole, PlugZap, ShieldCheck,
 } from "lucide-react";
 import { PartnerInquiryForm } from "@/components/PartnerInquiryForm";
 import { seoEntries } from "@/data/seo";
