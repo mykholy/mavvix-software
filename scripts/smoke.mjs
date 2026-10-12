@@ -27,7 +27,7 @@ try{
  await ready();
  const canonicalRedirect = await fetch(base+"/en/insights", {
    redirect: "manual",
-   headers: { Host: "www.mavvix.com" },
+   headers: { Host: "www.mavvix.com", "X-Forwarded-Host": "www.mavvix.com" },
  });
  const target = canonicalRedirect.headers.get("location") ?? "";
  if (![307,308].includes(canonicalRedirect.status) || !target.startsWith("https://mavvix.com/en/insights")) {
