@@ -34,6 +34,25 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
     },
     keywords,
   },
+  partners: {
+    path: "/partners",
+    title: {
+      ar: "شراكات تنفيذ Laravel وBackend للوكالات | مافكس",
+      en: "White-Label Laravel & Backend Agency Partner | Mavvix",
+    },
+    description: {
+      ar: "شريك تنفيذ Backend لوكالات التصميم والتطوير: Laravel، تكاملات API، تحسين الأداء، وتجربة مدفوعة بنطاق واضح قبل عقود التنفيذ المستمرة.",
+      en: "White-label Laravel and backend delivery for digital agencies: API integrations, reliability, scoped paid pilots and reserved engineering capacity.",
+    },
+    keywords: [
+      "white label Laravel development",
+      "backend development partner",
+      "agency backend outsourcing",
+      "Laravel API integration",
+      "شراكات تنفيذ تقني",
+      "تنفيذ Laravel للوكالات",
+    ],
+  },
   softwareDevelopment: {
     path: "/services/software-development",
     title: { ar: "تطوير أنظمة ويب ومواقع للشركات | مافكس للبرمجيات", en: "Software Development and Web Systems | Mavvix" },

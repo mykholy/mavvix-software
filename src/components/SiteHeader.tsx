@@ -39,7 +39,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
           {navItems.map((item) => {
             const href = localizePath(locale, item.href);
             const isActive = pathname === href;
@@ -57,7 +57,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <Link
             href={switchLocalePath(pathname, otherLocale)}
             className="rounded-lg border border-white/10 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/[0.06]"
@@ -77,7 +77,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white xl:hidden"
           aria-label={dict.header.menu}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((value) => !value)}
@@ -87,7 +87,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
       </div>
 
       {isOpen ? (
-        <div className="border-t border-white/10 bg-surface-primary px-4 py-4 lg:hidden">
+        <div className="border-t border-white/10 bg-surface-primary px-4 py-4 xl:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-2" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link

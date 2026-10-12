@@ -3,6 +3,7 @@ import { NavItem } from "@/lib/types";
 export const navItems: NavItem[] = [
   { href: "/", label: { ar: "الرئيسية", en: "Home" } },
   { href: "/services", label: { ar: "الخدمات", en: "Services" } },
+  { href: "/partners", label: { ar: "الشركاء", en: "Partners" } },
   { href: "/packages", label: { ar: "الباقات", en: "Packages" } },
   { href: "/portfolio", label: { ar: "نماذج العمل", en: "Portfolio" } },
   { href: "/about", label: { ar: "عن مافكس", en: "About" } },
