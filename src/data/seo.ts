@@ -112,10 +112,10 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
   },
   portfolio: {
     path: "/portfolio",
-    title: { ar: "نماذج أعمال مافكس | أمثلة قابلة للتخصيص", en: "Mavvix Work Models | Selected Work Samples" },
+    title: { ar: "نماذج تطبيقية توضيحية للأنظمة | مافكس", en: "Illustrative Software Implementation Briefs | Mavvix" },
     description: {
       ar: "نماذج أعمال قابلة للتخصيص توضح طريقة التفكير في المواقع، المتاجر، الأنظمة، السوشيال، وأتمتة واتساب بدون ادعاءات وهمية.",
-      en: "Editable project models showing how Mavvix approaches websites, stores, SaaS, social media, and automation without fake claims.",
+      en: "Illustrative implementation briefs—not customer case studies—showing common workflows for websites, software, e-commerce and automation.",
     },
     keywords,
   },
