@@ -34,6 +34,18 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
     },
     keywords,
   },
+  insights: {
+    path: "/insights",
+    title: { ar: "مقالات وأدلة اختيار الأنظمة والتكاملات | مافكس", en: "Software Guides & Engineering Insights | Mavvix" },
+    description: { ar: "أدلة عملية لاختيار الأنظمة، المقارنة بين الأوفلاين والسحابي، ربط المتاجر ومراكز الصيانة، وإدارة الحجوزات والتدريب.", en: "Practical guides to software buying, offline versus cloud systems, Laravel delivery, workshop management and reliable business integrations." },
+    keywords: ["دليل اختيار برنامج", "مقالات برمجيات الشركات", "software buying guide", "business systems", "Laravel engineering"],
+  },
+  solutions: {
+    path: "/solutions",
+    title: { ar: "حلول وأنظمة للشركات حسب النشاط | مافكس", en: "Business Systems by Industry | Mavvix" },
+    description: { ar: "أدلة أنظمة الصيانة والتوزيع والعيادات ومراكز التدريب والخدمات الميدانية والمتاجر وتحديد متى تحتاج تطويرًا خاصًا.", en: "Explore practical system requirements for maintenance, wholesale, field services, clinics, training centers and e-commerce." },
+    keywords: ["أنظمة إدارة الشركات", "برنامج مركز صيانة", "برنامج مركز تدريب", "business systems integration"],
+  },
   partners: {
     path: "/partners",
     title: {
