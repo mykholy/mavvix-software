@@ -1,3 +1,4 @@
+import Image from "next/image";
 "use client";
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -27,9 +28,7 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-surface-primary/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href={localizePath(locale, "/")} className="group flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 text-sm font-black text-white shadow-[0_0_40px_rgba(37,99,235,0.35)]">
-            M
-          </span>
+          <Image src="/brand-mark.svg" width={40} height={40} alt="" className="size-10 shrink-0 rounded-lg shadow-[0_0_30px_rgba(37,99,235,0.2)]" />
           <span className="flex flex-col leading-none">
             <span className="text-base font-bold tracking-wide text-white">{brandName}</span>
             <span className={`text-[11px] text-slate-400 ${locale === "ar" ? "font-bold" : "uppercase tracking-[0.22em]"}`}>
