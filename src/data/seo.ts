@@ -7,12 +7,12 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
   home: {
     path: "",
     title: {
-      ar: "مافكس للبرمجيات | تطوير أنظمة ومواقع ومتاجر للشركات",
-      en: "Mavvix Software | Web Systems, Websites, and Digital Growth",
+      ar: "شركة تطوير أنظمة وبرمجيات وتكاملات للشركات | مافكس",
+      en: "Business Systems, Laravel & API Integrations | Mavvix",
     },
     description: {
-      ar: "مافكس للبرمجيات تطور أنظمة ويب ومواقع ومتاجر إلكترونية، وتدعم الشركات بإدارة السوشيال وأتمتة واتساب بدون وعود مبالغ فيها.",
-      en: "Mavvix Software builds web systems, websites, e-commerce stores, social media operations, and WhatsApp flows without inflated promises.",
+      ar: "مافكس تطور أنظمة أعمال ومواقع وتكاملات API، وتساعد الشركات على تنظيم التشغيل وربط الأدوات الحالية بخطة واضحة للتنفيذ والتسليم.",
+      en: "Mavvix Software designs business systems, Laravel backends and API integrations, with clear scope, practical workflows and accountable delivery.",
     },
     keywords,
   },
