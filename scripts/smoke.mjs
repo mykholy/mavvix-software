@@ -1,0 +1,40 @@
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const port = "3107";
+const base = "http://127.0.0.1:" + port;
+const child = spawn("npm",["run","start","--","-p",port],{env:{...process.env,NEXT_PUBLIC_SITE_URL:"https://mavvix.com"},stdio:"pipe"});
+let logs="";
+child.stdout.on("data",chunk=>{logs+=chunk.toString()});
+child.stderr.on("data",chunk=>{logs+=chunk.toString()});
+
+async function ready(){
+ for(let i=0;i<35;i++){
+  if(child.exitCode!==null)throw new Error("Next.js server exited before readiness: "+logs);
+  try{const r=await fetch(base+"/robots.txt");if(r.ok)return;}catch{}
+  await sleep(550);
+ }
+ throw new Error("Server did not become ready: "+logs);
+}
+async function check(path,required=[]){
+ const res=await fetch(base+path,{redirect:"manual"});
+ if(!res.ok)throw new Error(path+": unexpected "+res.status);
+ const body=await res.text();
+ for(const token of required){if(!body.includes(token))throw new Error(path+": missing "+token);}
+ console.log("OK "+path+" ("+res.status+")");
+}
+try{
+ await ready();
+ await check("/ar",['lang="ar"','dir="rtl"','<h1']);
+ await check("/en",['lang="en"','dir="ltr"','/en/insights']);
+ await check("/en/insights",["software","/en/insights/offline-vs-cloud-business-software"]);
+ await check("/ar/insights/offline-vs-cloud-business-software",['BlogPosting','hreflang','/ar/solutions/field-service-work-orders']);
+ await check("/en/solutions/maintenance-workshop-management",['BreadcrumbList','service','/en/contact']);
+ await check("/sitemap.xml",["/ar/insights/offline-vs-cloud-business-software","/en/solutions/maintenance-workshop-management"]);
+ await check("/robots.txt",["sitemap.xml"]);
+ const bad=await fetch(base+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:"en",name:"Test Lead",phone:"+201000000000",businessType:"Test Business",requestedService:"Software development",budget:"Test budget",contentReady:"Ready",startTime:"Soon",description:"Testing absent lead webhook handling",preferredContact:"Email"})});
+ if(!process.env.LEADS_WEBHOOK_URL && bad.status!==503)throw new Error("Contact endpoint must not accept leads silently; status "+bad.status);
+ console.log("Contact API fallback checked");
+}finally{
+ child.kill("SIGTERM");
+}
