@@ -19,7 +19,7 @@ export function Hero({ locale }: {locale: Locale}) {
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{dict.home.subheadline}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <TrackedWhatsAppLink locale={locale} intent="software" source="hero_primary" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-300 px-6 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-200">{dict.common.startNow}<ArrowUpRight className="size-4" aria-hidden="true"/></TrackedWhatsAppLink>
-            <Link href={localizePath(locale,"/solutions")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">{ar?"استكشف الحلول":"Explore solutions"}</Link>
+            <Link href={localizePath(locale,"/offers")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">{ar?"شاهد عروض التنفيذ والأسعار":"Explore scoped offers & prices"}</Link>
           </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2">
             {dict.home.trust.map(item=><div key={item} className="flex items-start gap-2 text-sm leading-6 text-slate-300"><CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-300" aria-hidden="true"/>{item}</div>)}
