@@ -99,7 +99,10 @@ export default async function HomePage({params}:{params:LocaleParams}) {
          <h2 className="brand-heading mt-4">{ar?"أمثلة أقرب لشغلك، بصور من الواقع.":"Real-world settings. Practical solution ideas."}</h2>
          <p className="brand-body mt-4">{ar?"صور فوتوغرافية حقيقية توضح قطاعات الأعمال، مع أفكار لحلول يمكن تطويرها. ليست صور مشاريع عملاء مافكس.":"Licensed photographs illustrate different industries and example solutions. These are not delivered client projects."}</p>
        </div>
+       <div className="flex flex-wrap items-center gap-4">
+       <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"جرّب ديمو تفاعلي":"Try an interactive demo"}<ArrowUpRight size={16}/></Link>
        <Link href={localizePath(locale,"/portfolio")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شاهد كل الأمثلة":"Explore examples"}<ArrowUpRight size={16}/></Link>
+      </div>
      </div>
      <div className="mt-9 grid gap-5 md:grid-cols-3">
        {portfolioTeaserIds.map(id=>{

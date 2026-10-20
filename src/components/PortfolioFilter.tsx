@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { localizePath } from "@/lib/i18n";
 import { caseModels, portfolioFilters } from "@/data/portfolio";
 import { Locale } from "@/lib/types";
 import { trackEvent } from "@/lib/tracking";
@@ -16,6 +18,9 @@ export function PortfolioFilter({locale}:{locale:Locale}) {
    <p className="brand-body mt-2 text-sm">
     {ar?"الصور فوتوغرافية حقيقية من Unsplash، لكن النماذج دي أفكار تطبيقية لمجالات مختلفة، مش مشاريع منشورة باسم عملاء Mavvix. أي مشروع منفذ بالفعل هنعرضه برابطه وشاشاته بعد موافقة صاحبه.":"Photography is authentic licensed imagery from Unsplash, but these are hypothetical industry solutions, not client projects. Verified delivered work will be listed separately with permission and live evidence."}
    </p>
+   <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button mt-4">
+    {ar?"جرّب ديمو متابعة الاستفسارات":"Try the interactive lead-flow demo"}
+   </Link>
   </div>
   <div role="group" aria-label={ar?"تصفية النماذج حسب النوع":"Filter by category"} className="-mx-1 mb-7 flex gap-2 overflow-x-auto px-1 pb-3">
    {portfolioFilters.map(f=><button key={f.id} type="button" aria-pressed={active===f.id}

@@ -9,11 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = Object.values(seoEntries).map((entry) => entry.path);
   const articlePaths = insights.map((article) => "/insights/" + article.slug);
   const solutionPaths = solutionGuides.map((solution) => "/solutions/" + solution.slug);
-  const uniquePaths = Array.from(new Set([...staticPaths, "/offers", ...articlePaths,...solutionPaths]));
+  const uniquePaths = Array.from(new Set([...staticPaths, "/offers", "/demos/lead-flow", ...articlePaths,...solutionPaths]));
   const articleDates = new Map(insights.map((article)=>["/insights/"+article.slug,article.date]));
   return uniquePaths.flatMap(path=>locales.map(locale=>({
     url: siteConfig.url + "/" + locale + path,
-    lastModified: new Date((articleDates.get(path) ?? "2026-10-12") + "T00:00:00Z"),
+    lastModified: new Date((articleDates.get(path) ?? (path === "/demos/lead-flow" ? "2026-10-20" : "2026-10-12")) + "T00:00:00Z"),
     changeFrequency: articleDates.has(path) ? "yearly" as const : "monthly" as const,
     priority: path === "" ? 1 : path === "/insights" || path === "/solutions" ? 0.9 : articleDates.has(path) ? 0.7 : 0.8,
     alternates: {
