@@ -11,7 +11,7 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
  const ar=locale==="ar";
  const visual=portfolioVisuals[model.id];
 
- return <article className="brand-card group flex min-w-0 flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+ return <article id={model.id} className="brand-card scroll-mt-32 group flex min-w-0 flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-xl">
   <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
    {visual
     ? <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.035]" quality={80}/>
