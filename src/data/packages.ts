@@ -302,18 +302,18 @@ export const packageGroups: PackageGroup[] = [
       {
         id: "landing-page",
         title: { ar: "صفحة هبوط", en: "Landing Page Package" },
-        price: { ar: "تبدأ من 8,900 جنيه", en: "From EGP 8,900" },
+        price: { ar: "تبدأ من 3,900 جنيه", en: "From EGP 3,900" },
         description: { ar: "لإطلاق منتج، حملة إعلانية، جمع عملاء محتملين، أو صفحة خدمة واحدة.", en: "For product launches, campaigns, lead collection, or one service page." },
-        timeline: { ar: "3–5 أيام عمل بعد اعتماد المحتوى والنطاق", en: "3–5 business days after content and scope approval" },
+        timeline: { ar: "2–4 أيام عمل للباقة الأساسية بعد تسلم المحتوى والنطاق", en: "2–4 business days for Starter after content and scope approval" },
         whatsappIntent: "software",
         requiredFromClient: softwareRequired,
         included: {
-          ar: ["تصميم صفحة واحدة احترافية", "كتابة محتوى تسويقي", "نموذج تواصل", "زر واتساب", "تصميم متجاوب", "تحسين أساسي لمحركات البحث", "ربط تتبع حسب الحاجة"],
-          en: ["Professional one-page design", "Conversion copywriting", "Contact form", "WhatsApp button", "Responsive design", "Basic SEO", "Tracking connection as needed"],
+          ar: ["صفحة واحدة بقالب احترافي قابل للتخصيص حتى 5 أقسام", "زر واتساب", "تصميم متجاوب", "عنوان ووصف SEO أساسيان", "جولتا تعديل"],
+          en: ["Customizable professional one-page template up to 5 sections", "WhatsApp CTA", "Responsive design", "Basic SEO title/description", "Two revision rounds"],
         },
         excluded: {
-          ar: ["أنظمة مخصصة", "لوحة تحكم متقدمة", "اشتراكات أدوات خارجية", "إنتاج صور أو فيديوهات"],
-          en: ["Custom systems", "Advanced admin dashboard", "External tool subscriptions", "Photo or video production"],
+          ar: ["كتابة محتوى من الصفر", "نموذج حفظ بيانات متقدم أو CRM", "أنظمة مخصصة", "دومين واستضافة واشتراكات أدوات خارجية", "إنتاج صور أو فيديوهات"],
+          en: ["From-scratch copywriting", "Advanced lead intake or CRM", "Custom systems", "Domain, hosting and third-party subscriptions", "Photo or video production"],
         },
       },
       {
