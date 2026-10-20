@@ -116,3 +116,7 @@ html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg
   *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; }
   .brand-device { transform:none!important; }
 }
+
+.theme-icon-sun { display:none; }
+html[data-theme="dark"] .theme-icon-sun { display:block; }
+html[data-theme="dark"] .theme-icon-moon { display:none; }

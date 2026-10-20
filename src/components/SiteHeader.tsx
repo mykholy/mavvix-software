@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X, Globe2 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { navItems } from "@/data/navigation";
 import { getDictionary } from "@/data/dictionary";
 import { localizePath, switchLocalePath, text } from "@/lib/i18n";
@@ -17,7 +17,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const otherLocale: Locale = locale === "ar" ? "en" : "ar";
   const navigation = navItems.filter(item=>["/","/services","/solutions","/offers","/insights","/partners"].includes(item.href));
-  useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
     <header className="brand-header sticky top-0 z-50 border-b backdrop-blur-xl">
@@ -50,7 +49,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       </div>
       {open ? <div id="mobile-navigation" className="border-t border-[var(--card-border)] bg-[var(--surface-primary)] px-4 py-4 shadow-xl lg:hidden">
         <nav aria-label={locale==="ar"?"قائمة الجوال":"Mobile menu"} className="mx-auto flex max-w-7xl flex-col gap-1">
-          {navItems.map(item=><Link key={item.href} href={localizePath(locale,item.href)} className="brand-nav-link rounded-lg px-3 py-3 text-sm font-bold">{text(item.label,locale)}</Link>)}
+          {navItems.map(item=><Link key={item.href} href={localizePath(locale,item.href)} className="brand-nav-link rounded-lg px-3 py-3 text-sm font-bold" onClick={()=>setOpen(false)}>{text(item.label,locale)}</Link>)}
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link href={switchLocalePath(pathname,otherLocale)} hrefLang={otherLocale} className="brand-button-outline text-center" onClick={()=>setOpen(false)}>{otherLocale.toUpperCase()}</Link>
             <Link href={localizePath(locale,"/contact")} className="brand-button text-center" onClick={()=>setOpen(false)}>{dict.common.quote}</Link>

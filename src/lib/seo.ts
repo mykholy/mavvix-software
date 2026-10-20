@@ -29,7 +29,7 @@ export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [{ url: absoluteUrl(siteConfig.logoPath), type: "image/svg+xml" }],
-      shortcut: [absoluteUrl("/favicon.ico")],
+      shortcut: [absoluteUrl(siteConfig.logoPath)],
     },
     keywords: entry.keywords ?? siteConfig.defaultKeywords,
     alternates: {

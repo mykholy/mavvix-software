@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, GraduationCap, HeartPulse, Scissors, Wrench, ShoppingBag, Code2, Sparkles, Compass, Layers3, Rocket, ShieldCheck, MessageCircle, CalendarDays } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, GraduationCap, HeartPulse, Scissors, Wrench, ShoppingBag, Code2, Compass, Layers3, Rocket, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
 import { IconBadge } from "@/components/IconBadge";
-import { getDictionary } from "@/data/dictionary";
 import { services } from "@/data/services";
 import { solutionGuides } from "@/data/solutions";
 import { insights } from "@/data/insights";
@@ -21,7 +20,6 @@ export async function generateMetadata({params}:{params:LocaleParams}):Promise<M
 export default async function HomePage({params}:{params:LocaleParams}) {
  const locale=await resolveLocale(params);
  const ar=locale==="ar";
- const dict=getDictionary(locale);
  const featured=services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","ai-solutions","integrations","store-setup"].includes(s.slug));
  const visible=featured.length>=6?featured:services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","store-setup","social-media"].includes(s.slug));
  const sectors=[GraduationCap,HeartPulse,Scissors,Wrench,ShoppingBag,Code2];
@@ -73,7 +71,7 @@ export default async function HomePage({params}:{params:LocaleParams}) {
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="brand-eyebrow">{ar?"باقات البداية":"Quick-start packages"}</p><h2 className="brand-heading mt-4">{ar?<>ابدأ أسرع <span className="text-blue-600">بباقة واضحة.</span></>:<>Launch faster with <span className="text-blue-600">a clear scope.</span></>}</h2><p className="brand-body mt-4">{ar?"أسعار بداية لخدمات محددة، والنطاق والتكلفة النهائية بيتأكدوا قبل التعاقد.":"Transparent starting prices, agreed inclusions and exclusions before any project begins."}</p></div><Link href={localizePath(locale,"/offers")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الباقات":"Compare quick-start offers"}<ArrowUpRight size={16}/></Link></div>
     <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-     {homepageOffers.map((offer,i)=><article key={offer.id} className={"brand-card flex flex-col p-6 "+(offer.id==="landing-business"?"ring-2 ring-blue-600":"")}>
+     {homepageOffers.map(offer=><article key={offer.id} className={"brand-card flex flex-col p-6 "+(offer.id==="landing-business"?"ring-2 ring-blue-600":"")}>
       <span className="self-start rounded-lg bg-blue-50 px-3 py-1 text-[10px] font-black text-blue-700">{ar?(offer.id==="landing-business"?"مناسب للحملات":"سعر يبدأ من"):(offer.id==="landing-business"?"For campaigns":"Starting price")}</span>
       <h3 className="mt-5 text-xl font-black">{offer.title[locale]}</h3>
       <p className="mt-3 text-3xl font-black tracking-tight">{offer.price} <span className="text-sm font-bold text-[var(--ui-muted)]">{ar?"جنيه":"EGP"}</span></p>

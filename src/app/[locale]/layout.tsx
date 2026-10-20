@@ -38,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale} dir={direction} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var v=localStorage.getItem("mavvix-theme");var t=v==="light"||v==="dark"?v:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme="light";}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var v=localStorage.getItem("mavvix-theme");var t=v==="light"||v==="dark"?v:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var m=matchMedia("(prefers-color-scheme: dark)");m.addEventListener("change",function(e){try{if(localStorage.getItem("mavvix-theme"))return;var next=e.matches?"dark":"light";document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;}catch(_){}});}catch(e){document.documentElement.dataset.theme="light";}})();` }} />
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased">
         <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
