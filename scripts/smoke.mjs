@@ -35,11 +35,13 @@ try{
  }
  console.log("OK www to canonical hostname redirect ("+canonicalRedirect.status+")");
  await check("/ar",['lang="ar"','dir="rtl"','<h1']);
+ await check("/ar/offers",["8,900","7,900","5,000","/ar/contact"]);
+ await check("/en/offers",["landing page","Lead intake","5,000"]);
  await check("/en",['lang="en"','dir="ltr"','/en/insights']);
  await check("/en/insights",["software","/en/insights/offline-vs-cloud-business-software"]);
  await check("/ar/insights/offline-vs-cloud-business-software",['BlogPosting','hreflang','/ar/solutions/field-service-work-orders']);
  await check("/en/solutions/maintenance-workshop-management",['BreadcrumbList','service','/en/contact']);
- await check("/sitemap.xml",["/ar/insights/offline-vs-cloud-business-software","/en/solutions/maintenance-workshop-management"]);
+ await check("/sitemap.xml",["/ar/insights/offline-vs-cloud-business-software","/en/solutions/maintenance-workshop-management","/ar/offers","/en/offers"]);
  await check("/robots.txt",["sitemap.xml"]);
  const bad=await fetch(base+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:"en",name:"Test Lead",phone:"+201000000000",businessType:"Test Business",requestedService:"Software development",budget:"Test budget",contentReady:"Ready",startTime:"Soon",description:"Testing absent lead webhook handling",preferredContact:"Email"})});
  if(!process.env.LEADS_WEBHOOK_URL && bad.status!==503)throw new Error("Contact endpoint must not accept leads silently; status "+bad.status);
