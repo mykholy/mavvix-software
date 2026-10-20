@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, MessageCircle, ArrowLeftRight, CalendarDays, UserRoundCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, MessageCircle, ArrowLeftRight, CalendarDays } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { localizePath } from "@/lib/i18n";
 import { getDictionary } from "@/data/dictionary";
