@@ -120,3 +120,13 @@ html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg
 .theme-icon-sun { display:none; }
 html[data-theme="dark"] .theme-icon-sun { display:block; }
 html[data-theme="dark"] .theme-icon-moon { display:none; }
+
+/* Light and dark fixes: keep old pages readable without overriding intentional brand-dark sections. */
+html[data-theme="dark"] .brand-card { box-shadow: 0 6px 24px #00000020; }
+html[data-theme="dark"] .brand-soft .brand-card, html[data-theme="dark"] .brand-surface .brand-card { background: var(--card); }
+html[data-theme="dark"] .brand-card .text-blue-600 { color:#76b6ff; }
+html:not([data-theme="dark"]) .brand-dark .text-white { color:#fff; }
+html:not([data-theme="dark"]) .brand-dark .brand-button-outline { color:#fff; border-color:#9db6d0; }
+html[data-theme="dark"] .site-intro .text-slate-300 { color:#c9d8e9; }
+html[lang="ar"] .brand-gradient-text { line-height:inherit; }
+.brand-photo { object-position: center center; }
