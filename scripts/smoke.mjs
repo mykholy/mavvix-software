@@ -35,7 +35,7 @@ try{
  }
  console.log("OK www to canonical hostname redirect ("+canonicalRedirect.status+")");
  await check("/ar",['lang="ar"','dir="rtl"','<h1']);
- await check("/ar/offers",["8,900","7,900","5,000","/ar/contact"]);
+ await check("/ar/offers",["3,900","5,900","8,900","7,900","5,000","/ar/contact"]);
  await check("/en/offers",["landing page","Lead intake","5,000"]);
  await check("/en",['lang="en"','dir="ltr"','/en/insights']);
  await check("/en/insights",["software","/en/insights/offline-vs-cloud-business-software"]);
