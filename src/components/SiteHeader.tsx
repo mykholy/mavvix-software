@@ -22,10 +22,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     <header className="brand-header sticky top-0 z-50 border-b backdrop-blur-xl">
       <div className="mx-auto flex min-h-[84px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href={localizePath(locale,"/")} aria-label={locale==="ar"?"مافكس للبرمجيات - الرئيسية":"Mavvix Software - Home"} className="flex shrink-0 items-center gap-2.5">
-          <Image src="/brand/icon-192.png" alt="" width={54} height={54} priority className="size-[54px] rounded-[13px]"/>
-          <span className="flex flex-col leading-none">
-            <span className="text-[24px] font-black tracking-tight">Mavvix</span>
-            <span className="mt-1 text-[12px] font-bold uppercase tracking-[.18em] text-[var(--ui-muted)]">Software</span>
+          <span className="relative inline-flex shrink-0 items-center" aria-hidden="true">
+            <Image src="/brand/logo-light.png" alt="" width={260} height={64} priority className="brand-logo-light h-auto w-[174px] sm:w-[204px]" />
+            <Image src="/brand/logo-dark.png" alt="" width={260} height={64} className="brand-logo-dark h-auto w-[174px] sm:w-[204px]" />
           </span>
         </Link>
         <nav aria-label={locale==="ar"?"التنقل الرئيسي":"Main navigation"} className="hidden items-center gap-1 xl:flex">
