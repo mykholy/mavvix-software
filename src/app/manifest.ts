@@ -11,13 +11,6 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#081729",
     lang: "ar",
     dir: "rtl",
-    icons: [
-      {
-        src: "/brand-mark.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        purpose: "any",
-      },
-    ],
+    icons: [{src:"/brand/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"}],
   };
 }
