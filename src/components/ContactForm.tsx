@@ -128,8 +128,8 @@ export function ContactForm({ locale }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6">
-      <h2 className="text-2xl font-black text-white">{dict.contact.formTitle}</h2>
+    <form onSubmit={handleSubmit} className="brand-card p-6 sm:p-8">
+      <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={dict.contact.name}>
           <input className="form-field" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
@@ -244,7 +244,7 @@ export function ContactForm({ locale }: ContactFormProps) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-bold text-slate-200">{label}</span>
+      <span className="mb-2 block text-sm font-bold text-[var(--foreground)]">{label}</span>
       {children}
     </label>
   );
