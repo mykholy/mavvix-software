@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "brand:check": "node scripts/brand-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",

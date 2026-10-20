@@ -174,21 +174,21 @@ export function ContactForm({ locale }: ContactFormProps) {
       </div>
 
       {error ? (
-        <div className="mt-4 rounded-lg border border-red-500/25 bg-red-500/10 p-4 text-sm leading-7 text-red-100" role="alert">
+        <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm leading-7 text-[var(--foreground)]" role="alert">
           <p>{error}</p>
-          <p className="mt-2 text-slate-200">{locale === "ar" ? "لم نؤكد استلام الطلب. يمكنك إرسال نفس التفاصيل بنفسك بدل فقدها:" : "We could not confirm that your request was received. Send the same details yourself instead:"}</p>
+          <p className="mt-2 text-[var(--ui-muted)]">{locale === "ar" ? "لم نؤكد استلام الطلب. يمكنك إرسال نفس التفاصيل بنفسك بدل فقدها:" : "We could not confirm that your request was received. Send the same details yourself instead:"}</p>
           <div className="mt-2 flex flex-wrap gap-4">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 underline underline-offset-4 hover:text-white">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
               {locale === "ar" ? "أرسل التفاصيل مباشرة عبر واتساب" : "Send details via WhatsApp"}
             </a>
-            <a href={emailHref} className="font-bold text-teal-200 underline underline-offset-4 hover:text-white">
+            <a href={emailHref} className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
               {locale === "ar" ? "أرسل التفاصيل بالبريد" : "Send details by email"}
             </a>
           </div>
         </div>
       ) : null}
       {state === "success" ? (
-        <div role="status" className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm leading-7 text-teal-50">
+        <div role="status" className="mt-4 rounded-lg border border-teal-500/20 bg-teal-300/10 p-3 text-sm leading-7 text-[var(--foreground)]">
           <p>{dict.contact.success}</p>
           {prefersWhatsApp ? (
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-bold underline underline-offset-4">
@@ -198,7 +198,7 @@ export function ContactForm({ locale }: ContactFormProps) {
         </div>
       ) : null}
       {state === "handoff" ? (
-        <p role="status" className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm leading-7 text-teal-50">
+        <p role="status" className="mt-4 rounded-lg border border-teal-500/20 bg-teal-300/10 p-3 text-sm leading-7 text-[var(--foreground)]">
           {locale === "ar"
             ? "جهّزنا تفاصيل طلبك في وسيلة التواصل المختارة. اضغط إرسال في واتساب أو تطبيق البريد؛ لم يتم تسجيل الطلب تلقائيًا في الموقع."
             : "Your inquiry is prepared in your messaging app. Press Send in WhatsApp or email; the website has not stored this request automatically."}
@@ -209,7 +209,7 @@ export function ContactForm({ locale }: ContactFormProps) {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-4 text-sm font-black text-slate-950 transition hover:bg-teal-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="brand-button disabled:cursor-not-allowed disabled:opacity-60"
         >
           {state === "sending"
             ? dict.contact.sending
@@ -224,14 +224,14 @@ export function ContactForm({ locale }: ContactFormProps) {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-lg border border-white/15 px-5 py-4 text-sm font-bold text-white hover:bg-white/[0.06]"
+          className="brand-button-outline"
           onClick={() => trackEvent("whatsapp_click", { locale, source: "contact_form_fallback", intent: "contact" })}
         >
           {dict.common.talkWhatsapp}
         </a>
       </div>
       {directHandoff ? (
-        <p className="mt-3 text-xs leading-6 text-slate-400">
+        <p className="mt-3 text-xs leading-6 text-[var(--ui-muted)]">
           {locale === "ar"
             ? "الطلب لن يصل للشركة إلا بعد الضغط على إرسال في التطبيق الذي سيُفتح. لو اخترت الهاتف، ستُفتح رسالة واتساب تطلب من الفريق الاتصال بك."
             : "Your request reaches us only after you press Send in the opened app. If you selected Phone, the WhatsApp draft asks our team to call you."}

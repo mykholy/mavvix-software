@@ -26,7 +26,7 @@ export default async function PackagesPage({ params }: { params: LocaleParams })
       <PageIntro title={dict.pages.packagesTitle} text={dict.pages.packagesText} eyebrow={dict.pages.eyebrows.packages} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 rounded-xl border border-teal-300/20 bg-teal-300/[0.06] p-5 text-sm leading-7 text-teal-50">
+          <div className="mb-10 brand-card border-s-4 border-s-blue-600 p-5 text-sm leading-7">
             <strong>{dict.packages.pricingNoteLabel}: </strong>
             {pricingNote[locale]}
             <br />

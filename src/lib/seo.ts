@@ -28,7 +28,7 @@ export function buildMetadata(locale: Locale, entry: SeoEntry): Metadata {
     category: "technology",
     manifest: "/manifest.webmanifest",
     icons: {
-      icon: [{ url: absoluteUrl(siteConfig.logoPath), type: "image/svg+xml" }],
+      icon: [{ url: absoluteUrl(siteConfig.logoPath), type: "image/png" }],
       shortcut: [absoluteUrl(siteConfig.logoPath)],
     },
     keywords: entry.keywords ?? siteConfig.defaultKeywords,

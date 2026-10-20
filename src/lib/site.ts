@@ -57,7 +57,7 @@ export const siteConfig = {
     { ar: "أتمتة العمليات التجارية", en: "Business automation" },
   ] satisfies Record<Locale, string>[],
   defaultOgImagePath: "/opengraph-image",
-  logoPath: "/brand-mark.svg",
+  logoPath: "/brand/icon-192.png",
   supportedLocales: ["ar", "en"] as const,
   defaultRobots: {
     index: true,

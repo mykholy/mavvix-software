@@ -37,7 +37,7 @@ async function main(){
     if(r.status!==200||!xml.includes("<urlset")||paths.length<60)throw new Error("status="+r.status+", entries="+paths.length);
     const uniq=new Set(paths);if(uniq.size!==paths.length)throw new Error("duplicate URL(s)");
     if(paths.some(x=>!x.startsWith(origin+"/")))throw new Error("noncanonical hostname in sitemap");
-    for(const must of ["/ar/insights","/en/insights","/ar/solutions","/en/solutions","/en/partners"])if(!paths.includes(origin+must))throw new Error("missing "+must);
+    for(const must of ["/ar/insights","/en/insights","/ar/solutions","/en/solutions","/en/partners","/ar/demos/lead-flow","/en/demos/lead-flow"])if(!paths.includes(origin+must))throw new Error("missing "+must);
     return paths.length+" unique canonical URLs";
   });
   const batches=[];
@@ -60,7 +60,7 @@ async function main(){
   }
   console.log("PASS HTTP/Canonical "+checked+"/"+paths.length);
   if(missingMeta)warnings.push("Missing hreflang on "+missingMeta+" pages");
-  for(const path of ["/visuals/hero-workflow.svg","/visuals/editorial-library.svg","/visuals/operations-map.svg","/visuals/ai-team-concept.webp","/opengraph-image","/brand-mark.svg"]){
+  for(const path of ["/visuals/hero-workflow.svg","/visuals/editorial-library.svg","/visuals/operations-map.svg","/visuals/ai-team-concept.webp","/opengraph-image","/brand/logo-light.png","/brand/logo-dark.png","/brand/icon-192.png","/favicon.ico"]){
     await check("asset "+path,async()=>{
       const r=await request(origin+path);if(r.status!==200)throw new Error("HTTP "+r.status);
       const type=r.headers.get("content-type")||"";

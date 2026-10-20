@@ -42,31 +42,31 @@ export default async function InsightArticlePage({params}:{params:Params}){
     </div>
    </header>
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-     <Image src="/visuals/editorial-library.svg" width={1200} height={720} alt={ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations"} className="w-full rounded-xl border border-white/10" priority/>
+     <Image src="/visuals/editorial-library.svg" width={1200} height={720} alt={ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations"} className="w-full rounded-xl border border-[var(--card-border)]" priority/>
      <p className="mt-2 text-xs text-slate-500">{ar?"رسم توضيحي، وليس لقطة من نظام عميل":"Illustrative artwork, not a client product screenshot"}</p>
      <div className="mt-12 space-y-12">
-       {article.sections.map((section,index)=><section key={index} className="border-b border-white/10 pb-10 last:border-b-0">
-          <h2 className="mb-5 text-2xl font-black leading-snug text-white">{section.heading[locale]}</h2>
-          <p className="text-base leading-9 text-slate-300">{section.body[locale]}</p>
-          {section.checklist?<ul className="mt-6 space-y-3 rounded-xl border border-teal-300/15 bg-teal-300/[0.05] p-5">{section.checklist[locale].map(line=><li key={line} className="flex items-start gap-3 text-sm leading-7 text-slate-200"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-300"/>{line}</li>)}</ul>:null}
+       {article.sections.map((section,index)=><section key={index} className="border-b border-[var(--card-border)] pb-10 last:border-b-0">
+          <h2 className="mb-5 text-2xl font-black leading-snug text-[var(--foreground)]">{section.heading[locale]}</h2>
+          <p className="text-base leading-9 text-[var(--ui-muted)]">{section.body[locale]}</p>
+          {section.checklist?<ul className="mt-6 space-y-3 rounded-xl border border-teal-300/15 bg-teal-300/[0.05] p-5">{section.checklist[locale].map(line=><li key={line} className="flex items-start gap-3 text-sm leading-7 text-[var(--ui-muted)]"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-300"/>{line}</li>)}</ul>:null}
         </section>)}
      </div>
      <aside className="mt-8 rounded-2xl border border-teal-300/20 bg-teal-300/[0.06] p-6 sm:p-8">
-       <h2 className="text-xl font-black text-white">{ar?"الخلاصة العملية":"Practical takeaway"}</h2><p className="mt-4 text-base leading-8 text-slate-200">{article.takeaway[locale]}</p>
+       <h2 className="text-xl font-black text-[var(--foreground)]">{ar?"الخلاصة العملية":"Practical takeaway"}</h2><p className="mt-4 text-base leading-8 text-[var(--ui-muted)]">{article.takeaway[locale]}</p>
      </aside>
-     {related?<div className="mt-9 rounded-xl border border-white/15 bg-white/[0.04] p-6">
-        <p className="text-xs font-semibold text-teal-300">{ar?"دليل الحل المرتبط":"Related solution guide"}</p>
-        <h3 className="mt-2 text-lg font-bold text-white">{related.title[locale]}</h3>
-        <p className="mt-2 text-sm leading-7 text-slate-400">{related.description[locale]}</p>
-        <Link href={localizePath(locale,"/solutions/"+related.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">{ar?"استكشف متطلبات الحل":"Explore the solution"}<ArrowUpRight size={16}/></Link>
+     {related?<div className="mt-9 brand-card p-6">
+        <p className="text-xs font-semibold text-[var(--ui-link)]">{ar?"دليل الحل المرتبط":"Related solution guide"}</p>
+        <h3 className="mt-2 text-lg font-bold text-[var(--foreground)]">{related.title[locale]}</h3>
+        <p className="mt-2 text-sm leading-7 text-[var(--ui-muted)]">{related.description[locale]}</p>
+        <Link href={localizePath(locale,"/solutions/"+related.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:text-[var(--foreground)]">{ar?"استكشف متطلبات الحل":"Explore the solution"}<ArrowUpRight size={16}/></Link>
      </div>:null}
-     <div className="mt-10 rounded-xl border border-white/10 p-6">
-       <h2 className="text-xl font-bold text-white">{ar?"عايز تراجع احتياج شركتك قبل شراء نظام؟":"Need to scope a system before purchasing?"}</h2>
-       <p className="mt-3 text-sm leading-7 text-slate-300">{ar?"ابعتلنا وصف المشكلة والأدوات الحالية، ونبدأ بتحديد الخطوة المناسبة دون افتراض إنك محتاج تطوير جديد.":"Tell us about your existing tools and actual bottleneck. We can start by deciding whether configuration, integration or custom development is justified."}</p>
-       <Link href={localizePath(locale,"/contact")} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-teal-100">{ar?"ناقش احتياجك":"Discuss your requirements"}<ArrowUpRight size={16}/></Link>
+     <div className="mt-10 rounded-xl border border-[var(--card-border)] p-6">
+       <h2 className="text-xl font-bold text-[var(--foreground)]">{ar?"عايز تراجع احتياج شركتك قبل شراء نظام؟":"Need to scope a system before purchasing?"}</h2>
+       <p className="mt-3 text-sm leading-7 text-[var(--ui-muted)]">{ar?"ابعتلنا وصف المشكلة والأدوات الحالية، ونبدأ بتحديد الخطوة المناسبة دون افتراض إنك محتاج تطوير جديد.":"Tell us about your existing tools and actual bottleneck. We can start by deciding whether configuration, integration or custom development is justified."}</p>
+       <Link href={localizePath(locale,"/contact")} className="mt-5 brand-button">{ar?"ناقش احتياجك":"Discuss your requirements"}<ArrowUpRight size={16}/></Link>
      </div>
    </div>
   </article>
-  <section className="section-pad border-t border-white/10 bg-surface-secondary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="mb-7 inline-flex items-center gap-2 text-2xl font-black text-white"><BookOpen size={22}/>{ar?"أدلة تانية ممكن تفيدك":"Read next"}</h2><div className="grid gap-4 md:grid-cols-3">{other.map(item=><Link key={item.slug} href={localizePath(locale,"/insights/"+item.slug)} className="rounded-xl border border-white/10 p-5 transition hover:border-teal-300/30"><p className="text-xs text-teal-300">{item.category[locale]}</p><h3 className="mt-3 font-bold leading-7 text-white">{item.title[locale]}</h3><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-400">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={14}/></span></Link>)}</div></div></section>
+  <section className="section-pad border-t border-[var(--card-border)] bg-surface-secondary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="mb-7 inline-flex items-center gap-2 text-2xl font-black text-[var(--foreground)]"><BookOpen size={22}/>{ar?"أدلة تانية ممكن تفيدك":"Read next"}</h2><div className="grid gap-4 md:grid-cols-3">{other.map(item=><Link key={item.slug} href={localizePath(locale,"/insights/"+item.slug)} className="rounded-xl border border-[var(--card-border)] p-5 transition hover:border-teal-300/30"><p className="text-xs text-[var(--ui-link)]">{item.category[locale]}</p><h3 className="mt-3 font-bold leading-7 text-[var(--foreground)]">{item.title[locale]}</h3><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ui-muted)]">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={14}/></span></Link>)}</div></div></section>
  </>;
 }

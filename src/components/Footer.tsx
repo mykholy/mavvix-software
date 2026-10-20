@@ -14,8 +14,7 @@ export function Footer({locale}:{locale:Locale}) {
   <div className="mx-auto grid max-w-7xl gap-9 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:px-8">
    <div>
     <Link href={localizePath(locale,"/")} className="flex items-center gap-3">
-      <Image src="/brand-mark.svg" alt="" width={50} height={50} className="size-12"/>
-      <span className="flex flex-col leading-none"><span className="text-xl font-black text-white">Mavvix</span><span className="mt-1 text-xs font-bold tracking-widest text-blue-100">SOFTWARE</span></span>
+      <Image src="/brand/logo-dark.png" alt="" width={260} height={64} className="h-auto w-[210px] sm:w-[235px]"/>
     </Link>
     <p className="mt-5 max-w-xs text-sm leading-8 text-slate-300">{dict.footer.summary}</p>
     <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-cyan-300">SOFTWARE TODAY. A SMARTER TOMORROW.</p>
