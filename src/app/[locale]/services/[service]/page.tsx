@@ -136,7 +136,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
             <SectionHeader title={dict.serviceDetail.importantNotes} />
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {text(service.notes, locale).map((note) => (
-                <div key={note} className="rounded-xl border border-teal-300/20 bg-teal-300/[0.06] p-5 text-sm leading-7 text-teal-50">
+                <div key={note} className="brand-card p-5 text-sm leading-7">
                   {note}
                 </div>
               ))}
@@ -149,7 +149,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
 
       <section className="bg-surface-primary pb-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <Link href={localizePath(locale, "/packages")} className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-4 text-sm font-bold text-white hover:bg-white/[0.06]">
+          <Link href={localizePath(locale, "/packages")} className="brand-button-outline">
             {dict.common.viewPackages}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
