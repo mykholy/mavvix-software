@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Web systems, websites, e-commerce stores, and business automation for growing companies.",
     start_url: "/ar",
     display: "standalone",
-    background_color: "#070b12",
-    theme_color: "#070b12",
+    background_color: "#f8fafc",
+    theme_color: "#081729",
     lang: "ar",
     dir: "rtl",
     icons: [

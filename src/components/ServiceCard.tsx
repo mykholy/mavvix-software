@@ -1,38 +1,16 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { IconBadge } from "@/components/IconBadge";
 import { getDictionary } from "@/data/dictionary";
 import { localizePath, text } from "@/lib/i18n";
-import { Locale, Service } from "@/lib/types";
-import { IconBadge } from "@/components/IconBadge";
-
-type ServiceCardProps = {
-  service: Service;
-  locale: Locale;
-};
-
-export function ServiceCard({ service, locale }: ServiceCardProps) {
-  const dict = getDictionary(locale);
-
-  return (
-    <article className="group flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.045] p-5 transition hover:-translate-y-1 hover:border-teal-300/35 hover:bg-white/[0.07]">
-      <IconBadge name={service.icon} />
-      <h3 className="mt-5 text-xl font-bold text-white">{text(service.title, locale)}</h3>
-      <p className="mt-3 flex-1 text-sm leading-7 text-slate-300">{text(service.shortDescription, locale)}</p>
-      <ul className="mt-5 space-y-2">
-        {text(service.outputs, locale).map((output) => (
-          <li key={output} className="flex gap-2 text-sm text-slate-400">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-300" />
-            <span>{output}</span>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={localizePath(locale, service.href)}
-        className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal-200 transition group-hover:text-white"
-      >
-        {dict.common.learnMore}
-        <ArrowUpRight aria-hidden="true" className="size-4" />
-      </Link>
-    </article>
-  );
+import type { Locale, Service } from "@/lib/types";
+export function ServiceCard({service,locale}:{service:Service;locale:Locale}) {
+ const dict=getDictionary(locale);
+ return <article className="brand-card group flex h-full flex-col p-6 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+  <IconBadge name={service.icon}/>
+  <h3 className="mt-6 text-xl font-black leading-7">{text(service.title,locale)}</h3>
+  <p className="brand-body mt-3 flex-1 text-sm">{text(service.shortDescription,locale)}</p>
+  <ul className="mt-5 space-y-2">{text(service.outputs,locale).slice(0,3).map(item=><li key={item} className="flex gap-2 text-xs leading-6 text-[var(--ui-muted)]"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-blue-500"/>{item}</li>)}</ul>
+  <Link href={localizePath(locale,service.href)} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{dict.common.learnMore}<ArrowUpRight size={16} aria-hidden="true"/></Link>
+ </article>;
 }

@@ -6,6 +6,7 @@ export const navItems: NavItem[] = [
   { href: "/solutions", label: { ar: "الأنظمة", en: "Solutions" } },
   { href: "/insights", label: { ar: "المقالات", en: "Insights" } },
   { href: "/partners", label: { ar: "الشركاء", en: "Partners" } },
+  { href: "/offers", label: { ar: "عروض التنفيذ", en: "Quick offers" } },
   { href: "/packages", label: { ar: "الباقات", en: "Packages" } },
   { href: "/contact", label: { ar: "تواصل", en: "Contact" } },
 ];

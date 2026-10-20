@@ -57,13 +57,28 @@ export function ContactForm({ locale }: ContactFormProps) {
   const leadApiEnabled = process.env.NEXT_PUBLIC_LEADS_API_ENABLED === "true";
   const prefersWhatsApp = isWhatsAppPreference(lead.preferredContact);
   const prefersEmail = isEmailPreference(lead.preferredContact);
-  const directHandoff = prefersWhatsApp || !leadApiEnabled;
+  // Once durable delivery is configured, all preferences use the same lead intake.
+  // Without a verified endpoint we retain honest manual handoff messaging.
+  const directHandoff = !leadApiEnabled;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
-    const payload: ContactLeadInput = { ...lead, locale };
+    const query = new URLSearchParams(window.location.search);
+    const payload: ContactLeadInput = {
+      ...lead,
+      locale,
+      attribution: {
+        landingPage: window.location.pathname.slice(0, 200),
+        referrer: document.referrer.slice(0, 500),
+        utmSource: query.get("utm_source")?.slice(0, 120) ?? undefined,
+        utmMedium: query.get("utm_medium")?.slice(0, 120) ?? undefined,
+        utmCampaign: query.get("utm_campaign")?.slice(0, 120) ?? undefined,
+        utmContent: query.get("utm_content")?.slice(0, 120) ?? undefined,
+        utmTerm: query.get("utm_term")?.slice(0, 120) ?? undefined,
+      },
+    };
     const parsed = contactLeadSchema.safeParse(payload);
 
     if (!parsed.success) {
@@ -103,7 +118,8 @@ export function ContactForm({ locale }: ContactFormProps) {
 
       trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
       setState("success");
-      setLead(createInitialLead(locale));
+      // Keep the submitted details available for an optional WhatsApp follow-up.
+      // Resetting here would turn the WhatsApp link into an empty draft.
     } catch {
       trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
       setState("error");
@@ -112,8 +128,8 @@ export function ContactForm({ locale }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6">
-      <h2 className="text-2xl font-black text-white">{dict.contact.formTitle}</h2>
+    <form onSubmit={handleSubmit} className="brand-card p-6 sm:p-8">
+      <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={dict.contact.name}>
           <input className="form-field" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
@@ -161,12 +177,26 @@ export function ContactForm({ locale }: ContactFormProps) {
         <div className="mt-4 rounded-lg border border-red-500/25 bg-red-500/10 p-4 text-sm leading-7 text-red-100" role="alert">
           <p>{error}</p>
           <p className="mt-2 text-slate-200">{locale === "ar" ? "لم نؤكد استلام الطلب. يمكنك إرسال نفس التفاصيل بنفسك بدل فقدها:" : "We could not confirm that your request was received. Send the same details yourself instead:"}</p>
-          <a href={emailHref} className="mt-2 inline-block font-bold text-teal-200 underline underline-offset-4 hover:text-white">
-            {locale === "ar" ? "افتح رسالة بريد جاهزة بالتفاصيل" : "Open a prefilled email"}
-          </a>
+          <div className="mt-2 flex flex-wrap gap-4">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 underline underline-offset-4 hover:text-white">
+              {locale === "ar" ? "أرسل التفاصيل مباشرة عبر واتساب" : "Send details via WhatsApp"}
+            </a>
+            <a href={emailHref} className="font-bold text-teal-200 underline underline-offset-4 hover:text-white">
+              {locale === "ar" ? "أرسل التفاصيل بالبريد" : "Send details by email"}
+            </a>
+          </div>
         </div>
       ) : null}
-      {state === "success" ? <p className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm text-teal-50">{dict.contact.success}</p> : null}
+      {state === "success" ? (
+        <div role="status" className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm leading-7 text-teal-50">
+          <p>{dict.contact.success}</p>
+          {prefersWhatsApp ? (
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-bold underline underline-offset-4">
+              {locale === "ar" ? "افتح واتساب لمتابعة طلبك (اختياري)" : "Continue on WhatsApp (optional)"}
+            </a>
+          ) : null}
+        </div>
+      ) : null}
       {state === "handoff" ? (
         <p role="status" className="mt-4 rounded-lg bg-teal-300/10 p-3 text-sm leading-7 text-teal-50">
           {locale === "ar"
@@ -214,7 +244,7 @@ export function ContactForm({ locale }: ContactFormProps) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-bold text-slate-200">{label}</span>
+      <span className="mb-2 block text-sm font-bold text-[var(--foreground)]">{label}</span>
       {children}
     </label>
   );

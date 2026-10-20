@@ -49,12 +49,12 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
 
 function ContactBox({ title, children, icon }: { title: string; children: React.ReactNode; icon?: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.045] p-5">
-      <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-slate-400">
+    <div className="brand-card p-6">
+      <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-[var(--ui-muted)]">
         {icon}
         {title}
       </div>
-      <div className="break-words text-sm leading-7 text-slate-300">{children}</div>
+      <div className="break-words text-sm leading-7 text-[var(--ui-muted)]">{children}</div>
     </div>
   );
 }

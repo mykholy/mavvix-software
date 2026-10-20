@@ -302,18 +302,18 @@ export const packageGroups: PackageGroup[] = [
       {
         id: "landing-page",
         title: { ar: "صفحة هبوط", en: "Landing Page Package" },
-        price: { ar: "تبدأ حسب نطاق الصفحة", en: "Starts based on page scope" },
+        price: { ar: "تبدأ من 3,900 جنيه", en: "From EGP 3,900" },
         description: { ar: "لإطلاق منتج، حملة إعلانية، جمع عملاء محتملين، أو صفحة خدمة واحدة.", en: "For product launches, campaigns, lead collection, or one service page." },
-        timeline: { ar: "5-10 أيام عمل", en: "5-10 business days" },
+        timeline: { ar: "2–4 أيام عمل للباقة الأساسية بعد تسلم المحتوى والنطاق", en: "2–4 business days for Starter after content and scope approval" },
         whatsappIntent: "software",
         requiredFromClient: softwareRequired,
         included: {
-          ar: ["تصميم صفحة واحدة احترافية", "كتابة محتوى تسويقي", "نموذج تواصل", "زر واتساب", "تصميم متجاوب", "تحسين أساسي لمحركات البحث", "ربط تتبع حسب الحاجة"],
-          en: ["Professional one-page design", "Conversion copywriting", "Contact form", "WhatsApp button", "Responsive design", "Basic SEO", "Tracking connection as needed"],
+          ar: ["صفحة واحدة بقالب احترافي قابل للتخصيص حتى 5 أقسام", "زر واتساب", "تصميم متجاوب", "عنوان ووصف SEO أساسيان", "جولتا تعديل"],
+          en: ["Customizable professional one-page template up to 5 sections", "WhatsApp CTA", "Responsive design", "Basic SEO title/description", "Two revision rounds"],
         },
         excluded: {
-          ar: ["أنظمة مخصصة", "لوحة تحكم متقدمة", "اشتراكات أدوات خارجية", "إنتاج صور أو فيديوهات"],
-          en: ["Custom systems", "Advanced admin dashboard", "External tool subscriptions", "Photo or video production"],
+          ar: ["كتابة محتوى من الصفر", "نموذج حفظ بيانات متقدم أو CRM", "أنظمة مخصصة", "دومين واستضافة واشتراكات أدوات خارجية", "إنتاج صور أو فيديوهات"],
+          en: ["From-scratch copywriting", "Advanced lead intake or CRM", "Custom systems", "Domain, hosting and third-party subscriptions", "Photo or video production"],
         },
       },
       {
@@ -357,7 +357,7 @@ export const packageGroups: PackageGroup[] = [
       { label: { ar: "الصفحات / الخصائص", en: "Pages / features" }, values: { "landing-page": { ar: "صفحة واحدة", en: "One page" }, "business-website": { ar: "5-8 صفحات", en: "5-8 pages" }, "custom-system": { ar: "حسب التحليل", en: "Based on analysis" } } },
       { label: { ar: "النماذج وواتساب", en: "Forms and WhatsApp" }, values: { "landing-page": { ar: "شامل", en: "Included" }, "business-website": { ar: "شامل", en: "Included" }, "custom-system": { ar: "حسب الحاجة", en: "As needed" } } },
       { label: { ar: "لوحة التحكم", en: "Admin / dashboard" }, values: { "landing-page": { ar: "غير شامل", en: "Not included" }, "business-website": { ar: "بسيطة عند الحاجة", en: "Simple if needed" }, "custom-system": { ar: "شامل حسب النطاق", en: "Included by scope" } } },
-      { label: { ar: "المدة", en: "Timeline" }, values: { "landing-page": { ar: "5-10 أيام عمل", en: "5-10 business days" }, "business-website": { ar: "2-4 أسابيع", en: "2-4 weeks" }, "custom-system": { ar: "حسب النطاق", en: "Based on scope" } } },
+      { label: { ar: "المدة", en: "Timeline" }, values: { "landing-page": { ar: "3–5 أيام عمل", en: "3–5 business days" }, "business-website": { ar: "2-4 أسابيع", en: "2-4 weeks" }, "custom-system": { ar: "حسب النطاق", en: "Based on scope" } } },
     ],
   },
 ];

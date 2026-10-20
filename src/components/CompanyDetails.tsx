@@ -1,39 +1,14 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getDictionary } from "@/data/dictionary";
 import { siteConfig } from "@/lib/site";
-import { Locale } from "@/lib/types";
-
-type CompanyDetailsProps = {
-  locale: Locale;
-};
-
-export function CompanyDetails({ locale }: CompanyDetailsProps) {
-  const dict = getDictionary(locale);
-  const brandName = locale === "ar" ? siteConfig.nameAr : siteConfig.name;
-
-  return (
-    <section className="rounded-xl border border-white/10 bg-white/[0.045] p-5">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{dict.common.companyDetails}</p>
-      <h2 className="mt-2 text-xl font-black text-white">{brandName}</h2>
-      <div className="mt-5 grid gap-3">
-        <a href={siteConfig.telHref} className="group flex items-start gap-3 text-sm text-slate-300 hover:text-white">
-          <Phone className="mt-0.5 size-4 shrink-0 text-teal-200" aria-hidden="true" />
-          <span dir="ltr">{siteConfig.phone}</span>
-        </a>
-        <a href={`mailto:${siteConfig.email}`} className="group flex items-start gap-3 text-sm text-slate-300 hover:text-white">
-          <Mail className="mt-0.5 size-4 shrink-0 text-teal-200" aria-hidden="true" />
-          <span>{siteConfig.email}</span>
-        </a>
-        <a
-          href={siteConfig.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-start gap-3 text-sm leading-6 text-slate-300 hover:text-white"
-        >
-          <MapPin className="mt-1 size-4 shrink-0 text-teal-200" aria-hidden="true" />
-          <span>{siteConfig.address[locale]}</span>
-        </a>
-      </div>
-    </section>
-  );
+import type { Locale } from "@/lib/types";
+export function CompanyDetails({locale}:{locale:Locale}) {
+ const dict=getDictionary(locale);
+ return <section className="brand-card p-6"><p className="brand-eyebrow">{dict.common.companyDetails}</p><h2 className="mt-4 text-xl font-black">{locale==="ar"?siteConfig.nameAr:siteConfig.name}</h2>
+  <div className="mt-5 grid gap-4">
+   <a href={siteConfig.telHref} className="flex items-start gap-3 text-sm text-[var(--ui-muted)] hover:text-[var(--ui-link)]"><Phone size={17} className="mt-0.5 shrink-0 text-blue-600"/><span dir="ltr">{siteConfig.phoneInternational}</span></a>
+   <a href={"mailto:"+siteConfig.email} className="flex items-start gap-3 break-all text-sm text-[var(--ui-muted)] hover:text-[var(--ui-link)]"><Mail size={17} className="mt-0.5 shrink-0 text-blue-600"/>{siteConfig.email}</a>
+   <a href={siteConfig.mapUrl} rel="noopener noreferrer" target="_blank" className="flex items-start gap-3 text-sm leading-7 text-[var(--ui-muted)] hover:text-[var(--ui-link)]"><MapPin size={17} className="mt-1 shrink-0 text-blue-600"/>{siteConfig.address[locale]}</a>
+  </div>
+ </section>;
 }

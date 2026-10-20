@@ -1,51 +1,16 @@
 import { ImageResponse } from "next/og";
-
-export const alt = "Mavvix Software | مافكس للبرمجيات";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = "Mavvix Software — Digital solutions built around your business";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-
 export default function Image() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          background: "linear-gradient(135deg,#070b12,#111827)",
-          color: "white",
-          padding: 72,
-          fontFamily: "Arial",
-        }}
-      >
-        <div
-          style={{
-            width: 88,
-            height: 88,
-            borderRadius: 20,
-            background: "linear-gradient(135deg,#2563eb,#14b8a6)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 44,
-            fontWeight: 900,
-          }}
-        >
-          M
-        </div>
-        <div style={{ marginTop: 42, fontSize: 72, fontWeight: 900, letterSpacing: 0 }}>
-          Mavvix Software
-        </div>
-        <div style={{ marginTop: 20, maxWidth: 850, fontSize: 34, lineHeight: 1.35, color: "#cbd5e1" }}>
-          Web systems, websites, e-commerce stores, and WhatsApp flows built around business goals.
-        </div>
+    <div style={{width:"100%",height:"100%",display:"flex",alignItems:"center",padding:"76px",background:"linear-gradient(130deg,#071629,#0d3254)",color:"#fff",fontFamily:"Arial"}}>
+      <div style={{display:"flex",flexDirection:"column",gap:25,width:"75%"}}>
+        <div style={{fontSize:26,color:"#4ed9e6",fontWeight:700,letterSpacing:3}}>MAVVIX SOFTWARE</div>
+        <div style={{fontSize:70,fontWeight:800,lineHeight:1.07}}>Technology that moves your business forward.</div>
+        <div style={{fontSize:26,color:"#c5d4e7",lineHeight:1.4}}>Websites · E-commerce · Business Systems · Automation</div>
       </div>
-    ),
-    size,
+      <div style={{display:"flex",width:190,height:190,alignItems:"center",justifyContent:"center",borderRadius:45,background:"linear-gradient(135deg,#1e7fff,#13dbc3)",fontSize:140,fontWeight:800,color:"#081729"}}>M</div>
+    </div>, size
   );
 }

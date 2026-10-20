@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, CheckCircle2, Code2, DatabaseZap, Network, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, GraduationCap, HeartPulse, Scissors, Wrench, ShoppingBag, Code2, Compass, Layers3, Rocket, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
-import { getDictionary } from "@/data/dictionary";
+import { IconBadge } from "@/components/IconBadge";
 import { services } from "@/data/services";
 import { solutionGuides } from "@/data/solutions";
 import { insights } from "@/data/insights";
+import { quickOffers } from "@/data/quick-offers";
 import { seoEntries } from "@/data/seo";
 import { localizePath } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -16,40 +17,94 @@ export async function generateMetadata({params}:{params:LocaleParams}):Promise<M
  return buildMetadata(await resolveLocale(params),seoEntries.home);
 }
 
-export default async function HomePage({params}:{params:LocaleParams}){
+export default async function HomePage({params}:{params:LocaleParams}) {
  const locale=await resolveLocale(params);
- const dict=getDictionary(locale);
  const ar=locale==="ar";
- const featured=services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation"].includes(s.slug));
- const reasons=[
-   {icon:DatabaseZap,title:ar?"نربط الموجود بدل تكراره":"Integrate before replacing",description:ar?"لو أدواتك الحالية بتقوم بالمطلوب، ندرس الربط والتحسين قبل اقتراح نظام جديد.":"If your current tools work, we investigate configuration and integration before recommending a replacement."},
-   {icon:Network,title:ar?"نطاق تنفيذي مفهوم":"Scope you can review",description:ar?"كل مشروع له مخرجات واعتماديات ومعايير قبول واضحة، مش قائمة مميزات مفتوحة.":"Deliverables, dependencies and acceptance criteria are agreed before development."},
-   {icon:ShieldCheck,title:ar?"البيانات والتسليم جزء من الشغل":"Delivery includes the handover",description:ar?"نخطط للصلاحيات والاختبار والتوثيق والتسليم من البداية.":"Access, testing, documentation and handover are part of the plan."},
+ const featured=services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","ai-solutions","integrations","store-setup"].includes(s.slug));
+ const visible=featured.length>=6?featured:services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","store-setup","social-media"].includes(s.slug));
+ const sectors=[GraduationCap,HeartPulse,Scissors,Wrench,ShoppingBag,Code2];
+ const steps=[
+   {icon:Compass,title:ar?"نفهم":"Discover",body:ar?"نسمع هدفك وطريقة شغلك الحالية.":"Understand goals and current workflows."},
+   {icon:Layers3,title:ar?"نحدد النطاق":"Scope",body:ar?"مخرجات واضحة، اعتماديات وسعر متفق عليه.":"Agree on deliverables, dependencies and price."},
+   {icon:Code2,title:ar?"ننفذ":"Build",body:ar?"تنفيذ على مراحل يمكن متابعتها ومراجعتها.":"Deliver in reviewable milestones."},
+   {icon:Rocket,title:ar?"نطلق":"Launch",body:ar?"نختبر أهم المسارات قبل التسليم.":"Test key journeys before handover."},
+   {icon:ShieldCheck,title:ar?"نسلّم":"Handover",body:ar?"توثيق ودعم ضمن الحدود المتفق عليها.":"Document and support within the agreed scope."},
  ];
+ const homepageOffers=quickOffers.filter(o=>["landing-starter","landing-business","landing-pro","backend-pilot"].includes(o.id));
  return <>
   <Hero locale={locale}/>
-  <section className="section-pad bg-surface-primary">
-   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-     <div className="max-w-2xl"><p className="text-xs font-black uppercase tracking-widest text-teal-300">{ar?"ماذا نقدم؟":"What we deliver"}</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{dict.home.servicesTitle}</h2><p className="mt-4 text-base leading-8 text-slate-300">{ar?"من موقع يستقبل الطلبات، إلى تكامل يربط أدوات شركتك، إلى تطوير خلفي للوكالات. بنحدد المخرجات قبل ما نختار التقنية.":"From customer-facing websites to reliable integrations and backend delivery for agencies. We define the outcome before choosing the technology."}</p></div>
-     <Link href={localizePath(locale,"/services")} className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">{ar?"جميع الخدمات":"All services"}<ArrowUpRight size={16}/></Link>
-    </div>
-    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map(s=><ServiceCard key={s.slug} service={s} locale={locale}/>)}</div>
+  <section className="brand-surface border-b border-[var(--card-border)] py-6">
+   <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8">
+    {(ar?[["نطاق محدد","نعرف هنسلّم إيه"],["خطوات عملية","من الاحتياج إلى التنفيذ"],["تكاملات مناسبة","نستخدم الموجود بذكاء"],["تسليم واضح","ومعايير قبول متفق عليها"]]:[["Clear scope","Know what will be delivered"],["Practical approach","From need to execution"],["Smart integrations","Build on what already works"],["Accountable handover","Agreed acceptance criteria"]]).map(([title,desc],i)=><div key={title} className="flex items-center gap-3 sm:justify-center"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-black text-blue-700">0{i+1}</span><div><p className="text-sm font-black text-[var(--foreground)]">{title}</p><p className="mt-1 text-xs text-[var(--ui-muted)]">{desc}</p></div></div>)}
    </div>
   </section>
-  <section className="section-pad border-y border-white/10 bg-[#0a1421]"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-   <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div className="max-w-2xl"><p className="text-xs font-black uppercase tracking-widest text-teal-300">{ar?"حسب طريقة تشغيل شركتك":"By operational need"}</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{ar?"حلول تبدأ من المشكلة الحقيقية":"System choices grounded in the workflow"}</h2><p className="mt-4 text-base leading-8 text-slate-300">{ar?"تصفح احتياجات الأنشطة المختلفة، وخد فكرة عن الأسئلة والخطوات اللي لازم تتحسم قبل شراء أي نظام.":"Explore the workflows, trade-offs and requirements worth clarifying before you buy software."}</p></div><Link href={localizePath(locale,"/solutions")} className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">{ar?"كل القطاعات":"Explore all guides"}<ArrowUpRight size={16}/></Link></div>
-   <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{solutionGuides.slice(0,6).map(s=><Link key={s.slug} href={localizePath(locale,"/solutions/"+s.slug)} className="group rounded-xl border border-white/10 bg-white/[0.035] p-6 transition hover:border-teal-300/35"><h3 className="text-lg font-black text-white">{s.title[locale]}</h3><p className="mt-3 text-sm leading-7 text-slate-400">{s.description[locale]}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal-200">{ar?"تفاصيل الاحتياج":"Understand the scope"}<ArrowUpRight size={16}/></span></Link>)}</div>
-  </div></section>
-  <section className="section-pad bg-surface-primary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="max-w-2xl"><p className="text-xs font-black uppercase tracking-widest text-teal-300">{ar?"طريقتنا":"Our approach"}</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{ar?"مش كل مشكلة تحتاج برنامج من الصفر":"The right answer isn't always a new product"}</h2></div><div className="mt-9 grid gap-5 lg:grid-cols-3">{reasons.map(x=>{const Icon=x.icon;return <div key={x.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-7"><Icon className="size-7 text-teal-300" aria-hidden="true"/><h3 className="mt-5 text-xl font-bold text-white">{x.title}</h3><p className="mt-3 text-sm leading-8 text-slate-300">{x.description}</p></div>})}</div></div></section>
-  <section className="section-pad border-y border-white/10 bg-[#081522]"><div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
-    <div><p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-300"><Code2 size={16}/>{ar?"لشركات التصميم والوكالات":"For digital agencies"}</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{ar?"شريك Laravel وBackend يعمل مع فريقك":"White-label Laravel and backend delivery"}</h2><p className="mt-5 max-w-xl text-base leading-8 text-slate-300">{ar?"لو وكالتك بتحتاج تنفيذ API أو تكاملات أو دعم تقني مستمر بدون تعيين دائم، نبدأ بمشروع Pilot مدفوع ونظام تسليم واضح.":"When your agency needs API delivery, integrations or reserved backend capacity, start with a scoped paid pilot before committing to a longer partnership."}</p><Link href={localizePath(locale,"/partners")} className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 hover:bg-teal-100">{ar?"تعرف على الشراكة":"Explore partnerships"}<ArrowUpRight size={16}/></Link></div>
-    <div className="rounded-2xl border border-white/10 bg-[#13283c] p-7"><p className="text-sm font-bold text-teal-200">{ar?"داخل اتفاق التنفيذ":"In an agreed delivery scope"}</p><div className="mt-6 space-y-5">{(ar?["مراجعة نطاق ومخرجات", "تذاكر وPull Requests قابلة للمراجعة","توثيق واختبار وتسليم","سرية وحدود تواصل مع العميل"]:["Scoped outcomes and review points","Traceable tickets and pull requests","Testing and documented handover","Confidentiality and client boundaries"]).map(x=><div key={x} className="flex items-start gap-3 border-b border-white/10 pb-4 text-sm font-semibold text-slate-200 last:border-0"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-300"/>{x}</div>)}</div></div>
-  </div></section>
-  <section className="section-pad bg-surface-primary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-300"><BookOpen size={16}/>{ar?"مكتبة المعرفة":"Knowledge library"}</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{ar?"قبل ما تدفع في نظام، افهم القرار":"Read before you commission software"}</h2></div><Link href={localizePath(locale,"/insights")} className="inline-flex items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">{ar?"كل المقالات":"All insights"}<ArrowUpRight size={16}/></Link></div>
-    <div className="mt-9 grid gap-5 md:grid-cols-3">{insights.slice(0,3).map(a=><Link href={localizePath(locale,"/insights/"+a.slug)} key={a.slug} className="group flex flex-col rounded-xl border border-white/10 bg-white/[0.035] p-6 hover:border-teal-300/35"><span className="text-xs font-bold text-teal-300">{a.category[locale]}</span><h3 className="mt-3 text-lg font-black leading-7 text-white">{a.title[locale]}</h3><p className="mt-3 flex-1 text-sm leading-7 text-slate-400">{a.description[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-teal-200">{ar?"اقرأ المقال":"Read guide"}<ArrowUpRight size={16}/></span></Link>)}</div>
-  </div></section>
-  <section className="border-t border-white/10 bg-[#0a1421] py-16"><div className="mx-auto flex max-w-7xl flex-col gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"><div><p className="text-xs font-bold uppercase tracking-widest text-teal-300">{ar?"ابدأ بالمشكلة":"Start with the problem"}</p><h2 className="mt-3 text-3xl font-black text-white">{ar?"احكي لنا إيه اللي بيعطل شغلك":"Tell us what's slowing the team down"}</h2><p className="mt-4 max-w-2xl text-base leading-8 text-slate-300">{ar?"مش لازم تعرف اسم النظام اللي محتاجه. ابعت المشكلة والبرامج اللي بتستخدمها حاليًا.":"You don't need to know which product you need. Share the workflow and tools you already use."}</p></div><Link href={localizePath(locale,"/contact")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-300 px-6 py-3 text-sm font-black text-slate-950 hover:bg-teal-200">{ar?"ناقش مشروعك":"Discuss your project"}<ArrowUpRight size={16}/></Link></div></section>
+  <section className="section-pad brand-surface" id="services">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="max-w-2xl"><p className="brand-eyebrow">{ar?"الخدمات":"Our services"}</p><h2 className="brand-heading mt-4">{ar?<>كل اللي تحتاجه <span className="text-blue-600">لتبني وتطوّر</span> مشروعك.</>:<>Everything you need to <span className="text-blue-600">build and grow.</span></>}</h2><p className="brand-body mt-4">{ar?"من صفحة تستقبل العملاء إلى نظام يربط العمليات: نختار حلولًا تتناسب مع احتياجك، وليس أكبر نظام ممكن.":"From customer-facing pages to connected operations: the right solution for your business, not unnecessary complexity."}</p></div>
+      <Link href={localizePath(locale,"/services")} className="inline-flex shrink-0 items-center gap-2 text-sm font-black text-[var(--ui-link)] hover:underline">{ar?"استعرض جميع الخدمات":"Explore all services"}<ArrowUpRight size={17}/></Link>
+    </div>
+    <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <Link href={localizePath(locale,"/offers")} className="brand-card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:shadow-xl">
+        <IconBadge name="chart"/>
+        <h3 className="mt-6 text-xl font-black">{ar?"صفحات الهبوط":"Landing pages"}</h3>
+        <p className="brand-body mt-3 flex-1 text-sm">{ar?"صفحة مركّزة على عرض واحد، بتسهّل التواصل وتجهّز حملة الإعلان للقياس.":"One focused offer, a simple lead journey and practical campaign measurement."}</p>
+        <span className="mt-6 inline-flex items-center gap-2 text-sm font-black text-[var(--ui-link)]">{ar?"تبدأ من 3,900 جنيه":"From EGP 3,900"}<ArrowUpRight size={16}/></span>
+      </Link>
+      {visible.slice(0,7).map(service=><ServiceCard key={service.slug} service={service} locale={locale}/>)}
+    </div>
+   </div>
+  </section>
+  <section className="brand-dark relative overflow-hidden py-20 lg:py-24">
+   <div aria-hidden="true" className="pointer-events-none absolute -end-36 -top-36 size-96 rounded-full bg-blue-600/15 blur-3xl"/>
+   <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+     <div className="max-w-2xl"><p className="brand-eyebrow">{ar?"القطاعات اللي بنخدمها":"Industries we serve"}</p><h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl">{ar?<>حلول تناسب <span className="brand-gradient-text">طريقة تشغيل نشاطك.</span></>:<>Solutions built for <span className="brand-gradient-text">real industries.</span></>}</h2><p className="mt-4 max-w-xl text-base leading-8 text-slate-300">{ar?"نراجع رحلة العميل والموظف والبيانات داخل كل نشاط قبل اقتراح التقنية المناسبة.":"We map real operational needs before recommending platforms, integrations or automation."}</p></div>
+     <Link href={localizePath(locale,"/solutions")} className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-cyan-300 hover:text-white">{ar?"شوف القطاعات":"Explore industry guides"}<ArrowUpRight size={17}/></Link>
+    </div>
+    <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+     {solutionGuides.slice(0,6).map((item,i)=>{const Icon=sectors[i]??Layers3;return <Link key={item.slug} href={localizePath(locale,"/solutions/"+item.slug)} className="group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#153c64] to-[#0a1b30] p-6 transition hover:border-cyan-300/70 hover:from-[#194e7d]"><div aria-hidden="true" className="absolute -end-10 -bottom-10 size-44 rounded-full border-[20px] border-white/5"/><Icon size={30} strokeWidth={1.5} className="relative text-cyan-300"/><div className="relative mt-10 flex items-end justify-between gap-3"><h3 className="text-lg font-black text-white">{item.title[locale]}</h3><ArrowUpRight size={18} className="shrink-0 text-cyan-300 transition group-hover:-translate-y-1"/></div></Link>})}
+    </div>
+   </div>
+  </section>
+  <section className="section-pad brand-soft" id="offers">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="brand-eyebrow">{ar?"باقات البداية":"Quick-start packages"}</p><h2 className="brand-heading mt-4">{ar?<>ابدأ أسرع <span className="text-blue-600">بباقة واضحة.</span></>:<>Launch faster with <span className="text-blue-600">a clear scope.</span></>}</h2><p className="brand-body mt-4">{ar?"أسعار بداية لخدمات محددة، والنطاق والتكلفة النهائية بيتأكدوا قبل التعاقد.":"Transparent starting prices, agreed inclusions and exclusions before any project begins."}</p></div><Link href={localizePath(locale,"/offers")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الباقات":"Compare quick-start offers"}<ArrowUpRight size={16}/></Link></div>
+    <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+     {homepageOffers.map(offer=><article key={offer.id} className={"brand-card flex flex-col p-6 "+(offer.id==="landing-business"?"ring-2 ring-blue-600":"")}>
+      <span className="self-start rounded-lg bg-blue-50 px-3 py-1 text-[10px] font-black text-blue-700">{ar?(offer.id==="landing-business"?"مناسب للحملات":"سعر يبدأ من"):(offer.id==="landing-business"?"For campaigns":"Starting price")}</span>
+      <h3 className="mt-5 text-xl font-black">{offer.title[locale]}</h3>
+      <p className="mt-3 text-3xl font-black tracking-tight">{offer.price} <span className="text-sm font-bold text-[var(--ui-muted)]">{ar?"جنيه":"EGP"}</span></p>
+      <p className="brand-body mt-3 min-h-20 text-sm">{offer.ideal[locale]}</p>
+      <ul className="mt-5 flex-1 space-y-3">{offer.deliverables[locale].slice(0,3).map(item=><li className="flex gap-2 text-xs leading-6 text-[var(--ui-muted)]" key={item}><CheckCircle2 size={15} className="mt-1 shrink-0 text-blue-600"/>{item}</li>)}</ul>
+      <Link href={localizePath(locale,"/offers#"+offer.id)} className={"mt-7 "+(offer.id==="landing-business"?"brand-button":"brand-button-outline")}>{ar?"شوف التفاصيل":"View details"}<ArrowUpRight size={16}/></Link>
+     </article>)}
+    </div>
+   </div>
+  </section>
+  <section className="section-pad brand-surface">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="mb-10"><p className="brand-eyebrow">{ar?"كيف نعمل؟":"How we work"}</p><h2 className="brand-heading mt-4">{ar?<>خطوات واضحة <span className="text-blue-600">من الفكرة للتسليم.</span></>:<>A clear path from <span className="text-blue-600">idea to impact.</span></>}</h2></div>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">{steps.map((step,i)=>{const Icon=step.icon;return <div key={step.title} className="relative rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6"><span className="absolute end-5 top-5 text-3xl font-black text-blue-100">0{i+1}</span><Icon size={25} className="relative text-blue-600" strokeWidth={1.7}/><h3 className="mt-6 text-base font-black">{step.title}</h3><p className="brand-body mt-3 text-sm">{step.body}</p></div>})}</div>
+   </div>
+  </section>
+  <section className="brand-soft border-y border-[var(--card-border)] py-16">
+   <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
+    <div><p className="brand-eyebrow">{ar?"للوكالات وشركات البرمجيات":"For agencies & product teams"}</p><h2 className="brand-heading mt-4">{ar?"شريك Laravel وAPI يكمل مع فريقك.":"White-label Laravel and API expertise."}</h2><p className="brand-body mt-5 max-w-2xl">{ar?"لو عندك تكامل متأخر أو Backend محتاج تنفيذ مضبوط، نبدأ بمهمة Pilot مدفوعة بنطاق واختبارات وتسليم قابل للمراجعة.":"Get help with a scoped Laravel ticket, API integration or backend milestone through a reviewable paid pilot."}</p><Link className="brand-button mt-7" href={localizePath(locale,"/partners")}>{ar?"اعرف تفاصيل الشراكة":"Explore agency partnership"}<ArrowUpRight size={17}/></Link></div>
+    <div className="brand-card p-7"><p className="text-sm font-bold text-[var(--ui-link)]">{ar?"طريقة تسليم واضحة":"What the pilot covers"}</p><div className="mt-6 space-y-4">{(ar?["Ticket واضح ومعايير قبول","Pull Request قابل للمراجعة","اختبارات مناسبة للتغيير","توثيق وتسليم متفق عليه"]:["One ticket with acceptance criteria","Reviewable pull request","Relevant tests","Documented handover"]).map(t=><p key={t} className="flex gap-3 border-b border-[var(--card-border)] pb-3 text-sm font-semibold last:border-0"><CheckCircle2 className="shrink-0 text-blue-600" size={17}/>{t}</p>)}</div></div>
+   </div>
+  </section>
+  <section className="section-pad brand-surface">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="brand-eyebrow">{ar?"المعرفة":"Insights"}</p><h2 className="brand-heading mt-4">{ar?"افهم قرارك قبل الاستثمار.":"Read before you invest."}</h2></div><Link href={localizePath(locale,"/insights")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"كل المقالات":"All insights"}<ArrowUpRight size={16}/></Link></div>
+    <div className="mt-9 grid gap-5 md:grid-cols-3">{insights.slice(0,3).map(a=><Link key={a.slug} href={localizePath(locale,"/insights/"+a.slug)} className="brand-card group flex flex-col p-6"><span className="text-xs font-bold text-[var(--ui-link)]">{a.category[locale]}</span><h3 className="mt-4 text-lg font-black leading-8">{a.title[locale]}</h3><p className="brand-body mt-3 flex-1 text-sm">{a.description[locale]}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"اقرأ المقال":"Read article"}<ArrowUpRight size={16}/></span></Link>)}</div>
+   </div>
+  </section>
+  <section className="brand-dark bg-[linear-gradient(115deg,#06162b,#124473)] py-16">
+   <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+    <div><p className="brand-eyebrow">{ar?"ابدأ الخطوة الجاية":"Let's talk"}</p><h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">{ar?"عندك مشروع؟ خلّينا نفهمه الأول.":"Let's build your next step together."}</h2><p className="mt-4 max-w-2xl text-sm leading-8 text-slate-300">{ar?"احكي لنا نوع نشاطك والتحدي اللي عايز تحله، ونرجعلك بخطوة مناسبة ونطاق واضح.":"Tell us about the workflow you want to improve, and we'll help identify a practical scope."}</p></div>
+    <div className="flex flex-col gap-3 sm:flex-row"><Link href={localizePath(locale,"/contact")} className="brand-button">{ar?"ناقش مشروعك":"Discuss a project"}<ArrowUpRight size={17}/></Link><Link href={localizePath(locale,"/offers")} className="brand-button-outline">{ar?"شوف الباقات":"View packages"}</Link></div>
+   </div>
+  </section>
  </>;
 }

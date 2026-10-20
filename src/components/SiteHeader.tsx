@@ -1,124 +1,61 @@
 "use client";
 
 import Image from "next/image";
-
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight, Menu, X, Globe2 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navItems } from "@/data/navigation";
 import { getDictionary } from "@/data/dictionary";
 import { localizePath, switchLocalePath, text } from "@/lib/i18n";
-import { Locale } from "@/lib/types";
-import { siteConfig } from "@/lib/site";
-import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import type { Locale } from "@/lib/types";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
-type SiteHeaderProps = {
-  locale: Locale;
-};
-
-export function SiteHeader({ locale }: SiteHeaderProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function SiteHeader({ locale }: { locale: Locale }) {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const dict = getDictionary(locale);
-  const otherLocale = locale === "ar" ? "en" : "ar";
-  const brandName = locale === "ar" ? "مافكس" : "Mavvix";
-  const brandDescriptor = locale === "ar" ? "للبرمجيات" : "Software";
+  const otherLocale: Locale = locale === "ar" ? "en" : "ar";
+  const navigation = navItems.filter(item=>["/","/services","/solutions","/offers","/insights","/partners"].includes(item.href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-surface-primary/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href={localizePath(locale, "/")} className="group flex items-center gap-3">
-          <Image src="/brand-mark.svg" width={40} height={40} alt="" className="size-10 shrink-0 rounded-lg shadow-[0_0_30px_rgba(37,99,235,0.2)]" />
+    <header className="brand-header sticky top-0 z-50 border-b backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href={localizePath(locale,"/")} aria-label={locale==="ar"?"مافكس للبرمجيات - الرئيسية":"Mavvix Software - Home"} className="flex shrink-0 items-center gap-2.5">
+          <Image src="/brand-mark.svg" alt="" width={48} height={48} className="size-11"/>
           <span className="flex flex-col leading-none">
-            <span className="text-base font-bold tracking-wide text-white">{brandName}</span>
-            <span className={`text-[11px] text-slate-400 ${locale === "ar" ? "font-bold" : "uppercase tracking-[0.22em]"}`}>
-              {brandDescriptor}
-            </span>
-            <span className="sr-only">{locale === "ar" ? siteConfig.nameAr : siteConfig.name}</span>
+            <span className="text-[20px] font-black tracking-tight">Mavvix</span>
+            <span className="mt-1 text-[10px] font-bold uppercase tracking-[.23em] text-[var(--ui-muted)]">Software</span>
           </span>
         </Link>
-
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            const href = localizePath(locale, item.href);
-            const isActive = pathname === href;
-            return (
-              <Link
-                key={item.href}
-                href={href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  isActive ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
-                }`}
-              >
-                {text(item.label, locale)}
-              </Link>
-            );
+        <nav aria-label={locale==="ar"?"التنقل الرئيسي":"Main navigation"} className="hidden items-center gap-1 lg:flex">
+          {navigation.map(item=>{
+            const href=localizePath(locale,item.href);
+            const active=pathname===href||(item.href!=="/" && pathname.startsWith(href+"/"));
+            return <Link key={item.href} href={href} aria-current={active?"page":undefined} className="brand-nav-link rounded-lg px-3 py-2 text-sm font-semibold">{text(item.label,locale)}</Link>;
           })}
         </nav>
-
-        <div className="hidden items-center gap-3 xl:flex">
-          <Link
-            href={switchLocalePath(pathname, otherLocale)}
-            className="rounded-lg border border-white/10 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/[0.06]"
-          >
-            {otherLocale.toUpperCase()}
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle locale={locale}/>
+          <Link href={switchLocalePath(pathname,otherLocale)} hrefLang={otherLocale} className="theme-toggle inline-flex h-10 min-w-12 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-black" aria-label={locale==="ar"?"Switch to English":"التبديل إلى العربية"}>
+            <Globe2 size={16} aria-hidden="true"/>{otherLocale.toUpperCase()}
           </Link>
-          <TrackedWhatsAppLink
-            locale={locale}
-            intent="general"
-            source="header"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-teal-100"
-          >
-            {dict.common.quote}
-            <ArrowUpRight aria-hidden="true" className="size-4" />
-          </TrackedWhatsAppLink>
+          <Link href={localizePath(locale,"/contact")} className="brand-button whitespace-nowrap">{dict.common.quote}<ArrowUpRight size={16} aria-hidden="true"/></Link>
         </div>
-
-        <button
-          type="button"
-          className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 text-white xl:hidden"
-          aria-label={dict.header.menu}
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((value) => !value)}
-        >
-          {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle locale={locale}/>
+          <button type="button" aria-label={dict.header.menu} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)} className="theme-toggle inline-flex size-10 items-center justify-center rounded-xl">{open?<X size={20}/>:<Menu size={20}/>}</button>
+        </div>
       </div>
-
-      {isOpen ? (
-        <div className="border-t border-white/10 bg-surface-primary px-4 py-4 xl:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-2" aria-label="Mobile navigation">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={localizePath(locale, item.href)}
-                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-200 hover:bg-white/[0.06]"
-                onClick={() => setIsOpen(false)}
-              >
-                {text(item.label, locale)}
-              </Link>
-            ))}
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <Link
-                href={switchLocalePath(pathname, otherLocale)}
-                className="rounded-lg border border-white/10 px-4 py-3 text-center text-sm font-bold text-white"
-                onClick={() => setIsOpen(false)}
-              >
-                {otherLocale.toUpperCase()}
-              </Link>
-              <TrackedWhatsAppLink
-                locale={locale}
-                intent="general"
-                source="mobile_header"
-                className="rounded-lg bg-white px-4 py-3 text-center text-sm font-bold text-slate-950"
-              >
-                {dict.common.quote}
-              </TrackedWhatsAppLink>
-            </div>
-          </nav>
-        </div>
-      ) : null}
+      {open ? <div id="mobile-navigation" className="border-t border-[var(--card-border)] bg-[var(--surface-primary)] px-4 py-4 shadow-xl lg:hidden">
+        <nav aria-label={locale==="ar"?"قائمة الجوال":"Mobile menu"} className="mx-auto flex max-w-7xl flex-col gap-1">
+          {navItems.map(item=><Link key={item.href} href={localizePath(locale,item.href)} className="brand-nav-link rounded-lg px-3 py-3 text-sm font-bold" onClick={()=>setOpen(false)}>{text(item.label,locale)}</Link>)}
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link href={switchLocalePath(pathname,otherLocale)} hrefLang={otherLocale} className="brand-button-outline text-center" onClick={()=>setOpen(false)}>{otherLocale.toUpperCase()}</Link>
+            <Link href={localizePath(locale,"/contact")} className="brand-button text-center" onClick={()=>setOpen(false)}>{dict.common.quote}</Link>
+          </div>
+        </nav>
+      </div> : null}
     </header>
   );
 }
