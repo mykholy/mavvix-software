@@ -139,6 +139,6 @@ html[data-theme="dark"] .brand-logo-dark { display: block; }
 /* Avoid faded focus styles on manually themed surfaces. */
 .brand-nav-link:focus-visible,.theme-toggle:focus-visible { outline:2px solid var(--ui-link); outline-offset:3px; }
 /* Some older editorial pages mix white labels with light surfaces; correct only on themed cards. */
-html:not([data-theme="dark"]) .brand-card .text-white { color:var(--foreground); }
-html[data-theme="dark"] .brand-card .text-white { color:var(--foreground); }
+html:not([data-theme="dark"]) .brand-card :is(h2,h3).text-white { color:var(--foreground); }
+html[data-theme="dark"] .brand-card :is(h2,h3).text-white { color:var(--foreground); }
 @media (prefers-reduced-motion:reduce) { .brand-card:hover { transform:none!important; } }
