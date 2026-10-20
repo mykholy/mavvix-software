@@ -16,7 +16,7 @@ export function WhatWeDontPromise({ locale }: WhatWeDontPromiseProps) {
         <SectionHeader title={dict.dontPromise.title} text={dict.dontPromise.text} />
         <div className="mt-8 grid gap-3 md:grid-cols-2">
           {dontPromiseItems.map((item) => (
-            <div key={item.en} className="rounded-xl border border-white/10 bg-white/[0.045] p-4 text-sm leading-7 text-slate-200">
+            <div key={item.en} className="brand-card p-5 text-sm leading-7">
               {item[locale]}
             </div>
           ))}
