@@ -28,6 +28,18 @@ export default async function HomePage({params}:{params:LocaleParams}){
  ];
  return <>
   <Hero locale={locale}/>
+  <section className="border-b border-teal-300/15 bg-[#0b1b2c] py-9">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+     <div>
+      <p className="text-xs font-bold uppercase tracking-widest text-teal-300">{ar?"ابدأ بخطوة محددة":"Start with one clear outcome"}</p>
+      <h2 className="mt-2 text-xl font-black text-white sm:text-2xl">{ar?"صفحة هبوط من 8,900 ج • تنظيم Leads من 7,900 ج • Laravel Pilot من 5,000 ج":"Landing page from EGP 8,900 • Lead intake from EGP 7,900 • Laravel pilot from EGP 5,000"}</h2>
+      <p className="mt-2 text-sm leading-7 text-slate-300">{ar?"أسعار بداية لخدمات محددة بنطاق واضح. السعر النهائي والمدة بعد مراجعة المتطلبات.":"Starting prices for scoped work. Final pricing and timelines follow a requirements review."}</p>
+     </div>
+     <Link href={localizePath(locale,"/offers")} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 hover:bg-teal-200">{ar?"تفاصيل عروض التنفيذ":"View quick-start offers"}<ArrowUpRight size={16}/></Link>
+    </div>
+   </div>
+  </section>
   <section className="section-pad bg-surface-primary">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
