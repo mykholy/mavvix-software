@@ -27,13 +27,13 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
           <ContactForm locale={locale} />
           <aside className="space-y-4">
             <ContactBox title={dict.common.talkWhatsapp}>
-              <TrackedWhatsAppLink locale={locale} intent="contact" source="contact_direct" className="font-bold text-teal-200 hover:text-white">
+              <TrackedWhatsAppLink locale={locale} intent="contact" source="contact_direct" className="font-bold text-[var(--ui-link)] hover:underline">
                 {siteConfig.whatsappLabel}
               </TrackedWhatsAppLink>
             </ContactBox>
             {siteConfig.facebookUrl ? (
               <ContactBox title={locale === "ar" ? "فيسبوك" : "Facebook"} icon={<span className="text-base font-black" aria-hidden="true">f</span>}>
-                <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-200 hover:text-white">
+                <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--ui-link)] hover:underline">
                   {siteConfig.facebookUrl}
                 </a>
               </ContactBox>
