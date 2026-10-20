@@ -102,14 +102,14 @@ export default async function HomePage({params}:{params:LocaleParams}) {
        <div className="flex flex-wrap items-center gap-4">
        <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"جرّب ديمو تفاعلي":"Try an interactive demo"}<ArrowUpRight size={16}/></Link>
        <Link href={localizePath(locale,"/portfolio")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شاهد كل الأمثلة":"Explore examples"}<ArrowUpRight size={16}/></Link>
-      </div>
+       </div>
      </div>
      <div className="mt-9 grid gap-5 md:grid-cols-3">
        {portfolioTeaserIds.map(id=>{
          const visual=portfolioVisuals[id];
          const entry=caseModels.find(item=>item.id===id);
          if(!visual||!entry)return null;
-         return <Link key={id} href={localizePath(locale,"/portfolio")} className="brand-card group overflow-hidden">
+         return <Link key={id} href={localizePath(locale,"/portfolio#"+id)} className="brand-card group overflow-hidden">
            <div className="relative aspect-[16/10] overflow-hidden">
              <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/>
              <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{ar?"مثال توضيحي":"Concept example"}</span>

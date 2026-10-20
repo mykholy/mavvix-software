@@ -4,6 +4,7 @@ export const navItems: NavItem[] = [
   { href: "/", label: { ar: "الرئيسية", en: "Home" } },
   { href: "/services", label: { ar: "الخدمات", en: "Services" } },
   { href: "/solutions", label: { ar: "الأنظمة", en: "Solutions" } },
+  { href: "/portfolio", label: { ar: "نماذج الحلول", en: "Examples" } },
   { href: "/insights", label: { ar: "المقالات", en: "Insights" } },
   { href: "/partners", label: { ar: "الشركاء", en: "Partners" } },
   { href: "/offers", label: { ar: "عروض التنفيذ", en: "Quick offers" } },
@@ -14,7 +15,6 @@ export const navItems: NavItem[] = [
 export const footerPageLinks: NavItem[] = [
   ...navItems,
   { href: "/demos/lead-flow", label: { ar: "ديمو تفاعلي", en: "Interactive demo" } },
-  { href: "/portfolio", label: { ar: "نماذج توضيحية", en: "Concept examples" } },
   { href: "/about", label: { ar: "عن مافكس", en: "About" } },
   { href: "/process", label: { ar: "طريقة العمل", en: "Process" } },
   { href: "/faq", label: { ar: "الأسئلة الشائعة", en: "FAQ" } },
