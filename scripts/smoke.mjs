@@ -35,8 +35,8 @@ try{
  }
  console.log("OK www to canonical hostname redirect ("+canonicalRedirect.status+")");
  await check("/ar",['lang="ar"','dir="rtl"','<h1']);
- await check("/ar/demos/lead-flow",["تجربة تفاعلية","DEMO MODE","DEMO-001"]);
- await check("/en/demos/lead-flow",["Interactive","DEMO MODE","Demo Student"]);
+ await check("/ar/demos/lead-flow",["ديمو تفاعلي","DEMO MODE","استقبال استفسار جديد"]);
+ await check("/en/demos/lead-flow",["Interactive demo","DEMO MODE","A new inquiry"]);
  await check("/ar/offers",["3,900","5,900","8,900","7,900","5,000","/ar/contact"]);
  await check("/en/offers",["landing page","Lead intake","5,000"]);
  await check("/ar/portfolio",["Unsplash","نموذج موقع حجز عيادة","حالة استخدام توضيحية"]);
