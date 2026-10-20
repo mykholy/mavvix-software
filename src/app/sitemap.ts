@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = Object.values(seoEntries).map((entry) => entry.path);
   const articlePaths = insights.map((article) => "/insights/" + article.slug);
   const solutionPaths = solutionGuides.map((solution) => "/solutions/" + solution.slug);
-  const uniquePaths = Array.from(new Set([...staticPaths,...articlePaths,...solutionPaths]));
+  const uniquePaths = Array.from(new Set([...staticPaths, "/offers", ...articlePaths,...solutionPaths]));
   const articleDates = new Map(insights.map((article)=>["/insights/"+article.slug,article.date]));
   return uniquePaths.flatMap(path=>locales.map(locale=>({
     url: siteConfig.url + "/" + locale + path,
