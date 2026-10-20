@@ -130,3 +130,15 @@ html:not([data-theme="dark"]) .brand-dark .brand-button-outline { color:#fff; bo
 html[data-theme="dark"] .site-intro .text-slate-300 { color:#c9d8e9; }
 html[lang="ar"] .brand-gradient-text { line-height:inherit; }
 .brand-photo { object-position: center center; }
+
+/* Approved PNG wordmark variants (the visitor's explicit setting wins over OS). */
+.brand-logo-light { display: block; object-fit: contain; }
+.brand-logo-dark { display: none; object-fit: contain; }
+html[data-theme="dark"] .brand-logo-light { display: none; }
+html[data-theme="dark"] .brand-logo-dark { display: block; }
+/* Avoid faded focus styles on manually themed surfaces. */
+.brand-nav-link:focus-visible,.theme-toggle:focus-visible { outline:2px solid var(--ui-link); outline-offset:3px; }
+/* Some older editorial pages mix white labels with light surfaces; correct only on themed cards. */
+html:not([data-theme="dark"]) .brand-card .text-white { color:var(--foreground); }
+html[data-theme="dark"] .brand-card .text-white { color:var(--foreground); }
+@media (prefers-reduced-motion:reduce) { .brand-card:hover { transform:none!important; } }
