@@ -21,16 +21,40 @@ type Offer = {
 
 const offers: Offer[] = [
   {
-    id: "landing-page",
-    price: "8,900",
-    title: { ar: "صفحة هبوط للحملات", en: "Campaign landing page sprint" },
-    ideal: { ar: "للي بيعلن عن خدمة أو منتج وعايز صفحة واحدة تجمع الاستفسارات بوضوح.", en: "For a single service or product campaign that needs a focused lead journey." },
+    id: "landing-starter",
+    price: "3,900",
+    title: { ar: "صفحة هبوط Starter", en: "Starter landing page" },
+    ideal: { ar: "بداية اقتصادية لعرض خدمة أو منتج واحد بصفحة مرتبة وقابلة للعرض على الموبايل.", en: "An affordable, focused page for a single service or product." },
     deliverables: {
-      ar: ["صفحة واحدة متجاوبة مع الموبايل", "كتابة وتنظيم عرض الخدمة", "نموذج بيانات وCTA واتساب", "SEO أساسي وربط أدوات القياس عند توافر الحسابات"],
-      en: ["One mobile-responsive page", "Offer messaging and clear structure", "Lead form and WhatsApp CTA", "Basic SEO and analytics setup where accounts are available"],
+      ar: ["قالب احترافي قابل للتخصيص حتى 5 أقسام", "توافق كامل مع الموبايل", "زر واتساب ووسائل التواصل", "عنوان ووصف SEO أساسيان وجولتا تعديل"],
+      en: ["Customizable professional template, up to five sections", "Mobile-responsive layout", "WhatsApp and contact CTA", "Basic SEO title/description and two revision rounds"],
     },
-    exclusions: { ar: "لا يشمل متجرًا، أو نظام CRM مخصصًا، أو اشتراكات الأدوات، أو إنتاج فيديوهات.", en: "Excludes stores, a custom CRM, third-party fees, and video production." },
-    timeline: { ar: "3–5 أيام عمل بعد اعتماد النطاق واستلام المحتوى", en: "3–5 working days after scope and content approval" },
+    exclusions: { ar: "لا يشمل كتابة محتوى من الصفر أو CRM أو نموذج حفظ بيانات متقدم أو دومين أو استضافة أو خدمات خارجية.", en: "Excludes from-scratch copywriting, CRM, advanced lead storage, domain, hosting and third-party fees." },
+    timeline: { ar: "2–4 أيام عمل بعد استلام النصوص والصور واعتماد النطاق", en: "2–4 business days after content and scope approval" },
+  },
+  {
+    id: "landing-business",
+    price: "5,900",
+    title: { ar: "صفحة هبوط Business", en: "Business landing page" },
+    ideal: { ar: "لو بتعلن وعايز صفحة تقنع العميل وتستقبل بيانات الاستفسارات.", en: "For campaigns that need better messaging and a reliable lead form." },
+    deliverables: {
+      ar: ["حتى 7 أقسام وتصميم مخصص ضمن نظام بصري جاهز", "تنظيم وصياغة محتوى بيعي من المعلومات المقدمة", "نموذج استقبال مربوط ببريد أو CRM موجود", "واتساب وربط قياس أساسي عند توافر حسابات العميل"],
+      en: ["Up to seven sections with tailored layout", "Offer copy edited from supplied business facts", "Form connected to existing email or CRM", "WhatsApp CTA and basic measurement when client accounts are available"],
+    },
+    exclusions: { ar: "لا يشمل تكوين CRM جديد أو أتمتة واتساب الرسمية أو كتابة محتوى بحثي كبير أو رسوم الأدوات الخارجية.", en: "Excludes building a new CRM, official WhatsApp messaging automation, extensive research copy or third-party fees." },
+    timeline: { ar: "3–5 أيام عمل بعد اعتماد البيانات والتكاملات", en: "3–5 business days after inputs and integrations approval" },
+  },
+  {
+    id: "landing-pro",
+    price: "8,900",
+    title: { ar: "صفحة هبوط Conversion Pro", en: "Conversion Pro landing page" },
+    ideal: { ar: "لشركة تحتاج تجربة تحويل مخصصة مع أحداث قياس وربط متابعة مبسط.", en: "For businesses needing a tailored conversion path, events and follow-up integration." },
+    deliverables: {
+      ar: ["تصميم صفحة مخصص بحسب العرض والهوية", "كتابة محتوى بيعي من بيانات موثقة", "نموذج Leads مع أحداث قياس أساسية", "ربط وجهة CRM واحدة موجودة واختبار رحلة الإرسال"],
+      en: ["Tailored design built around the offer", "Conversion copy from verified client facts", "Lead form with agreed basic events", "One existing CRM destination and end-to-end form verification"],
+    },
+    exclusions: { ar: "لا يشمل CRM كامل أو اشتراكات الأدوات أو حملات الإعلانات أو ضمان معدل تحويل أو إنتاج فيديوهات.", en: "Excludes a full CRM, third-party fees, ad campaigns, conversion guarantees and video production." },
+    timeline: { ar: "4–7 أيام عمل بعد اكتمال المتطلبات والموافقات", en: "4–7 business days after scope and approvals" },
   },
   {
     id: "lead-intake",
