@@ -22,7 +22,7 @@ The frontend's `dataLayer` is **not** by itself a configured GA4/Meta Pixel conn
 ## Offer accuracy
 
 Offers are test prices, not guaranteed acceptance, fixed quotations, or evidence of existing production deployments.
-- Landing Page Sprint: starting EGP 8,900; one page with agreed content, basic SEO, form/WhatsApp and basic measurement where accounts are available.
+- Landing Page Starter: from EGP 3,900; up to five sections using a customizable template, mobile layout, WhatsApp CTA, basic SEO title/description and two revision rounds; content supplied by client.\n- Landing Page Business: from EGP 5,900; up to seven sections, copy structure and an existing lead destination with basic analytics where available.\n- Landing Page Conversion Pro: from EGP 8,900; tailored page, basic event tracking and one existing CRM integration, subject to scoping.
 - Lead Intake: starting EGP 7,900; scoped forms, destination and follow-up. Official WhatsApp message automations, BSP fees and AI usage are separately scoped.
 - Laravel/API pilot: starting EGP 5,000; one reviewed ticket and agreed acceptance criteria.
 
