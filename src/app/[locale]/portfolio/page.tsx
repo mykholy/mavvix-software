@@ -18,7 +18,7 @@ export default async function PortfolioPage({ params }: { params: LocaleParams }
 
   return (
     <>
-      <PageIntro title={dict.pages.portfolioTitle} text={dict.pages.portfolioText} eyebrow={dict.pages.eyebrows.portfolio} />
+      <PageIntro title={locale === "ar" ? "نماذج حلول مصممة لاحتياجات الأنشطة المختلفة" : "Industry solutions — illustrated with real photography"} text={locale === "ar" ? "تصفّح أمثلة عملية لما يمكن بناؤه، مع صور فوتوغرافية مرخّصة لكل قطاع. الأمثلة تصوّرات للحل وليست مشاريع عملاء حقيقية." : "Explore practical concepts for business workflows, with licensed photography that illustrates each industry. Concepts are not deployed client work."} eyebrow={dict.pages.eyebrows.portfolio} locale={locale} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioFilter locale={locale} />

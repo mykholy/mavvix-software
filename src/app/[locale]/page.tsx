@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { portfolioVisuals, portfolioTeaserIds } from "@/data/portfolio-visuals";
+import { caseModels } from "@/data/portfolio";
 import { ArrowUpRight, CheckCircle2, GraduationCap, HeartPulse, Scissors, Wrench, ShoppingBag, Code2, Compass, Layers3, Rocket, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -86,6 +89,32 @@ export default async function HomePage({params}:{params:LocaleParams}) {
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="mb-10"><p className="brand-eyebrow">{ar?"كيف نعمل؟":"How we work"}</p><h2 className="brand-heading mt-4">{ar?<>خطوات واضحة <span className="text-blue-600">من الفكرة للتسليم.</span></>:<>A clear path from <span className="text-blue-600">idea to impact.</span></>}</h2></div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">{steps.map((step,i)=>{const Icon=step.icon;return <div key={step.title} className="relative rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6"><span className="absolute end-5 top-5 text-3xl font-black text-blue-100">0{i+1}</span><Icon size={25} className="relative text-blue-600" strokeWidth={1.7}/><h3 className="mt-6 text-base font-black">{step.title}</h3><p className="brand-body mt-3 text-sm">{step.body}</p></div>})}</div>
+   </div>
+  </section>
+  <section className="section-pad brand-surface">
+   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+     <div className="flex flex-wrap items-end justify-between gap-6">
+       <div className="max-w-2xl">
+         <p className="brand-eyebrow">{ar?"تصوّر الحل قبل تنفيذه":"Industry inspiration"}</p>
+         <h2 className="brand-heading mt-4">{ar?"أمثلة أقرب لشغلك، بصور من الواقع.":"Real-world settings. Practical solution ideas."}</h2>
+         <p className="brand-body mt-4">{ar?"صور فوتوغرافية حقيقية توضح قطاعات الأعمال، مع أفكار لحلول يمكن تطويرها. ليست صور مشاريع عملاء مافكس.":"Licensed photographs illustrate different industries and example solutions. These are not delivered client projects."}</p>
+       </div>
+       <Link href={localizePath(locale,"/portfolio")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شاهد كل الأمثلة":"Explore examples"}<ArrowUpRight size={16}/></Link>
+     </div>
+     <div className="mt-9 grid gap-5 md:grid-cols-3">
+       {portfolioTeaserIds.map(id=>{
+         const visual=portfolioVisuals[id];
+         const entry=caseModels.find(item=>item.id===id);
+         if(!visual||!entry)return null;
+         return <Link key={id} href={localizePath(locale,"/portfolio")} className="brand-card group overflow-hidden">
+           <div className="relative aspect-[16/10] overflow-hidden">
+             <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/>
+             <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{ar?"مثال توضيحي":"Concept example"}</span>
+           </div>
+           <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الفكرة":"Explore concept"}<ArrowUpRight size={16}/></span></div>
+         </Link>;
+       })}
+     </div>
    </div>
   </section>
   <section className="brand-soft border-y border-[var(--card-border)] py-16">

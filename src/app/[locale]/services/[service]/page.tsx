@@ -92,7 +92,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
             <SectionHeader title={dict.serviceDetail.suitedFor} />
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {text(service.suitedFor, locale).map((item) => (
-                <div key={item} className="rounded-xl border border-white/10 bg-white/[0.045] p-4 text-sm font-bold text-slate-200">
+                <div key={item} className="brand-card p-4 text-sm font-semibold">
                   {item}
                 </div>
               ))}
@@ -102,7 +102,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
             <SectionHeader title={dict.serviceDetail.whatIncluded} />
             <ul className="mt-6 space-y-3">
               {text(service.includes, locale).map((item) => (
-                <li key={item} className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.045] p-4 text-sm text-slate-200">
+                <li key={item} className="brand-card flex gap-3 p-4 text-sm">
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-teal-300" aria-hidden="true" />
                   {item}
                 </li>
@@ -121,7 +121,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
             />
             <div className="mt-8 flex flex-wrap gap-3">
               {service.technologies.map((technology) => (
-                <span key={technology} className="rounded-full border border-white/10 bg-white/[0.045] px-4 py-2 text-sm font-bold text-slate-200">
+                <span key={technology} className="rounded-full border border-[var(--card-border)] bg-[var(--card)] px-4 py-2 text-sm font-bold text-[var(--foreground)]">
                   {technology}
                 </span>
               ))}

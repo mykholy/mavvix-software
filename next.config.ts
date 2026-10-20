@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   trailingSlash: false,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" }],
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       {
@@ -23,18 +27,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // Keep one canonical hostname; otherwise the same page serves on both
-        // www and apex domains even though metadata points to the apex domain.
         source: "/:path*",
         has: [{ type: "host", value: "www.mavvix.com" }],
         destination: "https://mavvix.com/:path*",
         permanent: true,
       },
-      {
-        source: "/",
-        destination: "/ar",
-        permanent: true,
-      },
+      { source: "/", destination: "/ar", permanent: true },
     ];
   },
 };

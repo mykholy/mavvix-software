@@ -44,7 +44,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
           />
           <div className="grid gap-4 sm:grid-cols-2">
             {dict.pages.aboutCapabilities.map((item) => (
-              <div key={item} className="rounded-xl border border-white/10 bg-white/[0.045] p-5 text-lg font-bold text-white">
+              <div key={item} className="brand-card p-5 text-base font-bold">
                 {item}
               </div>
             ))}
