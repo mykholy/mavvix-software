@@ -1,0 +1,47 @@
+# Mavvix Software — verified website overview
+> Egyptian software delivery company offering scoped websites, e-commerce, business operations software, Laravel APIs, integrations and customer inquiry workflows.
+> This is a navigation aid, not evidence of client results or product availability.
+
+Official website: https://mavvix.com/
+Arabic: https://mavvix.com/ar
+English: https://mavvix.com/en
+Contact: https://mavvix.com/ar/contact
+
+## Services
+- Business websites: https://mavvix.com/ar/services/business-websites
+- Landing pages: https://mavvix.com/ar/services/landing-pages
+- WhatsApp automation: https://mavvix.com/ar/services/whatsapp-automation
+- Lead management: https://mavvix.com/ar/services/lead-management
+- AI customer-service assistant: https://mavvix.com/ar/services/ai-agent
+- Booking automation: https://mavvix.com/ar/services/booking-automation
+- E-commerce stores: https://mavvix.com/ar/services/ecommerce-stores
+- Business software: https://mavvix.com/ar/services/software-development
+- Laravel and API delivery: https://mavvix.com/ar/services/laravel-api
+
+## Industry solution explainers
+- Clinic appointment operations: https://mavvix.com/ar/solutions/clinic-appointments-operations
+- Training centers: https://mavvix.com/ar/solutions/training-centers-management
+- Repair workshops: https://mavvix.com/ar/solutions/maintenance-workshop-management
+- Field service teams: https://mavvix.com/ar/solutions/field-service-work-orders
+- Wholesale distribution: https://mavvix.com/ar/solutions/wholesale-distribution-operations
+- Store order operations: https://mavvix.com/ar/solutions/ecommerce-order-operations
+
+## Helpful reading
+- Articles index: https://mavvix.com/ar/insights
+- WhatsApp lead flow: https://mavvix.com/ar/insights/whatsapp-automation-for-small-businesses
+- Campaign landing page audit: https://mavvix.com/ar/insights/landing-page-for-meta-ads-egypt
+- CRM follow-up pipeline: https://mavvix.com/ar/insights/crm-lead-follow-up-pipeline-small-team
+- Clinic software scoping: https://mavvix.com/ar/insights/clinic-appointments-software-cost-scope
+- Grounded AI support: https://mavvix.com/ar/insights/ai-customer-service-agent-knowledge-handoff
+- Laravel API checklist: https://mavvix.com/ar/insights/laravel-api-integration-acceptance-checklist
+
+## Evidence policy
+- Illustrative dashboards, screenshots, mockups and fictional sample data are clearly labeled, and are not client implementations.
+- No fabricated customer testimonials, success metrics, ratings or appointment availability.
+- Scope, pricing, technical dependencies and ownership are confirmed in project agreements.
+- Automated lead receipt is not guaranteed until an actual persistent destination and delivery tests are configured.
+
+## Technical discovery
+Sitemap: https://mavvix.com/sitemap.xml
+Robots: https://mavvix.com/robots.txt
+Languages: Arabic (RTL) and English (LTR); service URLs are language-prefixed.
