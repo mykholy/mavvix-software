@@ -1,50 +1,43 @@
-/**
- * Editorial imagery sourced from individually reviewed free Unsplash photographs.
- * Images visualize industry use cases only; NONE depict work delivered by Mavvix.
- * When real projects are approved for public release, add them to a separate
- * verified-client-project collection with permissions, live links and screenshots.
- */
+/** Context-relevant, approved Mavvix interface illustrations and licensed photography.
+ * Interface artwork illustrates workflow scope, not a claim of deployed customer accounts. */
 export const portfolioVisuals: Record<string, {
   src: string;
-  source: string;
-  photographer: string;
-  alt: {ar: string; en: string};
+  source?: string;
+  photographer?: string;
+  fit?: "cover" | "contain";
+  alt: { ar: string; en: string };
 }> = {
   "fashion-store": {
-    src: "https://images.unsplash.com/photo-1621261027519-a71ac66d5a68?auto=format&fit=crop&w=1400&q=85",
-    source: "https://unsplash.com/es/fotos/ropa-colgada-en-el-perchero-vFcfeKAKGlg",
-    photographer: "Valeria Odnovol",
-    alt: {ar:"متجر أزياء حقيقي به أرفف وقطع ملابس معروضة",en:"Clothing display in a real minimalist boutique"},
+    src: "/images/mavvix/06-ecommerce/ecommerce-hero-storefront-cart-checkout.webp",
+    fit: "contain",
+    alt: { ar: "تجربة متجر إلكتروني من عرض المنتجات إلى السلة وإتمام الطلب", en: "E-commerce storefront, cart and checkout interface experience" },
   },
   "clinic-booking": {
-    src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85",
-    source: "https://unsplash.com/photos/hospital-lobby-reception-with-signage-nMyM7fxpokE",
-    photographer: "Martha Dominguez de Gouveia",
-    alt: {ar:"استقبال منشأة طبية - صورة توضيحية للقطاع",en:"A real healthcare reception, used as a sector illustration"},
+    src: "/images/mavvix/10-clinics-appointments/clinics-hero-patient-booking-and-routing.webp",
+    fit: "contain",
+    alt: { ar: "مسار طلب حجز عيادة واستقبال الطلبات وتنظيم المواعيد", en: "Clinic appointment inquiry, booking request and staff coordination screens" },
   },
   "restaurant-launch": {
     src: "https://images.unsplash.com/photo-1776993298422-5b7df704c2c1?auto=format&fit=crop&w=1400&q=85",
     source: "https://unsplash.com/photos/elegant-restaurant-dining-area-with-set-tables-and-plush-seating-vfdeITtcEJI",
     photographer: "Franco Debartolo",
-    alt: {ar:"قاعة مطعم حقيقية بطاولات وتجهيزات ضيافة",en:"Real restaurant dining area with tables and seating"},
+    fit: "cover",
+    alt: { ar: "قاعة مطعم مرتبة ومجهزة لاستقبال الزبائن", en: "Restaurant dining room prepared for guests" },
   },
   "whatsapp-leads": {
-    src: "https://images.unsplash.com/photo-1745970347652-8f22f5d7d3ba?auto=format&fit=crop&w=1400&q=85",
-    source: "https://unsplash.com/photos/a-modern-office-space-with-stylish-decor-cFJcDGUWnes",
-    photographer: "Deliberate Directions",
-    alt: {ar:"مكتب استقبال شركة خدمات - صورة تمثّل بيئة العمل",en:"Modern business reception, a workflow industry illustration"},
+    src: "/images/mavvix/01-whatsapp-automation/whatsapp-automation-lead-intake-chat-crm.webp",
+    fit: "contain",
+    alt: { ar: "تنظيم رسائل واتساب وتحويل المحادثة إلى عميل محتمل له حالة ومسؤول", en: "WhatsApp chat lead capture and customer follow-up workflow interface" },
   },
   "saas-dashboard": {
-    src: "https://images.unsplash.com/photo-1770425616829-61d6912705ad?auto=format&fit=crop&w=1400&q=85",
-    source: "https://unsplash.com/photos/modern-office-interior-with-glass-walls-and-walkways-V_yQ8IyCmYY",
-    photographer: "E Vos",
-    alt: {ar:"مكتب حديث بجدران زجاجية - تمثيل بصري لإدارة الأنظمة",en:"Modern glass office building interior representing enterprise operations"},
+    src: "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
+    fit: "contain",
+    alt: { ar: "لوحة متابعة العملاء ومراحل المبيعات والمهام داخل نظام الشركة", en: "Sales pipeline dashboard with lead stages, ownership and next actions" },
   },
   "service-business-website": {
-    src: "https://images.unsplash.com/photo-1775135946153-52f7edd53a30?auto=format&fit=crop&w=1400&q=85",
-    source: "https://unsplash.com/photos/modern-glass-office-buildings-against-a-pale-sky-yha3K_xFLqk",
-    photographer: "Aliona Zahrai",
-    alt: {ar:"مبانٍ مكتبية حقيقية بتصميم معماري حديث",en:"Contemporary glass office buildings"},
+    src: "/images/mavvix/05-business-websites/business-websites-hero-desktop-mobile.webp",
+    fit: "contain",
+    alt: { ar: "صفحة شركة خدمات بتصميم متجاوب على الكمبيوتر والهاتف", en: "Responsive business website layout on desktop and phone" },
   },
 };
 
