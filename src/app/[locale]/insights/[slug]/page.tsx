@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { solutionConversionBriefs } from "@/data/conversion-briefs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
@@ -42,7 +45,12 @@ export default async function InsightArticlePage({params}:{params:Params}){
     </div>
    </header>
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-     <Image src="/visuals/editorial-library.svg" width={1200} height={720} alt={ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations"} className="w-full rounded-xl border border-[var(--card-border)]" priority/>
+     {(()=>{const visual=solutionConversionBriefs[article.relatedSolution];
+       const candidate=visual?.image;
+       const local=Boolean(candidate?.startsWith("/images/mavvix/")&&existsSync(join(process.cwd(),"public",candidate.slice(1))));
+       const src=local&&candidate?candidate:"/visuals/editorial-library.svg";
+       return <Image src={src} width={1200} height={720} alt={local&&visual?visual.alt[locale]:(ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations")} sizes="(max-width:1024px) 100vw, 900px" className="w-full rounded-xl border border-[var(--card-border)]" priority/>;
+     })()}
      <p className="mt-2 text-xs text-slate-500">{ar?"رسم توضيحي، وليس لقطة من نظام عميل":"Illustrative artwork, not a client product screenshot"}</p>
      <div className="mt-12 space-y-12">
        {article.sections.map((section,index)=><section key={index} className="border-b border-[var(--card-border)] pb-10 last:border-b-0">
