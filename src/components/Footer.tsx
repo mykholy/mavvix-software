@@ -28,6 +28,7 @@ export function Footer({locale}:{locale:Locale}) {
     <span className="text-xs leading-6 text-slate-400">{siteConfig.address[locale]}</span>
     {siteConfig.facebookUrl?<a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">Facebook</a>:null}
     <TrackedWhatsAppLink locale={locale} intent="general" source="footer" className="footer-link">{dict.common.talkWhatsapp}</TrackedWhatsAppLink>
+    <Link href="/feed.xml" className="footer-link">{locale==="ar"?"اشترك في تحديثات المقالات RSS":"Articles RSS feed"}</Link>
     <AnalyticsPreferences locale={locale} />
    </Column>
   </div>
