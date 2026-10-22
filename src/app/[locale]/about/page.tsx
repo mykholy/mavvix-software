@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { CTASection } from "@/components/CTASection";
 import { CompanyDetails } from "@/components/CompanyDetails";
 import { PageIntro } from "@/components/PageIntro";
@@ -19,6 +21,8 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function AboutPage({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
+  const teamVisual = "/images/mavvix/00-homepage/home-hero-egypt-business-team.webp";
+  const imageSrc = existsSync(join(process.cwd(), "public", teamVisual.slice(1))) ? teamVisual : "/visuals/hero-workflow.svg";
 
   return (
     <>
@@ -26,7 +30,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
       <section className="border-b border-white/10 bg-[#091423] py-10">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <figure>
-            <Image src="/visuals/ai-team-concept.webp" alt={locale === "ar" ? "تصوير تخيلي لاجتماع مناقشة تنفيذ نظام" : "Concept photography illustrating a technical project discussion"} width={420} height={236} sizes="(max-width: 1024px) 100vw, 40vw" className="h-auto w-full rounded-2xl border border-white/10 shadow-2xl" />
+            <Image src={imageSrc} alt={locale === "ar" ? "مساحة عمل لمناقشة وتخطيط حلول أعمال رقمية" : "Business software planning and team collaboration workspace"} width={840} height={472} sizes="(max-width: 1024px) 100vw, 40vw" className="h-auto w-full rounded-2xl border border-white/10 shadow-2xl" />
             
           </figure>
           <div>
