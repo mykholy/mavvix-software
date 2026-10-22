@@ -15,16 +15,32 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
   return buildMetadata(locale, seoEntries.contact);
 }
 
-export default async function ContactPage({ params }: { params: LocaleParams }) {
+export default async function ContactPage({ params, searchParams }: { params: LocaleParams; searchParams?: Promise<{ service?: string }> }) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
+  const selectedSlug = (await searchParams)?.service ?? "";
+  const serviceGroups: Record<string,string> = {
+    "landing-pages":"landing","business-websites":"software","software-development":"software",
+    "laravel-api":"software","ai-agent":"software","lead-management":"software",
+    "booking-automation":"software","business-automation":"software",
+    "clinic-appointments-operations":"software","training-centers-management":"software",
+    "maintenance-workshop-management":"software","field-service-work-orders":"software",
+    "wholesale-distribution-operations":"software","ecommerce-order-operations":"store",
+    "whatsapp-automation":"whatsapp","ecommerce-stores":"store","store-setup":"store",
+    "social-media":"social"
+  };
+  const choice=serviceGroups[selectedSlug]??"";
+  const options:Record<string,string> = locale==="ar"?{
+    landing:"صفحة هبوط",software:"تطوير نظام أو موقع",whatsapp:"أتمتة واتساب",store:"متجر إلكتروني",social:"إدارة سوشيال ميديا"
+  }:{landing:"Landing Page",software:"Software system or website",whatsapp:"WhatsApp Automation",store:"E-commerce store",social:"Social Media"};
+  const initialService=options[choice]??"";
 
   return (
     <>
       <PageIntro title={dict.pages.contactTitle} text={dict.pages.contactText} eyebrow={dict.pages.eyebrows.contact} />
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-          <ContactForm locale={locale} />
+          <ContactForm locale={locale} initialService={initialService} />
           <aside className="space-y-4">
             <ContactBox title={dict.common.talkWhatsapp}>
               <TrackedWhatsAppLink locale={locale} intent="contact" source="contact_direct" className="font-bold text-[var(--ui-link)] hover:underline">
