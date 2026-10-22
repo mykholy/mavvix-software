@@ -20,6 +20,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
  const commonFaq=[
    {q:ar?"هل الصورة دي نظام متاح عندكم جاهز؟":"Is the illustrated system already deployed?",a:disclaimer+" "+(ar?"بنحدد النظام أو التكامل المناسب بعد مراجعة التشغيل الحالي.":"We scope the right system or integration after reviewing your actual operations.")},
    {q:ar?"هل السعر والمدة ثابتين؟":"Are price and timeline fixed?",a:ar?"بنراجع النطاق والتكاملات والبيانات المطلوبة الأول، وبعدها نقدم عرضًا بمخرجات ومراحل واضحة.":"Scope, integrations and data requirements are reviewed before a deliverable-based estimate."},
+   {q:ar?"هستلم إيه في "+brief.eyebrow.ar+"؟":"What would be delivered for "+brief.eyebrow.en+"?",a:brief.deliver[locale].join(ar?"؛ ":"; ")},
  ];
  const schema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:commonFaq.map(x=>({"@type":"Question",name:x.q,acceptedAnswer:{"@type":"Answer",text:x.a}}))};
  return <>
@@ -39,6 +40,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
          <h3 className="text-xl font-black text-[var(--foreground)]">{ar?"إشارات إن عندك المشكلة دي":"Signs you need this workflow"}</h3>
          {brief.pain[locale].map(p=><div key={p} className="brand-card flex items-start gap-3 p-4 text-sm leading-7 text-[var(--ui-muted)]"><CircleHelp size={19} className="mt-1 shrink-0 text-[var(--ui-link)]"/><p>{p}</p></div>)}
          <Link href={contact} className="brand-button mt-4">{brief.cta[locale]}<ArrowUpRight size={17}/></Link>
+         {(slug==="lead-management"||slug==="training-centers-management")?<Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button-outline mt-3">{ar?"جرّب مسار استفسار تفاعلي":"Try the interactive inquiry flow"}<ArrowUpRight size={16}/></Link>:null}
        </div>
      </div>
    </div>
