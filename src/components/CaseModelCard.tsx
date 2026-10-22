@@ -37,7 +37,7 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
    </div>
    <div className="mt-auto border-t border-[var(--card-border)] pt-5">
 
-    {visual?<a href={visual.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--ui-link)] hover:underline">{ar?"الصورة: ":"Photo: "}{visual.photographer} · Unsplash</a>:null}
+    {visual?<a href={visual.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--ui-link)] hover:underline">{ar?"تصوير: ":"Photography: "}{visual.photographer} · Unsplash</a>:null}
     <Link href={localizePath(locale,"/contact")} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[var(--ui-link)] hover:underline">{ar?"اطلب حلًا لنشاطك":"Discuss a solution for your business"}<ArrowUpRight size={16}/></Link>
    </div>
   </div>
