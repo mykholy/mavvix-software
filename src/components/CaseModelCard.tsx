@@ -14,7 +14,7 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
  return <article id={model.id} className="brand-card scroll-mt-32 group flex min-w-0 flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-xl">
   <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
    {visual
-    ? <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.035]" quality={80}/>
+    ? <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw" className={(visual.fit==="contain"?"object-contain p-1 sm:p-2":"object-cover")+" transition-transform duration-500 group-hover:scale-[1.035]"} quality={80}/>
     : <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#071c34] to-[#1b588b] text-sm font-bold text-white">Mavvix Solutions</div>}
    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#041528]/75 to-transparent"/>
    <span className="absolute bottom-4 start-4 rounded-lg border border-white/25 bg-[#07172b]/85 px-3 py-2 text-[11px] font-bold text-white backdrop-blur-md">
@@ -37,7 +37,7 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
    </div>
    <div className="mt-auto border-t border-[var(--card-border)] pt-5">
 
-    {visual?<a href={visual.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--ui-link)] hover:underline">{ar?"تصوير: ":"Photography: "}{visual.photographer} · Unsplash</a>:null}
+    {visual?.source && visual?.photographer?<a href={visual.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--ui-link)] hover:underline">{ar?"تصوير: ":"Photography: "}{visual.photographer} · Unsplash</a>:null}
     <Link href={localizePath(locale,"/contact")} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[var(--ui-link)] hover:underline">{ar?"اطلب حلًا لنشاطك":"Discuss a solution for your business"}<ArrowUpRight size={16}/></Link>
    </div>
   </div>
