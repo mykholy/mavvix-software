@@ -31,7 +31,7 @@ export function ProductionShowcase({locale}:{locale:Locale}) {
      <h2 id="delivery-visual-heading" className="brand-heading mt-3">{ar?"من أول رسالة العميل لحد متابعة طلبه جوّه شركتك":"From customer inquiry to an organized next action"}</h2>
      <p className="brand-body mt-4">{ar?"مش بنبدأ بمميزات على الورق. بنوضح رحلة الاستخدام والواجهات والبيانات المطلوبة قبل ما نحدد نطاق التطوير.":"Before estimating a project, we identify the user journey, the information to collect, the staff responsible and the handover."}</p>
     </div>
-    <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"جرب مسار المتابعة بنفسك":"Try the lead-flow demo"}<ArrowUpRight size={16}/></Link>
+    <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"استكشف رحلة متابعة الاستفسارات":"Explore the inquiry workflow"}<ArrowUpRight size={16}/></Link>
    </div>
    <div className="mt-9 grid gap-6 lg:grid-cols-2">
     {visible.map(photo=><figure key={photo.file} className="brand-card overflow-hidden">
