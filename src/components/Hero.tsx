@@ -20,13 +20,13 @@ export function Hero({locale}:{locale:Locale}) {
      <div className="relative z-10">
       <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-cyan-200"><span className="size-1.5 rounded-full bg-teal-300"/>{ar?"مواقع • متاجر • أنظمة • أتمتة":"SOFTWARE TODAY. A SMARTER TOMORROW."}</p>
       <h1 className="mt-6 max-w-2xl text-[clamp(2.45rem,4.1vw,4.2rem)] font-black leading-[1.3] tracking-tight text-white">
-        {ar?<>حلول رقمية <span className="brand-gradient-text">تطوّر شغلك</span> وتسهّل متابعة عملائك.</>:<>Digital solutions for a <span className="brand-gradient-text">smarter business.</span></>}
+        {ar?<>موقع يشرح عرضك، <span className="brand-gradient-text">استفسارات ما تضيعش</span>، ونظام ينظّم شغلك.</>:<>Websites that win trust. <span className="brand-gradient-text">Workflows that keep leads moving.</span></>}
       </h1>
       <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-       {ar?"نبني مواقع ومتاجر وأنظمة للشركات، ونساعدك تربط الاستفسارات والحجوزات والمتابعة بأدوات تعمل مع فريقك بدل ما تعقّده.":"Websites, e-commerce, custom business systems and connected customer workflows, designed around the way your team operates."}
+       {ar?"نصمم صفحة أو متجرًا يقود لطلب واضح، ونربط الحجز والاستفسار بمتابعة لها مسؤول وحالة. من أول زيارة العميل لحد تسليم بياناته للفريق، بخطوات قابلة للاختبار.":"A clear offer, a tested inquiry journey and an accountable staff handoff. We build business websites, stores and integrations around what your customers and team actually do."}
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-       <Link href={localizePath(locale,"/contact")} className="brand-button">{ar?"ناقش مشروعك":"Discuss a project"}<ArrowUpRight size={17}/></Link>
+       <Link href={localizePath(locale,"/contact")} className="brand-button">{ar?"اطلب خطة بداية لمشروعك":"Get a scoped starting plan"}<ArrowUpRight size={17}/></Link>
        <TrackedWhatsAppLink locale={locale} intent="general" source="hero_whatsapp" className="brand-button-outline"><MessageCircle size={18}/>{dict.common.talkWhatsapp}</TrackedWhatsAppLink>
       </div>
       <div className="mt-9 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/15 pt-5">
