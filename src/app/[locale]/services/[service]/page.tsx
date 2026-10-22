@@ -9,6 +9,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getDictionary } from "@/data/dictionary";
 import { servicePages } from "@/data/services";
+import { serviceSeo } from "@/data/service-seo";
 import { serviceConversionBriefs } from "@/data/conversion-briefs";
 import { ConversionDetail } from "@/components/ConversionDetail";
 import { localizePath, text } from "@/lib/i18n";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: ServicePageParams }
   const locale = await resolveLocale(params);
   const item=servicePages.find(x=>x.slug===service);
   if(!item)notFound();
-  return buildMetadata(locale,{path:item.href,title:item.title,description:item.body});
+  return buildMetadata(locale,{path:item.href,title:serviceSeo[service]?.title ?? item.title,description:serviceSeo[service]?.description ?? item.body});
 }
 
 export default async function ServiceDetailPage({ params }: { params: ServicePageParams }) {
