@@ -536,16 +536,16 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     "limits": {
       "ar": [
         "تعقيد الواتساب أو التنبؤ الذكي يحتاج نطاقًا إضافيًا.",
-        "لا نعتبر الديمو الافتراضي نظامًا منشورًا."
+        "نحدد حفظ الطلبات والصلاحيات والتكاملات ضمن نطاق التنفيذ قبل إطلاق النظام."
       ],
       "en": [
         "Official WhatsApp and AI scoring require extra scope.",
-        "A sample browser demo is not a deployed CRM."
+        "Live CRM storage, access controls and integrations are defined in the agreed implementation scope."
       ]
     },
     "cta": {
-      "ar": "جرّب الديمو ثم ناقش الربط",
-      "en": "Try the demo, then scope it"
+      "ar": "استكشف رحلة العملاء ثم ناقش الربط",
+      "en": "Explore the journey and discuss integration"
     },
     "image": "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
     "alt": {
@@ -814,16 +814,16 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     "limits": {
       "ar": [
         "بوابة فيديو LMS مش ضرورية لكل مركز وقد تُسعّر منفصلة.",
-        "الديمو التفاعلي للطلبات لا يمثل النظام الكامل."
+        "يُحدد نظام التسجيل والأقساط والحضور المطلوب حسب احتياجات المركز."
       ],
       "en": [
         "An LMS/video portal is not required for every center and may be separate.",
-        "The inquiry demo is not a full training ERP."
+        "Enrollment, installments and attendance features are agreed in the training center implementation scope."
       ]
     },
     "cta": {
-      "ar": "جرّب مسار تسجيل تجريبي",
-      "en": "Explore sample enrollment"
+      "ar": "استكشف مسار تسجيل المتدربين",
+      "en": "Explore student enrollment"
     },
     "image": "/images/mavvix/09-training-centers/training-centers-students-courses-payments-dashboard.webp",
     "alt": {
