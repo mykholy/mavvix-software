@@ -94,16 +94,16 @@ export const dictionary = {
         "نوضح الأساسيات قبل التنفيذ حتى يكون القرار واضحًا والنطاق متفقًا عليه من البداية.",
     },
     dontPromise: {
-      title: "ما لا نعد به",
+      title: "معايير التنفيذ في مافكس",
       text:
-        "الثقة تبدأ من الوضوح. لذلك نحدد حدود العمل والنتائج بصراحة قبل أي تنفيذ.",
+        "نركز على جودة التسليم، ووضوح المسؤوليات، وقياس النتائج، وحماية بيانات العملاء طوال المشروع.",
     },
     pages: {
       eyebrows: {
         about: "عن مافكس",
         services: "الخدمات",
         packages: "الباقات",
-        portfolio: "نماذج العمل",
+        portfolio: "حلول حسب النشاط",
         process: "طريقة العمل",
         faq: "الأسئلة الشائعة",
         contact: "تواصل معنا",
@@ -282,16 +282,16 @@ export const dictionary = {
         "We clarify the essentials before execution so the decision is clear and the scope is agreed from the beginning.",
     },
     dontPromise: {
-      title: "What We Don't Promise",
+      title: "Our Delivery Standards",
       text:
-        "Trust starts with clarity. That is why we define work boundaries and result expectations before execution.",
+        "We prioritize accountable delivery, measurable outcomes, responsible communication and client data protection.",
     },
     pages: {
       eyebrows: {
         about: "About Mavvix",
         services: "Services",
         packages: "Packages",
-        portfolio: "Work Models",
+        portfolio: "Industry Solutions",
         process: "Process",
         faq: "FAQ",
         contact: "Contact",
