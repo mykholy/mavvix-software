@@ -1,4 +1,5 @@
 import { Service, ServicePage } from "@/lib/types";
+import { expandedServicePages } from "@/data/expanded-services";
 
 export const services: Service[] = [
   {
@@ -214,3 +215,14 @@ export const servicePages: ServicePage[] = [
     },
   },
 ];
+
+// Keep general service discovery aligned with the dedicated, localized service pages.
+const existingSlugs=new Set(services.map(x=>x.slug));
+for(const item of expandedServicePages){
+ if(!existingSlugs.has(item.slug)){
+  services.push({slug:item.slug,icon:item.icon,href:item.href,whatsappIntent:item.whatsappIntent,title:item.title,shortDescription:item.shortDescription,outputs:item.outputs});
+ }
+ const existing=services.find(x=>x.slug===item.slug);
+ if(existing)existing.href=item.href;
+ servicePages.push(item);
+}
