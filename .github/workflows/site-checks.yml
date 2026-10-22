@@ -30,6 +30,12 @@ jobs:
         run: npm run lint
       - name: Type check
         run: npx tsc --noEmit
+      - name: Verify contrast and content consistency
+        run: npm run content:check
+      - name: Verify GA4 and SEO tracking controls
+        run: npm run analytics:check
+      - name: Validate service and article coverage
+        run: npm run seo:check
       - name: Build
         run: npm run build
       - name: Smoke-test localized routes, SEO output, and lead handling
