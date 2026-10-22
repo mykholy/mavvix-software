@@ -26,7 +26,7 @@ export default async function InsightArticlePage({params}:{params:Params}){
  const ar=locale==="ar";const related=getSolution(article.relatedSolution);
  const basePath="/insights/"+slug;
  const breadcrumbs=[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"الأدلة":"Insights",path:"/insights"},{name:article.title[locale],path:basePath}];
- const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:absoluteUrl("/visuals/editorial-library.svg"),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
+ const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:absoluteUrl("/opengraph-image"),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
  const other=insights.filter(x=>x.slug!==slug).slice(0,3);
  return <>
   <JsonLd id={"article-"+slug+"-"+locale} data={schema}/>
@@ -38,7 +38,7 @@ export default async function InsightArticlePage({params}:{params:Params}){
       <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-teal-300"><span>{article.category[locale]}</span><span className="text-slate-500">•</span><span className="inline-flex items-center gap-1"><Clock3 size={14}/>{article.minutes} {ar?"دقائق":"min"}</span></div>
       <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl">{article.title[locale]}</h1>
       <p className="mt-6 text-lg leading-9 text-slate-300">{article.intro[locale]}</p>
-      <p className="mt-5 text-xs text-slate-400">{ar?"إعداد: فريق مافكس التقني · نُشر: 12 أكتوبر 2026":"By Mavvix Software editorial team · Published 12 October 2026"}</p>
+      <p className="mt-5 text-xs text-slate-400">{ar?"إعداد: فريق مافكس التقني · نُشر: ":"By Mavvix Software editorial team · Published: "}{article.date}</p>
     </div>
    </header>
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
