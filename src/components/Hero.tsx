@@ -35,7 +35,7 @@ export function Hero({locale}:{locale:Locale}) {
      </div>
      <div className="relative mx-auto w-full max-w-[670px]">
        <div className="relative isolate h-[440px] overflow-hidden rounded-[1.7rem] border border-white/20 shadow-[0_35px_95px_rgba(0,0,0,.4)] sm:h-[510px]">
-         <Image src={heroPhoto} alt={ar?"مساحة عمل احترافية حديثة تمثل بيئة الشركات":"Modern workplace architecture as a technology services visual"} fill priority sizes="(max-width:1024px) 100vw,50vw" className="object-cover"/>
+         <Image src={heroPhoto} alt={ar?"تخطيط رحلة استفسار العميل ومتابعته حتى الحجز أو الطلب":"Customer inquiry, follow-up and booking workflow"} fill priority sizes="(max-width:1024px) 100vw,50vw" className="object-cover"/>
          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#06162d]/95 via-[#0b2344]/35 to-[#051326]/10"/>
          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
            <div className="rounded-2xl border border-white/30 bg-[#08182b]/85 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
@@ -48,7 +48,7 @@ export function Hero({locale}:{locale:Locale}) {
            </div>
          </div>
        </div>
-       <p className="mt-3 text-center text-xs text-slate-400">{ar?"تصور بصري ومسار عمل توضيحيان، وليسا لوحة نظام عميل منشور":"Illustrative photo and workflow; not a client dashboard."}</p>
+
      </div>
    </div>
  </section>;
