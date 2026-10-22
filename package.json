@@ -9,7 +9,9 @@
     "lint": "eslint",
     "brand:check": "node scripts/brand-check.mjs",
     "seo:check": "node scripts/seo-content-check.mjs",
-    "analytics:check": "node scripts/analytics-check.mjs"
+    "analytics:check": "node scripts/analytics-check.mjs",
+    "prebuild": "node scripts/install-mavvix-images.mjs",
+    "assets:check": "node scripts/install-mavvix-images.mjs --check"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",

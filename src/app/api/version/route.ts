@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const release = "mavvix-png-brand-2026-10-20";
+const release = "mavvix-ga4-23-visuals-2026-10-22";
 
 export function GET() {
   return NextResponse.json(
