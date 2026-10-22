@@ -1,0 +1,86 @@
+"use client";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import Script from "next/script";
+
+const measurementId = "G-XFZZ8J7Q4F";
+const preferenceKey = "mavvix-analytics-consent-v1";
+type ConsentChoice = "accepted" | "rejected";
+type Gtag = (...args: unknown[]) => void;
+const getGtag = (): Gtag | undefined =>
+  typeof window === "undefined" ? undefined : (window as Window & {gtag?: Gtag}).gtag;
+
+function readPreference(): ConsentChoice | null {
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    return saved === "accepted" || saved === "rejected" ? saved : null;
+  } catch { return null; }
+}
+function subscribePreference(onChange: () => void) {
+  window.addEventListener("storage",onChange);
+  window.addEventListener("mavvix-consent-change",onChange);
+  return () => {
+    window.removeEventListener("storage",onChange);
+    window.removeEventListener("mavvix-consent-change",onChange);
+  };
+}
+export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
+  const pathname = usePathname();
+  const [ready,setReady] = useState(false);
+  const choice = useSyncExternalStore<ConsentChoice | null>(subscribePreference,readPreference,()=> "rejected");
+  const lastPage = useRef("");
+
+  useEffect(()=>{
+    if(!ready || choice!=="accepted" || !pathname) return;
+    const pageLocation = window.location.origin + pathname;
+    if(lastPage.current===pageLocation) return;
+    lastPage.current=pageLocation;
+    getGtag()?.("event","page_view",{
+      page_location:pageLocation,
+      page_path:pathname,
+      page_title:document.title,
+      language:locale
+    });
+  },[pathname,ready,choice,locale]);
+
+  function choose(next:ConsentChoice) {
+    try {localStorage.setItem(preferenceKey,next);} catch {}
+    window.dispatchEvent(new Event("mavvix-consent-change"));
+    getGtag()?.("consent","update",{
+      analytics_storage:next==="accepted"?"granted":"denied",
+      ad_storage:"denied",
+      ad_user_data:"denied",
+      ad_personalization:"denied"
+    });
+  }
+
+  const init = [
+    "window.dataLayer=window.dataLayer||[];",
+    "window.gtag=function(){window.dataLayer.push(arguments);};",
+    "window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});",
+    "try{if(localStorage.getItem('mavvix-analytics-consent-v1')==='accepted'){window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}}catch(e){}",
+    "window.gtag('js',new Date());",
+    "window.gtag('config','G-XFZZ8J7Q4F',{send_page_view:false});"
+  ].join("\n");
+
+  return <>
+    <Script id="mavvix-ga4-init" strategy="afterInteractive" onReady={()=>setReady(true)}>{init}</Script>
+    <Script src={"https://www.googletagmanager.com/gtag/js?id="+measurementId} strategy="afterInteractive"/>
+    {!choice ? <aside
+      role="region"
+      aria-label={locale==="ar"?"خيارات قياس الزيارات":"Analytics preferences"}
+      className="fixed bottom-3 start-3 z-[90] w-[min(420px,calc(100vw-24px))] rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 text-[var(--foreground)] shadow-2xl sm:bottom-5 sm:start-5 sm:p-5"
+    >
+      <p className="text-sm font-black">{locale==="ar"?"ساعدنا نحسّن الموقع":"Help us improve the site"}</p>
+      <p className="mt-2 text-xs leading-6 text-[var(--ui-muted)]">
+        {locale==="ar"
+        ?"بإذنك، بنستخدم Google Analytics لمعرفة الصفحات المفيدة وتحسين تجربتك. تقدر ترفض وتكمل عادي. بيانات نماذج التواصل لا تُرسل للتحليلات."
+        :"With your permission, Google Analytics helps us understand useful pages. You can decline and continue normally. Contact details are never shared with analytics."}
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={()=>choose("accepted")} className="brand-button text-xs">{locale==="ar"?"أوافق":"Allow analytics"}</button>
+        <button type="button" onClick={()=>choose("rejected")} className="brand-button-outline text-xs">{locale==="ar"?"بدون قياس":"Continue without analytics"}</button>
+      </div>
+    </aside> : null}
+  </>;
+}

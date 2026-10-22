@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "brand:check": "node scripts/brand-check.mjs",
-    "seo:check": "node scripts/seo-content-check.mjs"
+    "seo:check": "node scripts/seo-content-check.mjs",
+    "analytics:check": "node scripts/analytics-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",

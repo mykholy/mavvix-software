@@ -1,0 +1,31 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const read=(p)=>readFileSync(p,"utf8");
+const ga=read("src/components/SiteAnalytics.tsx");
+const layout=read("src/app/[locale]/layout.tsx");
+const bridge=read("src/components/TrackingBridge.tsx");
+const tracking=read("src/lib/tracking.ts");
+const form=read("src/components/ContactForm.tsx");
+const privacy=read("src/data/legal.ts");
+const seo=read("src/lib/seo.ts");
+const robots=read("src/app/robots.ts");
+const map=read("src/app/sitemap.ts");
+assert.match(ga,/G-XFZZ8J7Q4F/);
+assert.match(ga,/send_page_view:false/);
+assert.match(ga,/analytics_storage:'denied'/);
+assert.match(ga,/ad_personalization:'denied'/);
+assert.match(ga,/usePathname/);
+assert.match(ga,/page_location:pageLocation/);
+assert.match(layout,/SiteAnalytics locale=\{locale\}/);
+assert.match(bridge,/window.gtag\("event", action/);
+assert.match(tracking,/allowedDimensions/);
+for (const forbidden of ["phone","email","description","name","referrer","utmTerm"]) {
+  assert.ok(!tracking.includes('allowedDimensions.add("'+forbidden+'")'),"Unsafe dimension");
+}
+assert.match(form,/Open WhatsApp and send/);
+assert.match(form,/Send through email/);
+assert.match(privacy,/Google Analytics 4/);
+assert.match(seo,/alternates:/);
+assert.match(robots,/sitemap.xml/);
+assert.match(map,/locale/);
+console.log("PASS GA4 consent, SPA page views, safe click events, manual lead fallback, privacy and SEO guardrails");
