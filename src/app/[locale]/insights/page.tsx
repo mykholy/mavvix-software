@@ -32,7 +32,7 @@ export default async function InsightsPage({params}:{params:LocaleParams}){
   </section>
   <section className="section-pad bg-surface-primary">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-     <div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-black text-[var(--foreground)]">{ar?"أحدث الأدلة":"Featured guides"}</h2><p className="mt-2 text-sm text-slate-400">{ar?"اختيار النظام، عمليات التشغيل، والتكاملات":"Buying decisions, operations and integrations"}</p></div><span className="text-xs text-slate-400">{insights.length} {ar?"أدلة":"guides"}</span></div>
+     <div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-black text-[var(--foreground)]">{ar?"أحدث الأدلة":"Featured guides"}</h2><p className="mt-2 text-sm text-[var(--ui-muted)]">{ar?"اختيار النظام، عمليات التشغيل، والتكاملات":"Buying decisions, operations and integrations"}</p></div><span className="text-xs text-slate-400">{insights.length} {ar?"أدلة":"guides"}</span></div>
      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
        {insights.map(article=><Link key={article.slug} href={localizePath(locale,"/insights/"+article.slug)} className="brand-card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-blue-400">
          <div className="relative h-44 overflow-hidden border-b border-white/10 bg-[#0d1a2a]"><Image src="/visuals/editorial-library.svg" alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover opacity-80 transition duration-500 group-hover:scale-105"/></div>

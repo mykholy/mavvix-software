@@ -1,0 +1,40 @@
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+const read=(p)=>readFileSync(join(process.cwd(),p),"utf8");
+const needed=[
+ "src/data/conversion-briefs.ts","src/data/expanded-services.ts",
+ "src/components/ConversionDetail.tsx","src/app/sitemap.ts","src/data/insights.ts",
+ "public/llms.txt","src/app/[locale]/services/[service]/page.tsx",
+ "src/app/[locale]/solutions/[slug]/page.tsx"
+];
+const fail=[];
+for(const file of needed)if(!existsSync(file))fail.push("Missing "+file);
+if(fail.length){console.error(fail.join("\n"));process.exit(1)}
+const briefs=read("src/data/conversion-briefs.ts");
+const expansions=read("src/data/expanded-services.ts");
+const servicePage=read("src/app/[locale]/services/[service]/page.tsx");
+const solutionPage=read("src/app/[locale]/solutions/[slug]/page.tsx");
+const sitemap=read("src/app/sitemap.ts");
+const articles=read("src/data/insights.ts");
+const llms=read("public/llms.txt");
+const serviceSlugs=["landing-pages","business-websites","ai-agent","lead-management","booking-automation","laravel-api","business-automation","store-setup"];
+const extraSlugs=["whatsapp-automation","software-development","ecommerce-stores","social-media"];
+const solutionSlugs=["clinic-appointments-operations","training-centers-management","maintenance-workshop-management","ecommerce-order-operations","wholesale-distribution-operations","field-service-work-orders","laravel-agency-backend"];
+const guideSlugs=["whatsapp-automation-for-small-businesses","landing-page-for-meta-ads-egypt","crm-lead-follow-up-pipeline-small-team","clinic-appointments-software-cost-scope","ai-customer-service-agent-knowledge-handoff","laravel-api-integration-acceptance-checklist"];
+for(const slug of serviceSlugs){
+ if(!expansions.includes('"slug": "'+slug+'"'))fail.push("Expanded service missing "+slug);
+ if(!briefs.includes('"'+slug+'": {'))fail.push("Conversion brief missing "+slug);
+}
+for(const slug of extraSlugs)if(!briefs.includes('"'+slug+'": {'))fail.push("Brief missing "+slug);
+for(const slug of solutionSlugs)if(!briefs.includes('"'+slug+'": {'))fail.push("Solution brief missing "+slug);
+for(const slug of guideSlugs){
+ if(!articles.includes('"slug": "'+slug+'"'))fail.push("Guide missing "+slug);
+ if(!llms.includes(slug))fail.push("LLMS index missing "+slug);
+}
+if(!sitemap.includes("servicePaths")||!sitemap.includes("servicePages"))fail.push("Service detail paths absent in sitemap");
+if(!servicePage.includes("serviceConversionBriefs[slug]"))fail.push("Service content not rendered");
+if(!solutionPage.includes("solutionConversionBriefs[slug]"))fail.push("Solution content not rendered");
+if(!servicePage.includes("path:item.href,title:item.title"))fail.push("Per-service canonical metadata missing");
+if(!read("src/components/ConversionDetail.tsx").includes("existsSync"))fail.push("Image fallback missing");
+if(fail.length){console.error(fail.map(s=>"FAIL "+s).join("\n"));process.exitCode=1}
+else console.log("PASS: 8 expanded services, 12+ service briefs, 7 industry briefs, 6 buyer guides, canonical/sitemap and safe visual fallback");

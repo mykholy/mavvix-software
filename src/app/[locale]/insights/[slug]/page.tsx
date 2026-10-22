@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { solutionConversionBriefs } from "@/data/conversion-briefs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
@@ -26,7 +29,7 @@ export default async function InsightArticlePage({params}:{params:Params}){
  const ar=locale==="ar";const related=getSolution(article.relatedSolution);
  const basePath="/insights/"+slug;
  const breadcrumbs=[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"الأدلة":"Insights",path:"/insights"},{name:article.title[locale],path:basePath}];
- const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:absoluteUrl("/visuals/editorial-library.svg"),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
+ const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:absoluteUrl("/opengraph-image"),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
  const other=insights.filter(x=>x.slug!==slug).slice(0,3);
  return <>
   <JsonLd id={"article-"+slug+"-"+locale} data={schema}/>
@@ -38,11 +41,16 @@ export default async function InsightArticlePage({params}:{params:Params}){
       <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-teal-300"><span>{article.category[locale]}</span><span className="text-slate-500">•</span><span className="inline-flex items-center gap-1"><Clock3 size={14}/>{article.minutes} {ar?"دقائق":"min"}</span></div>
       <h1 className="mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl">{article.title[locale]}</h1>
       <p className="mt-6 text-lg leading-9 text-slate-300">{article.intro[locale]}</p>
-      <p className="mt-5 text-xs text-slate-400">{ar?"إعداد: فريق مافكس التقني · نُشر: 12 أكتوبر 2026":"By Mavvix Software editorial team · Published 12 October 2026"}</p>
+      <p className="mt-5 text-xs text-slate-400">{ar?"إعداد: فريق مافكس التقني · نُشر: ":"By Mavvix Software editorial team · Published: "}{article.date}</p>
     </div>
    </header>
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-     <Image src="/visuals/editorial-library.svg" width={1200} height={720} alt={ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations"} className="w-full rounded-xl border border-[var(--card-border)]" priority/>
+     {(()=>{const visual=solutionConversionBriefs[article.relatedSolution];
+       const candidate=visual?.image;
+       const local=Boolean(candidate?.startsWith("/images/mavvix/")&&existsSync(join(process.cwd(),"public",candidate.slice(1))));
+       const src=local&&candidate?candidate:"/visuals/editorial-library.svg";
+       return <Image src={src} width={1200} height={720} alt={local&&visual?visual.alt[locale]:(ar?"تصميم توضيحي لتحليل قرارات البرمجيات":"Editorial illustration of software operations")} sizes="(max-width:1024px) 100vw, 900px" className="w-full rounded-xl border border-[var(--card-border)]" priority/>;
+     })()}
      <p className="mt-2 text-xs text-slate-500">{ar?"رسم توضيحي، وليس لقطة من نظام عميل":"Illustrative artwork, not a client product screenshot"}</p>
      <div className="mt-12 space-y-12">
        {article.sections.map((section,index)=><section key={index} className="border-b border-[var(--card-border)] pb-10 last:border-b-0">

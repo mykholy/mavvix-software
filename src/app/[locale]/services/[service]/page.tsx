@@ -2,29 +2,22 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { BeforeWeStart } from "@/components/BeforeWeStart";
 import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { PageIntro } from "@/components/PageIntro";
 import { SectionHeader } from "@/components/SectionHeader";
 import { getDictionary } from "@/data/dictionary";
-import { seoEntries } from "@/data/seo";
 import { servicePages } from "@/data/services";
+import { serviceConversionBriefs } from "@/data/conversion-briefs";
+import { ConversionDetail } from "@/components/ConversionDetail";
 import { localizePath, text } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema, getServiceSchema } from "@/lib/schema";
-import { locales, SeoEntry, SeoKey } from "@/lib/types";
+import { locales } from "@/lib/types";
 import { resolveLocale } from "@/lib/route";
 
 type ServicePageParams = Promise<{ locale: string; service: string }>;
-
-const serviceSeoKey: Record<string, SeoKey> = {
-  "software-development": "softwareDevelopment",
-  "ecommerce-stores": "ecommerceStores",
-  "social-media": "socialMedia",
-  "whatsapp-automation": "whatsappAutomation",
-};
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => servicePages.map((service) => ({ locale, service: service.slug })));
@@ -33,11 +26,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: ServicePageParams }): Promise<Metadata> {
   const { service } = await params;
   const locale = await resolveLocale(params);
-  const seoKey = serviceSeoKey[service];
-  if (!seoKey) {
-    return buildMetadata(locale, seoEntries.services);
-  }
-  return buildMetadata(locale, seoEntries[seoKey] as SeoEntry);
+  const item=servicePages.find(x=>x.slug===service);
+  if(!item)notFound();
+  return buildMetadata(locale,{path:item.href,title:item.title,description:item.body});
 }
 
 export default async function ServiceDetailPage({ params }: { params: ServicePageParams }) {
@@ -74,18 +65,7 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
           { label: serviceTitle },
         ]}
       />
-      <section className="bg-surface-primary pt-9 pb-4">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1b2c] lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="p-6 sm:p-9">
-              <p className="text-xs font-bold uppercase tracking-widest text-teal-300">{locale === "ar" ? "نبدأ بفهم سير العمل" : "Start with the operational workflow"}</p>
-              <h2 className="mt-4 text-2xl font-black leading-snug text-white">{locale === "ar" ? "الحل الصح مش بالضرورة نظام أكبر" : "A better outcome doesn't always mean more software"}</h2>
-              <p className="mt-4 text-sm leading-8 text-slate-300">{locale === "ar" ? "نراجع الأدوات الحالية ومسار البيانات ونحدد ما إذا كانت المشكلة تحتاج تهيئة أو تكامل أو تطويرًا مخصصًا. القرارات دي بتتحدد في نطاق العمل." : "We examine current tools and data handoffs before recommending configuration, integration or custom development. The right option is defined in the project scope."}</p>
-            </div>
-            <Image src="/visuals/operations-map.svg" alt={locale === "ar" ? "تصميم توضيحي لمراحل استقبال العملية ومعالجتها وتسليمها" : "Concept diagram showing intake, processing and handover"} width={1200} height={720} sizes="(max-width: 1024px) 100vw, 55vw" className="h-auto w-full"/>
-          </div>
-        </div>
-      </section>
+      {serviceConversionBriefs[slug] ? <ConversionDetail locale={locale} slug={slug} kind="service" brief={serviceConversionBriefs[slug]} /> : null}
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
