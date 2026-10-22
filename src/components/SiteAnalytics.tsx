@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 
@@ -10,20 +10,25 @@ type Gtag = (...args: unknown[]) => void;
 const getGtag = (): Gtag | undefined =>
   typeof window === "undefined" ? undefined : (window as Window & {gtag?: Gtag}).gtag;
 
+function readPreference(): ConsentChoice | null {
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    return saved === "accepted" || saved === "rejected" ? saved : null;
+  } catch { return null; }
+}
+function subscribePreference(onChange: () => void) {
+  window.addEventListener("storage",onChange);
+  window.addEventListener("mavvix-consent-change",onChange);
+  return () => {
+    window.removeEventListener("storage",onChange);
+    window.removeEventListener("mavvix-consent-change",onChange);
+  };
+}
 export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
   const pathname = usePathname();
   const [ready,setReady] = useState(false);
-  const [preferenceLoaded,setPreferenceLoaded] = useState(false);
-  const [choice,setChoice] = useState<ConsentChoice|null>(null);
+  const choice = useSyncExternalStore(subscribePreference,readPreference,()=>"rejected");
   const lastPage = useRef("");
-
-  useEffect(()=>{
-    try {
-      const saved=localStorage.getItem(preferenceKey);
-      if(saved==="accepted" || saved==="rejected") setChoice(saved);
-    } catch {}
-    setPreferenceLoaded(true);
-  },[]);
 
   useEffect(()=>{
     if(!ready || choice!=="accepted" || !pathname) return;
@@ -39,8 +44,8 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
   },[pathname,ready,choice,locale]);
 
   function choose(next:ConsentChoice) {
-    setChoice(next);
     try {localStorage.setItem(preferenceKey,next);} catch {}
+    window.dispatchEvent(new Event("mavvix-consent-change"));
     getGtag()?.("consent","update",{
       analytics_storage:next==="accepted"?"granted":"denied",
       ad_storage:"denied",
@@ -61,7 +66,7 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
   return <>
     <Script id="mavvix-ga4-init" strategy="afterInteractive" onReady={()=>setReady(true)}>{init}</Script>
     <Script src={"https://www.googletagmanager.com/gtag/js?id="+measurementId} strategy="afterInteractive"/>
-    {preferenceLoaded && !choice ? <aside
+    {!choice ? <aside
       role="region"
       aria-label={locale==="ar"?"خيارات قياس الزيارات":"Analytics preferences"}
       className="fixed bottom-3 start-3 z-[90] w-[min(420px,calc(100vw-24px))] rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 text-[var(--foreground)] shadow-2xl sm:bottom-5 sm:start-5 sm:p-5"
