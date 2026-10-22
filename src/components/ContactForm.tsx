@@ -84,7 +84,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
 
     if (!parsed.success) {
       setState("error");
-      setError(parsed.error.issues[0]?.message ?? "Invalid form data");
+      setError(locale === "ar" ? "راجع البيانات المطلوبة، خصوصًا وصف المشروع ووسيلة التواصل." : (parsed.error.issues[0]?.message ?? "Please check the required fields."));
       return;
     }
 
@@ -199,11 +199,19 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
         </div>
       ) : null}
       {state === "handoff" ? (
-        <p role="status" className="mt-4 rounded-lg border border-teal-500/20 bg-teal-300/10 p-3 text-sm leading-7 text-[var(--foreground)]">
+        <div role="status" className="mt-4 rounded-lg border border-teal-500/20 bg-teal-300/10 p-3 text-sm leading-7 text-[var(--foreground)]">
           {locale === "ar"
             ? "جهّزنا تفاصيل طلبك في وسيلة التواصل المختارة. اضغط إرسال في واتساب أو تطبيق البريد؛ لم يتم تسجيل الطلب تلقائيًا في الموقع."
             : "Your inquiry is prepared in your messaging app. Press Send in WhatsApp or email; the website has not stored this request automatically."}
-        </p>
+        <div className="mt-3 flex flex-wrap gap-4">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--ui-link)] underline underline-offset-4">
+              {locale === "ar" ? "افتح واتساب وأرسل الطلب" : "Open WhatsApp and send"}
+            </a>
+            <a href={emailHref} className="font-bold text-[var(--ui-link)] underline underline-offset-4">
+              {locale === "ar" ? "إرسال الطلب بالبريد" : "Send through email"}
+            </a>
+          </div>
+        </div>
       ) : null}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">

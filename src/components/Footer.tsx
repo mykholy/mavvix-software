@@ -7,6 +7,7 @@ import { localizePath, text } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import type { Locale } from "@/lib/types";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import { AnalyticsPreferences } from "@/components/AnalyticsPreferences";
 
 export function Footer({locale}:{locale:Locale}) {
  const dict=getDictionary(locale);
@@ -27,6 +28,7 @@ export function Footer({locale}:{locale:Locale}) {
     <span className="text-xs leading-6 text-slate-400">{siteConfig.address[locale]}</span>
     {siteConfig.facebookUrl?<a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="footer-link">Facebook</a>:null}
     <TrackedWhatsAppLink locale={locale} intent="general" source="footer" className="footer-link">{dict.common.talkWhatsapp}</TrackedWhatsAppLink>
+    <AnalyticsPreferences locale={locale} />
    </Column>
   </div>
   <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-400">© {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}</div>
