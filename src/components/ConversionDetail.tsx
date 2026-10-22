@@ -16,9 +16,9 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
  const localFile=brief.image.startsWith("/images/mavvix/")&&existsSync(join(process.cwd(),"public",brief.image.slice(1)));
  const imageSrc=localFile?brief.image:(fallbackSrc||"/visuals/operations-map.svg");
  const contact=localizePath(locale,"/contact")+"?service="+encodeURIComponent(slug);
- const disclaimer=ar?"تصور تصميمي ببيانات افتراضية لشرح نطاق ممكن تنفيذه؛ ليس شاشة نظام عميل منشور.":"Illustrative design with fictional sample data. Not a deployed client account or a promised off-the-shelf product.";
+
  const commonFaq=[
-   {q:ar?"هل الصورة دي نظام متاح عندكم جاهز؟":"Is the illustrated system already deployed?",a:disclaimer+" "+(ar?"بنحدد النظام أو التكامل المناسب بعد مراجعة التشغيل الحالي.":"We scope the right system or integration after reviewing your actual operations.")},
+   {q:ar?"هل الحل قابل للتخصيص حسب نشاطي؟":"Can the solution be tailored to my workflow?",a:ar?"نراجع طريقة التشغيل الحالية ونحدد المكونات والتكاملات المطلوبة قبل اعتماد نطاق التنفيذ.":"We review your current workflow and agree on the required features and integrations before implementation."},
    {q:ar?"هل السعر والمدة ثابتين؟":"Are price and timeline fixed?",a:ar?"بنراجع النطاق والتكاملات والبيانات المطلوبة الأول، وبعدها نقدم عرضًا بمخرجات ومراحل واضحة.":"Scope, integrations and data requirements are reviewed before a deliverable-based estimate."},
    {q:ar?"هستلم إيه في "+brief.eyebrow.ar+"؟":"What would be delivered for "+brief.eyebrow.en+"?",a:brief.deliver[locale].join(ar?"؛ ":"; ")},
  ];
@@ -34,7 +34,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
      <div className="mt-9 grid gap-8 lg:grid-cols-[1.13fr_.87fr] lg:items-start">
        <figure className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--surface-secondary)]">
          <div className="relative aspect-[16/10]"><Image src={imageSrc} alt={brief.alt[locale]} fill sizes="(max-width:1023px) 100vw, 58vw" className="object-contain" quality={84}/></div>
-         <figcaption className="border-t border-[var(--card-border)] p-4 text-xs leading-6 text-[var(--ui-muted)]">{disclaimer}</figcaption>
+
        </figure>
        <div className="space-y-3">
          <h3 className="text-xl font-black text-[var(--foreground)]">{ar?"إشارات إن عندك المشكلة دي":"Signs you need this workflow"}</h3>
@@ -61,7 +61,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
     <div>
       <div className="flex items-center gap-2"><ShieldCheck size={24} className="text-[var(--ui-link)]"/><h2 className="text-2xl font-black text-[var(--foreground)]">{ar?"الحدود والتكاليف اللي لازم تعرفها":"Scope boundaries worth knowing"}</h2></div>
       <div className="mt-6 space-y-3">{brief.limits[locale].map(x=><p key={x} className="brand-card p-5 text-sm leading-8 text-[var(--ui-muted)]">{x}</p>)}</div>
-      <p className="brand-body mt-6 text-sm">{ar?"مافيش نتائج مضمونة أو أمثلة عملاء مختلقة. نحدد معايير النجاح ونراجعها أثناء التنفيذ.":"We do not invent client outcomes or promise unmeasured gains. Success criteria are agreed in scope."}</p>
+      <p className="brand-body mt-6 text-sm">{ar?"نتفق على معايير قبول واضحة لكل مرحلة، ونوثق نتائج الاختبارات والتسليم قبل الإطلاق.":"We agree on acceptance criteria for each milestone and document testing and handover before launch."}</p>
     </div>
    </div>
  </section>
