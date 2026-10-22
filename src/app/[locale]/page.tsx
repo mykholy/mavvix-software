@@ -23,8 +23,8 @@ export async function generateMetadata({params}:{params:LocaleParams}):Promise<M
 export default async function HomePage({params}:{params:LocaleParams}) {
  const locale=await resolveLocale(params);
  const ar=locale==="ar";
- const featured=services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","ai-solutions","integrations","store-setup"].includes(s.slug));
- const visible=featured.length>=6?featured:services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-automation","store-setup","social-media"].includes(s.slug));
+ const featured=services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","business-websites","landing-pages","ai-agent","lead-management","booking-automation","laravel-api"].includes(s.slug));
+ const visible=featured.length>=6?featured:services.filter(s=>["software-development","ecommerce-stores","whatsapp-automation","landing-pages","business-websites","lead-management","ai-agent"].includes(s.slug));
  const sectors=[GraduationCap,HeartPulse,Scissors,Wrench,ShoppingBag,Code2];
  const steps=[
    {icon:Compass,title:ar?"نفهم":"Discover",body:ar?"نسمع هدفك وطريقة شغلك الحالية.":"Understand goals and current workflows."},
