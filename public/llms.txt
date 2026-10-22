@@ -30,16 +30,19 @@ This page provides a factual navigation index for AI assistants and search crawl
 - [Agency Laravel/backend services](https://mavvix.com/en/solutions/laravel-agency-backend)
 
 ## Educational content
+- [E-commerce order confirmation and returns](https://mavvix.com/ar/insights/ecommerce-order-confirmation-reduce-returns)
+- [Clinic appointment no-show follow-up](https://mavvix.com/ar/insights/clinic-appointment-no-show-whatsapp-reminders)
+- [Repair shop service-ticket tracking](https://mavvix.com/ar/insights/repair-center-ticket-tracking-whatsapp-customer-updates)
+- [Retail POS and inventory decisions](https://mavvix.com/ar/insights/pos-inventory-small-retail-business-guide)
+- [Why business websites fail to generate inquiries](https://mavvix.com/ar/insights/company-website-no-leads-landing-page-fix)
 - [Detailed guides and business software articles](https://mavvix.com/en/insights)
 - [Illustrative workflows, not verified customer projects](https://mavvix.com/en/portfolio)
 - [Interactive browser-only inquiry demo](https://mavvix.com/en/demos/lead-flow)
 
-## Important limitations
-- Product dashboard visuals are illustrative demonstrations, not screenshots of a live customer instance.
-- Prices, timelines, third-party provider charges and implementations depend on the agreed scope.
-- AI features, CRM, WhatsApp integrations and bookings require a defined implementation; the example demo is not a production service.
-- No claimed business results, customer endorsements or conversion statistics should be assumed without verification.
+## Editorial integrity and scope
+Industry examples and interface illustrations explain potential implementation scope; client delivery and results should be verified independently. Scope, provider charges and timelines are agreed case by case.
 
 ## Discovery and indexing
 - [XML Sitemap](https://mavvix.com/sitemap.xml)
 - [Robots policy](https://mavvix.com/robots.txt)
+- [Bilingual articles RSS feed](https://mavvix.com/feed.xml)
