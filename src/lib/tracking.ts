@@ -20,5 +20,7 @@ export function trackEvent(event: string, payload: TrackingPayload = {}) {
   );
   window.dataLayer = window.dataLayer ?? [];
   window.dataLayer.push({ event, ...safe });
-  window.gtag?.("event", event, safe);
+  try {
+    if (localStorage.getItem("mavvix-analytics-consent-v1") === "accepted") window.gtag?.("event", event, safe);
+  } catch { /* Consent not available, no analytics event. */ }
 }
