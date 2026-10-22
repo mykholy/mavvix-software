@@ -27,7 +27,7 @@ export default async function AboutPage({ params }: { params: LocaleParams }) {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <figure>
             <Image src="/visuals/ai-team-concept.webp" alt={locale === "ar" ? "تصوير تخيلي لاجتماع مناقشة تنفيذ نظام" : "Concept photography illustrating a technical project discussion"} width={420} height={236} sizes="(max-width: 1024px) 100vw, 40vw" className="h-auto w-full rounded-2xl border border-white/10 shadow-2xl" />
-            <figcaption className="mt-2 text-xs text-slate-500">{locale === "ar" ? "صورة توضيحية لا تمثل موظفي مافكس أو مشروع عميل" : "Illustrative visual—not a photo of Mavvix staff or a client project"}</figcaption>
+            
           </figure>
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-teal-300">{locale === "ar" ? "الطريقة أهم من حجم الوعود" : "Process over promises"}</p>
