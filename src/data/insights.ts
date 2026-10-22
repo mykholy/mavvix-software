@@ -15,6 +15,515 @@ export type InsightArticle = {
 };
 
 export const insights: InsightArticle[] = [
+{
+  "slug": "whatsapp-automation-for-small-businesses",
+  "category": {
+    "ar": "واتساب وأتمتة",
+    "en": "WhatsApp operations"
+  },
+  "title": {
+    "ar": "رسائل واتساب بتضيع منك؟ دليل تنظيم أول استفسار لحد المتابعة",
+    "en": "WhatsApp lead automation: from first inquiry to human follow-up"
+  },
+  "description": {
+    "ar": "خريطة عملية لتنظيم استفسارات واتساب للشركات: أسئلة التأهيل، مسؤول الرد، الموافقات، الـCRM، والتكاليف المخفية.",
+    "en": "A practical WhatsApp lead-flow checklist covering qualification, ownership, permissions, CRM handoff and operational limits."
+  },
+  "intro": {
+    "ar": "عميل بيسأل عن الخدمة، الموظف يرد بعد ساعات، وعميل تاني يبدأ المحادثة من إعلان مختلف. الحل مش إننا نبعت نفس الرسالة أوتوماتيك لكل الناس. لازم نعرف بيانات الاستفسار، مين مسؤول عنه، وإمتى المفروض يحصل رد تاني. هنا خطوات تطبيق تقدر تختبرها قبل ما تدفع في بوت أو منصة.",
+    "en": "A prospect asks about a service; the answer comes hours later. Another arrives from a different campaign and neither has a clear owner. The solution is not an auto-reply blasted to everybody. Start with a workable intake, a responsible teammate and an observable next step."
+  },
+  "date": "2026-10-22",
+  "minutes": 8,
+  "relatedSolution": "clinic-appointments-operations",
+  "sections": [
+    {
+      "heading": {
+        "ar": "ابدأ بأربع بيانات لا بعشرين سؤالًا",
+        "en": "Start with four useful fields"
+      },
+      "body": {
+        "ar": "حدّد نوع الخدمة والمدينة والوقت المتوقع وطريقة التواصل المناسبة. لو بتجمع اسم أو رقم أو معلومات حساسة، اشرح الهدف واحتفظ بالبيانات بأقل قدر لازم. أسئلة كتير بتوقف المحادثة؛ اسأل اللي هيفرق فعلًا في الخطوة التالية.",
+        "en": "Ask for the requested service, service area, expected timing and preferred channel. If personal data is collected, be transparent and avoid unnecessary sensitive information. Each question should change a real next action."
+      },
+      "checklist": {
+        "ar": [
+          "نوع الخدمة",
+          "مسؤول المتابعة",
+          "موافقة التواصل"
+        ],
+        "en": [
+          "Service intent",
+          "Lead owner",
+          "Communication preference"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "مسار بسيط بـ 5 حالات",
+        "en": "A five-stage pipeline"
+      },
+      "body": {
+        "ar": "ابدأ بـ«جديد، مؤهل، تم التواصل، يحتاج متابعة، مغلق». المهم تعريف الانتقال بينهم: مين بيقرر إن العميل مؤهل؟ هل لازم موعد متابعة؟ لما موظف يسيب العمل، مين يستلم الحالات المفتوحة؟ اختبر الحالات دي ببيانات تجريبية قبل شراء CRM كبير.",
+        "en": "Try New, Qualified, Contacted, Follow-up, Closed. Define who can change a stage, whether a due date is mandatory, and what happens to an open lead when an employee is absent. Validate against fake but representative cases before buying a large CRM."
+      }
+    },
+    {
+      "heading": {
+        "ar": "الربط الرسمي والقوالب ليسا اختياريين دائمًا",
+        "en": "Official setup and messaging approvals matter"
+      },
+      "body": {
+        "ar": "لو هتبعت رسائل على WhatsApp Business Platform خارج نافذة خدمة العملاء، غالبًا هتحتاج قوالب معتمدة ومراعاة الموافقات والتسعير الحالي للمزود. لازم تتأكد من أحدث الشروط عند التفعيل. ما تعتمدش على وعد من منصة غير رسمية بأنها مستحيل تتوقف.",
+        "en": "Official WhatsApp Business Platform flows may require approved templates, opt-in and current provider pricing for proactive outreach. Verify current rules at implementation. A third-party tool cannot honestly guarantee uninterrupted messaging."
+      }
+    },
+    {
+      "heading": {
+        "ar": "إزاي تختبر التفعيل قبل الإعلانات؟",
+        "en": "Test the full journey before launching ads"
+      },
+      "body": {
+        "ar": "ارسل استفسارًا تجريبيًا من جهاز خارجي. تأكد من وصوله لوجهة بيانات تحفظه، ظهور المصدر، إسناده لموظف، إمكانية تغيير الحالة، وخطأ واضح لو الوجهة مش شغالة. شاشة نجاح فورم وحدها مش إثبات وصول.",
+        "en": "Send a test inquiry from an external device. Confirm persistent receipt, source attribution, owner assignment, status change and visible errors when delivery fails. A green success message alone does not prove a lead arrived."
+      },
+      "checklist": {
+        "ar": [
+          "استفسار من رابط خارجي",
+          "تخزين مؤكد",
+          "تنبيه الموظف",
+          "تجربة فشل التكامل"
+        ],
+        "en": [
+          "External message test",
+          "Durable receipt",
+          "Staff notification",
+          "Simulated integration failure"
+        ]
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "صمّم مسار متابعة يمكن اختباره قبل اختيار برنامج أو تشغيل ذكاء اصطناعي. لو محتاج تبدأ صغيرًا، ابدأ بنموذج مؤهل وجهة حفظ وتنبيه موظف.",
+    "en": "Design a verifiable follow-up process before buying automation or adding AI. A qualified form, durable inbox and clear ownership can be the right first release."
+  }
+},
+{
+  "slug": "landing-page-for-meta-ads-egypt",
+  "category": {
+    "ar": "صفحات الهبوط والتحويل",
+    "en": "Landing pages"
+  },
+  "title": {
+    "ar": "بتعلن ومفيش استفسارات جادة؟ راجع 9 أجزاء في صفحة الهبوط قبل زيادة الميزانية",
+    "en": "Running ads but getting weak leads? Check these nine landing-page elements"
+  },
+  "description": {
+    "ar": "Checklist عملية لصفحات الهبوط للإعلانات في مصر: تطابق الرسالة، وضوح العرض، النموذج، واتساب، السرعة، وأحداث القياس.",
+    "en": "A campaign landing-page audit for message match, offer clarity, lead qualification, performance and tracking."
+  },
+  "intro": {
+    "ar": "مش كل مشكلة في تكلفة الـLead سببها الجمهور أو الإعلان. أحيانًا الزائر بيضغط على إعلان عن حل معين وبيلقي موقع عام فيه 8 خدمات. ومرة تانية بيملأ فورم طويل ومفيش طلب بيوصل. قبل ما تزود الميزانية، افحص الصفحة اللي بتستقبل الزيارة نفسها.",
+    "en": "Low-quality leads are not always an ad-targeting issue. An ad promises one specific outcome, then sends visitors to a broad homepage. Or the form looks complete but does not deliver. Before increasing spend, audit what happens after the click."
+  },
+  "date": "2026-10-22",
+  "minutes": 7,
+  "relatedSolution": "ecommerce-order-operations",
+  "sections": [
+    {
+      "heading": {
+        "ar": "التطابق بين الإعلان والعنوان",
+        "en": "Match the ad and first headline"
+      },
+      "body": {
+        "ar": "لو الإعلان بيقول «نظام مواعيد للعيادات»، أول عنوان في الصفحة لازم يكمل نفس الفكرة ويشرح الفائدة العملية: استقبال طلب الحجز، منع التعارض، وإدارة التأكيد. لا تبدأ بأسماء التقنيات قبل مشكلة العميل.",
+        "en": "If the ad says clinic appointments, the page should immediately continue that promise: organized requests, conflict checks and staff confirmations. Do not lead with technology labels before the buyer’s situation."
+      },
+      "checklist": {
+        "ar": [
+          "وعد الإعلان في H1",
+          "المجال محدد",
+          "CTA واحد واضح"
+        ],
+        "en": [
+          "Consistent H1 promise",
+          "Explicit audience",
+          "One primary CTA"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "جاوب على الاعتراضات قبل نموذج الطلب",
+        "en": "Remove objections before the form"
+      },
+      "body": {
+        "ar": "اعرض لمن الخدمة، ما الذي سيستلمه، وما الذي لا يشمله العرض، وخطوات البداية، وصورة ديمو مكتوب عليها أنها توضيحية. ما تحطش Testimonials أو أرقام نتائج مفيش إثبات لها. الثقة من الوضوح مش الزينة.",
+        "en": "Explain who it serves, what is delivered, what is excluded, how the engagement starts and clearly marked concept screenshots. Never fabricate testimonials or results. Specificity builds credibility."
+      }
+    },
+    {
+      "heading": {
+        "ar": "نموذج قصير لكن مؤهل",
+        "en": "Qualify without interrogating"
+      },
+      "body": {
+        "ar": "سؤالان أو ثلاثة عن النشاط والمشكلة وموعد البداية غالبًا أفضل من حقول كتير بلا داعٍ. وجود ميزانية اختيارية أو نطاق استثمار ممكن يقلل الاستفسارات غير المناسبة إذا اتعمل بعناية. لازم كل استفسار يتحفظ فعليًا أو يظهر إنه محتاج إرسال واتساب يدوي.",
+        "en": "Choose a small number of fields about the business, main problem and target timing. An optional budget range can improve qualification if communicated well. Every form must either reach durable storage or clearly require manual WhatsApp/email sending."
+      }
+    },
+    {
+      "heading": {
+        "ar": "قبل الإطلاق: اختبار السرعة والقياس",
+        "en": "Verify performance and analytics"
+      },
+      "body": {
+        "ar": "اختبر على موبايل 4G، صور WebP مناسبة، عدم تحميل الصور أسفل الصفحة مبكرًا، وسرعة ظهور المحتوى. اربط أحداث النموذج وفتح واتساب بإدارة القياس المعتمدة، واختبر DebugView وتطابق UTM. لا نعد بدرجة Lighthouse 100 على كل جهاز وظرف.",
+        "en": "Test 4G/mobile layout, right-sized images, lazy-loading and readable content. Verify events and UTMs in your own analytics account before claiming conversion attribution. A perfect Lighthouse score is not guaranteed across devices and conditions."
+      },
+      "checklist": {
+        "ar": [
+          "تجربة على موبايل حقيقي",
+          "استفسار اختبار يُستلم",
+          "Events وUTM سليمة",
+          "صفحة شكر صادقة"
+        ],
+        "en": [
+          "Real-device test",
+          "Verified lead receipt",
+          "Events and UTM",
+          "Truthful success state"
+        ]
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "لو الصفحة بتستقبل إعلانات، أهم اختبار مش شكلها وحده: هل الزائر فهم العرض ووصل طلبه لشخص مسؤول؟",
+    "en": "For paid traffic, the essential test is whether visitors understand the offer and their inquiry reaches someone responsible."
+  }
+},
+{
+  "slug": "crm-lead-follow-up-pipeline-small-team",
+  "category": {
+    "ar": "إدارة المبيعات",
+    "en": "Sales operations"
+  },
+  "title": {
+    "ar": "نظام متابعة Leads لفريق صغير: 6 أعمدة تمنع ضياع العملاء المحتملين",
+    "en": "A small-team CRM pipeline: six fields that stop leads falling through"
+  },
+  "description": {
+    "ar": "تصميم CRM بسيط للمبيعات: مصدر العميل، حالته، المسؤول، آخر تواصل، الخطوة المقبلة، وموعدها. أمثلة وتنبيهات وحالات.",
+    "en": "Design a lean sales pipeline around owner, source, stage, last touch, next action and due date."
+  },
+  "intro": {
+    "ar": "في شركات صغيرة عندها مئات الأرقام ومفيش موظف يقدر يقول مين لازم نكلمه النهارده. الحل مش Dashboard فيها رسوم بيانية ملونة؛ الحل جدول واضح يطلع مين مسؤوليته إيه. تقدر تبدأ بـSheet مضبوط ثم تتوسع لنظام حين تظهر حدود الأداة.",
+    "en": "Some businesses have hundreds of contacts but no reliable answer to who needs a call today. Start with a defensible workflow instead of decorative dashboards. A configured sheet may even be enough before a full CRM."
+  },
+  "date": "2026-10-22",
+  "minutes": 7,
+  "relatedSolution": "wholesale-distribution-operations",
+  "sections": [
+    {
+      "heading": {
+        "ar": "الحقول الستة",
+        "en": "The six fields"
+      },
+      "body": {
+        "ar": "ابدأ بـ«اسم/وسيلة اتصال، مصدر، مرحلة، مسؤول، آخر تواصل، موعد أو إجراء تالي». لو ما فيش موعد أو إجراء تالي، الصف يفضل عميل محتمل غير متابع. أضف سبب الإغلاق بدل حذف الحالة عند الرفض.",
+        "en": "Start with identity/contact, source, stage, owner, last contact and next action/date. A record without a next action is not being managed. Record why a lead is closed rather than simply removing it."
+      },
+      "checklist": {
+        "ar": [
+          "مصدر واضح",
+          "مسؤول واحد",
+          "تاريخ متابعة قابل للفرز"
+        ],
+        "en": [
+          "Source attribution",
+          "Single owner",
+          "Sortable due date"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "حالات ليست مجرد ألوان",
+        "en": "Stages need exit rules"
+      },
+      "body": {
+        "ar": "اتفق مع الفريق: متى ننتقل من «جديد» إلى «تم التواصل»؟ ما تعريف «مؤهل»؟ متى يعتبر «ضائع» أو «مغلق»؟ ووثّق سبب الرفض والوقت. تغيير الحالة بدون قاعدة يعطي تقارير مضللة.",
+        "en": "Define when a lead becomes Contacted, Qualified, Won or Lost. Every transition should represent a verifiable action; otherwise reporting becomes optimistic guesswork."
+      }
+    },
+    {
+      "heading": {
+        "ar": "التذكير ومسار التصعيد",
+        "en": "Overdue queues and escalation"
+      },
+      "body": {
+        "ar": "كل يوم اعرض 3 قوائم: مستحق اليوم، متأخر، مهتم يحتاج عرض سعر. الموظف يشوف مهمته والمدير يشوف التراكم، مع مراعاة صلاحيات الاطلاع. لو الرد عبر واتساب، انتبه للموافقات والقوالب المناسبة.",
+        "en": "Show three operational views: due today, overdue and qualified awaiting a quote. Reps own follow-up; managers see exceptions under role permissions. WhatsApp outreach still needs appropriate consent and platform rules."
+      }
+    },
+    {
+      "heading": {
+        "ar": "متى تنتقل من Sheet لـCRM؟",
+        "en": "When to move beyond a spreadsheet"
+      },
+      "body": {
+        "ar": "لو الموظفين بدأوا يعدلوا نفس الحالة، أو محتاجين تكاملات، صلاحيات مختلفة، تسجيل نشاط، وإشعارات موثوقة، وقتها النظام الأكبر ممكن يبرر التكلفة. لكن اتأكد الأول إن تعريف مراحل البيع صحيح.",
+        "en": "When concurrent edits, permissions, integrations, audit trails or reliable reminders matter, a CRM becomes worth evaluating. Start with a team-agreed definition of every stage."
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "أهم Dashboard هي اللي تخليك تعرف مين محتاج متابعة النهارده ومين مسؤول عنه، مش اللي فيها أكبر عدد رسوم.",
+    "en": "The most valuable dashboard answers who must follow up today and who owns it, not which chart looks impressive."
+  }
+},
+{
+  "slug": "clinic-appointments-software-cost-scope",
+  "category": {
+    "ar": "أنظمة العيادات",
+    "en": "Clinic operations"
+  },
+  "title": {
+    "ar": "قبل شراء نظام حجز عيادة: 11 سؤالًا عن المواعيد والاستقبال والخصوصية",
+    "en": "Clinic booking software: eleven questions before you commission a system"
+  },
+  "description": {
+    "ar": "خطوات تحديد نطاق حجز العيادات: جداول الأطباء، أنواع الكشف، الطلب المعلق والتأكيد، الإلغاء والخصوصية وحدود التكامل.",
+    "en": "A clinic booking system scope guide: provider capacity, pending vs confirmed appointments, cancellation and patient privacy."
+  },
+  "intro": {
+    "ar": "مش كل عيادة محتاجة نظام طبي شامل من أول يوم. ممكن يبدأ الحل بصفحة طلب حجز وجدول مواعيد للاستقبال، لكن لازم تحدد الفرق بين طلب حجز وموعد مؤكد. وبرضه ما ينفعش نخزن أسباب الكشف وتفاصيل صحية بدون سياسة وصول مناسبة.",
+    "en": "Not every clinic needs an electronic health record on day one. An intake page and reception calendar may be enough, but the distinction between an inquiry and a confirmed slot is crucial. Minimize patient information from the start."
+  },
+  "date": "2026-10-22",
+  "minutes": 8,
+  "relatedSolution": "clinic-appointments-operations",
+  "sections": [
+    {
+      "heading": {
+        "ar": "موعد حقيقي أم طلب مبدئي؟",
+        "en": "Booking request or confirmed appointment?"
+      },
+      "body": {
+        "ar": "لو المواعيد بيأكدها موظف، الصفحة لازم تقول «طلب حجز» لحد التأكيد. لو بتعرض أوقات متاحة، لازم ترتبط بجدول محدث وتمنع الحجز المزدوج. ما تحطش مواعيد وهمية لمجرد تشجيع الضغط.",
+        "en": "If reception approves slots manually, label the form a booking request until confirmed. Public availability must reflect a real source and prevent double booking. Never display fabricated slots."
+      }
+    },
+    {
+      "heading": {
+        "ar": "11 قرارًا قبل التسعير",
+        "en": "Eleven scoping decisions"
+      },
+      "body": {
+        "ar": "اسأل عن عدد الأطباء والتخصصات، مدة كل خدمة، الفروع، مواعيد الاستراحة، إلغاء المواعيد، التأكيد، التأجيل، صلاحيات الاستقبال، رسائل التذكير، البيانات المحتفظ بها، والتكامل مع أدواتك الحالية. الإجابات هي اللي تحدد تكلفة النظام.",
+        "en": "Document providers/specialties, session duration, branches, breaks, cancellation, confirmations, reschedules, roles, reminders, retained data and existing integrations. These decisions—not dashboard screenshots—define scope."
+      },
+      "checklist": {
+        "ar": [
+          "عدد الأطباء والفروع",
+          "من يؤكد الطلب؟",
+          "من يطّلع على بيانات التواصل؟"
+        ],
+        "en": [
+          "Providers and branches",
+          "Confirmation owner",
+          "Access to contact details"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "الخصوصية قبل المميزات",
+        "en": "Privacy before feature count"
+      },
+      "body": {
+        "ar": "في أغلب مسارات طلب الحجز مش محتاج بيانات تشخيص أو ملفات طبية. امنع جمع البيانات الحساسة بدون ضرورة، وقيد وصول الموظفين، وراقب سجلات العمليات، وراجع المتطلبات القانونية المناسبة للبلد والنشاط.",
+        "en": "Appointment intake rarely needs diagnosis or clinical records. Minimize sensitive fields, restrict staff access, keep operational logs and validate applicable privacy obligations for the jurisdiction."
+      }
+    },
+    {
+      "heading": {
+        "ar": "تجربة قبول من واقع الشغل",
+        "en": "Scenario-based acceptance"
+      },
+      "body": {
+        "ar": "اختبر: طبيبين في فرعين، موعد بيتغير قبل الحضور، عميل يلغي، فترة ممتلئة، وموظف يحاول فتح بيانات لا تخصه. بعد الاختبار تقدر تقيم لو أنت محتاج تذكير آلي أو تقارير إضافية.",
+        "en": "Try: two doctors across branches, a reschedule, cancellation, full slot and unauthorized staff access. Use findings to decide whether reminders and reporting justify additional scope."
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "ابدأ بنظام حجوزات بسيط لكن حالاته وصلاحياته صحيحة؛ وسّع بعد ما الاستقبال يستخدمه يوميًا بنجاح.",
+    "en": "Start with correct booking states and role permissions. Expand when reception relies on it consistently."
+  }
+},
+{
+  "slug": "ai-customer-service-agent-knowledge-handoff",
+  "category": {
+    "ar": "مساعدون أذكياء",
+    "en": "AI customer support"
+  },
+  "title": {
+    "ar": "بوت AI يرد من بيانات شركتك: إزاي تمنع الإجابات المخترعة وتحول للموظف؟",
+    "en": "AI support agent: grounding, refusal rules and human handoff"
+  },
+  "description": {
+    "ar": "دليل تنفيذ مساعد ذكاء اصطناعي للشركات: قاعدة معرفة، RAG، حدود الرد، تقييم الأسئلة، التحويل البشري، وحماية البيانات.",
+    "en": "How to plan a grounded support AI with trusted knowledge, evaluation, safe refusal and escalation."
+  },
+  "intro": {
+    "ar": "أخطر حاجة في مساعد خدمة عملاء إنه يجاوب بثقة على سعر أو سياسة غلط. البرومبت الحلو وحده مش بيحل المشكلة. محتاج مصادر معتمدة، طريقة تحديثها، ومعايير توضح إمتى المساعد يقول «مش متأكد» ويحوّل للموظف.",
+    "en": "A polished chatbot tone cannot prevent a confident wrong answer about price or policy. Source governance, explicit fallback rules, evaluation and human ownership are the core engineering work."
+  },
+  "date": "2026-10-22",
+  "minutes": 9,
+  "relatedSolution": "laravel-agency-backend",
+  "sections": [
+    {
+      "heading": {
+        "ar": "ما مصادر الحقيقة؟",
+        "en": "Define authoritative sources"
+      },
+      "body": {
+        "ar": "ابدأ بملفات FAQ وسياسات وروابط خدمات وأسعار اعتمدتها الشركة بالفعل. لكل مستند مالك وتاريخ مراجعة. لو معلومة انتهت صلاحيتها لازم يقدر الفريق يعدلها قبل ما يتكرر الرد الغلط.",
+        "en": "Start with business-approved FAQ, service descriptions, policies and prices. Record the owner and review date for each source. Retire stale information before it contaminates answers."
+      },
+      "checklist": {
+        "ar": [
+          "مصادر موثوقة",
+          "مالك تحديث",
+          "تاريخ مراجعة"
+        ],
+        "en": [
+          "Approved sources",
+          "Named owner",
+          "Review date"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "الاسترجاع ليس ضمانًا للصحة",
+        "en": "Retrieval is not a guarantee"
+      },
+      "body": {
+        "ar": "تقنيات RAG والبحث النصي ممكن تقلل التخمين لو اختيرت مقاطع مناسبة، لكن وجود نص في قاعدة المعرفة مش دليل إن الإجابة حتمًا صحيحة. اختبر أسئلة فيها أسماء منتجات متشابهة ومعلومات ناقصة وتضارب بين سياسة قديمة وجديدة.",
+        "en": "Retrieval-augmented generation can ground responses, but a retrieved chunk does not guarantee correctness. Evaluate near-duplicate products, missing information, and conflicting old/new policies."
+      }
+    },
+    {
+      "heading": {
+        "ar": "حدود الرد والتحويل البشري",
+        "en": "Escalate high-risk decisions"
+      },
+      "body": {
+        "ar": "حدد قائمة بما لا يرد المساعد عليه: تشخيص طبي، نصائح قانونية، تخفيض غير معتمد، وعد بموعد غير متاح، أو ادعاء إتمام دفع دون تأكيد من النظام. وفر تحويلًا لموظف مع ملخص وسياق قدر الحاجة فقط.",
+        "en": "Create refusal/handoff rules for clinical diagnosis, legal advice, unapproved discounts, invented appointment slots and unverified payment success. Give staff a minimal useful conversation summary."
+      }
+    },
+    {
+      "heading": {
+        "ar": "كيف تقيس الجودة؟",
+        "en": "Build an evaluation set"
+      },
+      "body": {
+        "ar": "كوّن 30 إلى 50 سؤالًا واقعيًا متنوعة: سهل، غامض، خارج النطاق، حساس، وسياسة قديمة. سجّل هل المساعد رد بمصدر صحيح أو رفض أو حوّل. أعِد التقييم عند تعديل قاعدة المعرفة أو النموذج.",
+        "en": "Build a realistic evaluation set of common, ambiguous, out-of-scope, sensitive and outdated-policy questions. Track grounded answers, appropriate refusals and escalations; rerun after knowledge or model changes."
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "استخدم AI لتقليل تكرار الأسئلة، مع مصدر معلومات ومراقبة وتحويل بشري، لا على أساس وعود إن المساعد يعرف كل شيء.",
+    "en": "Treat AI as a governed support layer with evidence and human oversight, not an omniscient replacement for the team."
+  }
+},
+{
+  "slug": "laravel-api-integration-acceptance-checklist",
+  "category": {
+    "ar": "هندسة البرمجيات",
+    "en": "Backend engineering"
+  },
+  "title": {
+    "ar": "قبل ما تسلّم Laravel API للعميل: قائمة اختبار للـWebhook والـQueue والأخطاء",
+    "en": "Laravel API handover checklist: webhooks, queues, contracts and failures"
+  },
+  "description": {
+    "ar": "Checklist تقنية لتسليم API: عقود الطلب والاستجابة، idempotency، حدود المعاملات، الاختبارات، المراقبة وملاحظات النشر.",
+    "en": "Engineering checklist for API contracts, idempotency, queued tasks, failure recovery, observability and handover."
+  },
+  "intro": {
+    "ar": "التكامل بيشتغل عندنا محليًا مش دليل إنه جاهز Production. ماذا يحدث لو بوابة الدفع أرسلت نفس Webhook مرتين؟ أو الموظف أعاد الضغط بعد Timeout؟ قبل تسليم المشروع، لازم نختبر حدود الفشل اللي المستخدم هيشوفها فعلًا.",
+    "en": "Works on my machine is not an acceptance test. What if the payment provider resends a webhook, the queue retries a job or a timeout leaves an external action uncertain? Test the operational boundaries before rollout."
+  },
+  "date": "2026-10-22",
+  "minutes": 10,
+  "relatedSolution": "laravel-agency-backend",
+  "sections": [
+    {
+      "heading": {
+        "ar": "العقد أولًا",
+        "en": "Agree the API contract"
+      },
+      "body": {
+        "ar": "وثّق الـEndpoint، شكل المدخلات، الصلاحيات، أخطاء التحقق، وتنسيق الرد عند نجاح أو فشل. العميل يحتاج يعرف هل 409 تعني تعارض بيانات أم طلب متكرر، وهل 422 خطأ حقول، وما المعلومات الآمنة التي تُعرض.",
+        "en": "Specify endpoints, payloads, authorization, validation errors and success/error envelopes. Partners should distinguish conflicts from invalid input and understand which details can be displayed safely."
+      },
+      "checklist": {
+        "ar": [
+          "أمثلة JSON سليمة وخاطئة",
+          "حدود صلاحيات",
+          "نسخة التعاقد"
+        ],
+        "en": [
+          "Valid and invalid JSON examples",
+          "Authorization matrix",
+          "Contract version"
+        ]
+      }
+    },
+    {
+      "heading": {
+        "ar": "Webhooks لازم تتحمل التكرار",
+        "en": "Assume retries and duplicates"
+      },
+      "body": {
+        "ar": "مزود الدفع أو الشحن ممكن يرسل الحدث أكثر من مرة. استخدم معرف حدث أو idempotency key مع قيد قاعدة بيانات، وحدد أين تنتهي المعاملة المحلية. لو النتيجة الخارجية غير معروفة، سجّل الحالة للمصالحة بدل ما تعتبرها فشلًا نهائيًا.",
+        "en": "Providers may deliver events more than once. Use event IDs or idempotency keys backed by DB constraints, define local transaction boundaries and reconcile uncertain external outcomes rather than pretending exactly-once delivery."
+      }
+    },
+    {
+      "heading": {
+        "ar": "الـQueue وسيناريوهات الفشل",
+        "en": "Queues need recovery procedures"
+      },
+      "body": {
+        "ar": "اختبر رسالة تفشل، إعادة المحاولة، مهمة بتستغرق وقت، Worker توقف، وارتداد الخدمة. لازم يكون في Visibility لمهام failed وطريقة إعادة المعالجة من غير إنشاء عمليات مكررة.",
+        "en": "Test failed jobs, retries, slow tasks, stopped workers and provider outages. Keep failed-task visibility and a safe replay process instead of silently losing work."
+      }
+    },
+    {
+      "heading": {
+        "ar": "القبول والتسليم",
+        "en": "Acceptance and handover"
+      },
+      "body": {
+        "ar": "وثّق Migration، ترتيب النشر، متغيرات البيئة بدون أسرار في Git، خطة Rollback، Dashboard مراقبة ونتائج الاختبارات. كل Ticket لها معايير قبول من قبل التطوير وبعده.",
+        "en": "Deliver migrations, deploy order, environment prerequisites without committed secrets, rollback plan, monitoring and test evidence. Every ticket needs reviewable acceptance criteria."
+      }
+    }
+  ],
+  "takeaway": {
+    "ar": "الـAPI الجيد ليس مجرد Response ناجح؛ هو واضح عند الفشل، قابل للمراجعة، ويمكن تسليمه لفريق آخر بثقة.",
+    "en": "A production-grade API is understandable during failure, reviewable and maintainable by the next team."
+  }
+},
+
   {
     slug: "offline-vs-cloud-business-software",
     category: { ar: "اختيار النظام", en: "Software decisions" },
