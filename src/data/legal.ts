@@ -32,8 +32,8 @@ export const legalContent = {
       {
         title: { ar: "التتبع والتحليلات", en: "Tracking and analytics" },
         body: {
-          ar: "قد نستخدم أدوات مثل جوجل أناليتكس أو فيسبوك بكسل لقياس النقرات والتحويلات وتحسين تجربة الموقع، بدون بيع بياناتك.",
-          en: "We may use tools like Google Analytics or Facebook Pixel to measure clicks and conversions and improve the website experience, without selling your data.",
+          ar: "نستخدم Google Analytics 4 لقياس الزيارات والتفاعل بعد موافقتك على القياس. تقدر ترفض وتكمل تصفح الموقع بشكل طبيعي. بنحتفظ باختيارك في المتصفح، ولا نرسل الاسم أو الهاتف أو البريد أو وصف المشروع إلى Google Analytics. الإعلانات وملفات تعريف الارتباط الخاصة بالإعلانات غير مفعلة عبر هذا الإعداد.",
+          en: "We use Google Analytics 4 to measure visits and interactions only after you allow analytics. You may decline and continue using the website. Your choice is saved in your browser; names, phone numbers, emails and project descriptions are not sent to Google Analytics. Ad tracking consent remains disabled by this setting.",
         },
       },
     ],
