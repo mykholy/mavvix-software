@@ -14,11 +14,11 @@ export function PortfolioFilter({locale}:{locale:Locale}) {
  const ar=locale==="ar";
  return <div>
   <div className="brand-card mb-9 border-s-4 border-s-blue-600 p-5 sm:p-7">
-   <h2 className="text-lg font-black">{ar?"نماذج لأفكار يمكن تنفيذها حسب احتياجك":"Explore real-world industry scenarios"}</h2>
+   <h2 className="text-lg font-black">{ar?"اختار القطاع الأقرب لطبيعة شغلك":"Find a solution for your industry"}</h2>
    <p className="brand-body mt-2 text-sm">
-    {ar?"الصور فوتوغرافية حقيقية من Unsplash، لكن النماذج دي أفكار تطبيقية لمجالات مختلفة، مش مشاريع منشورة باسم عملاء Mavvix. أي مشروع منفذ بالفعل هنعرضه برابطه وشاشاته بعد موافقة صاحبه.":"Photography is authentic licensed imagery from Unsplash, but these are hypothetical industry solutions, not client projects. Verified delivered work will be listed separately with permission and live evidence."}
+    {ar?"ابدأ بالمشكلة اللي بتواجه فريقك، وشوف خطوات الحل والتقنيات المناسبة. كل مسار نقدر نحدده حسب حجم النشاط وأدواته الحالية.":"Start with the workflow that slows your team down. Explore the proposed approach, then scope the features and integrations for your organization."}
    </p>
-   <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button mt-4">{ar?"جرّب ديمو متابعة الاستفسارات":"Try the interactive lead-flow demo"}</Link>
+   <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button mt-4">{ar?"استكشف مسار متابعة الاستفسارات":"Explore the interactive lead flow"}</Link>
   </div>
   <div role="group" aria-label={ar?"تصفية النماذج حسب النوع":"Filter by category"} className="-mx-1 mb-7 flex gap-2 overflow-x-auto px-1 pb-3">
    {portfolioFilters.map(f=><button key={f.id} type="button" aria-pressed={active===f.id}
