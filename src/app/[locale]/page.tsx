@@ -97,12 +97,12 @@ export default async function HomePage({params}:{params:LocaleParams}) {
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
      <div className="flex flex-wrap items-end justify-between gap-6">
        <div className="max-w-2xl">
-         <p className="brand-eyebrow">{ar?"تصوّر الحل قبل تنفيذه":"Industry inspiration"}</p>
-         <h2 className="brand-heading mt-4">{ar?"أمثلة أقرب لشغلك، بصور من الواقع.":"Real-world settings. Practical solution ideas."}</h2>
-         <p className="brand-body mt-4">{ar?"صور فوتوغرافية حقيقية توضح قطاعات الأعمال، مع أفكار لحلول يمكن تطويرها. ليست صور مشاريع عملاء مافكس.":"Licensed photographs illustrate different industries and example solutions. These are not delivered client projects."}</p>
+         <p className="brand-eyebrow">{ar?"حلول حسب نشاطك":"Solutions by industry"}</p>
+         <h2 className="brand-heading mt-4">{ar?"حلول عملية للمبيعات والحجوزات وإدارة التشغيل.":"Practical solutions for sales, bookings and operations."}</h2>
+         <p className="brand-body mt-4">{ar?"من تنظيم المنتجات ومتابعة العملاء إلى إدارة المواعيد والتقارير؛ استكشف كيف ممكن نخلي العمليات أوضح وأسرع لفريقك.":"From order management and appointment booking to customer follow-up, explore how better workflows can make daily operations easier."}</p>
        </div>
        <div className="flex flex-wrap items-center gap-4">
-       <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"جرّب ديمو تفاعلي":"Try an interactive demo"}<ArrowUpRight size={16}/></Link>
+       <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"استكشف رحلة متابعة العملاء":"Explore the lead workflow"}<ArrowUpRight size={16}/></Link>
        <Link href={localizePath(locale,"/portfolio")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شاهد كل الأمثلة":"Explore examples"}<ArrowUpRight size={16}/></Link>
        </div>
      </div>
@@ -114,9 +114,9 @@ export default async function HomePage({params}:{params:LocaleParams}) {
          return <Link key={id} href={localizePath(locale,"/portfolio#"+id)} className="brand-card group overflow-hidden">
            <div className="relative aspect-[16/10] overflow-hidden">
              <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/>
-             <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{ar?"مثال توضيحي":"Concept example"}</span>
+             <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{entry.serviceType[locale]}</span>
            </div>
-           <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الفكرة":"Explore concept"}<ArrowUpRight size={16}/></span></div>
+           <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"استعرض الحل":"Explore solution"}<ArrowUpRight size={16}/></span></div>
          </Link>;
        })}
      </div>
