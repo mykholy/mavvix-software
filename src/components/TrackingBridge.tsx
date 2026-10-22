@@ -19,7 +19,9 @@ const trackingBridgeScript = `
       intent: element.getAttribute("data-track-intent") || undefined
     };
     window.dataLayer.push(props);
-    if (typeof window.gtag === "function") {
+    var consented = false;
+    try {consented = localStorage.getItem("mavvix-analytics-consent-v1") === "accepted";} catch(e) {}
+    if (consented && typeof window.gtag === "function") {
       window.gtag("event", action, {locale:props.locale,source:props.source,intent:props.intent});
     }
   }, true);
