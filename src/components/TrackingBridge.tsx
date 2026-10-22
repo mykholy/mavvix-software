@@ -11,12 +11,17 @@ const trackingBridgeScript = `
     if (!element) return;
 
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: element.getAttribute("data-track-event") || "interaction",
+    var action = element.getAttribute("data-track-event") || "interaction";
+    var props = {
+      event: action,
       locale: element.getAttribute("data-track-locale") || undefined,
       source: element.getAttribute("data-track-source") || undefined,
       intent: element.getAttribute("data-track-intent") || undefined
-    });
+    };
+    window.dataLayer.push(props);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", action, {locale:props.locale,source:props.source,intent:props.intent});
+    }
   }, true);
 })();
 `;

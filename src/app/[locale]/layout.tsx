@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrackingBridge } from "@/components/TrackingBridge";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { seoEntries } from "@/data/seo";
 import { getDirection } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -43,6 +44,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className="min-h-dvh bg-background text-foreground antialiased">
         <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
         <TrackingBridge />
+        <SiteAnalytics locale={locale} />
         <SiteHeader locale={locale} />
         <main>{children}</main>
         <Footer locale={locale} />
