@@ -10,6 +10,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { getDictionary } from "@/data/dictionary";
 import { servicePages } from "@/data/services";
 import { serviceSeo } from "@/data/service-seo";
+import { insights } from "@/data/insights";
 import { serviceConversionBriefs } from "@/data/conversion-briefs";
 import { ConversionDetail } from "@/components/ConversionDetail";
 import { localizePath, text } from "@/lib/i18n";
@@ -45,6 +46,14 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
   const homeLabel = locale === "ar" ? "الرئيسية" : "Home";
   const servicesLabel = locale === "ar" ? "الخدمات" : "Services";
   const serviceTitle = text(service.title, locale);
+  const editorialMappings:Record<string,string> = {
+    "whatsapp-automation-for-small-businesses":"whatsapp-automation",
+    "landing-page-for-meta-ads-egypt":"landing-pages",
+    "crm-lead-follow-up-pipeline-small-team":"lead-management",
+    "ai-customer-service-agent-knowledge-handoff":"ai-agent",
+    "laravel-api-integration-acceptance-checklist":"laravel-api",
+  };
+  const relatedGuides=insights.filter(article=>(article.relatedService??editorialMappings[article.slug])===slug).slice(0,3);
   const breadcrumbs = [
     { name: homeLabel, path: "/" },
     { name: servicesLabel, path: "/services" },
@@ -125,6 +134,22 @@ export default async function ServiceDetailPage({ params }: { params: ServicePag
           </div>
         </section>
       ) : null}
+
+      {relatedGuides.length ? <section className="section-pad bg-surface-secondary">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="brand-eyebrow">{locale==="ar"?"قبل ما تاخد قرارك":"Before making the decision"}</p>
+          <h2 className="brand-heading mt-4">{locale==="ar"?"اقرأ المشكلة وشوف إزاي نحلها في شغلك":"See the problem, then the practical fix"}</h2>
+          <p className="brand-body mt-3 max-w-3xl">{locale==="ar"?"أدلة عملية عن الأخطاء اللي بتكلّف الشركات وقت وطلبات، والخطوات اللي لازم تختبرها قبل شراء نظام جديد.":"Practical guides on costly workflow gaps, real-world acceptance tests and what to fix before buying another system."}</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {relatedGuides.map(article=><Link key={article.slug} href={localizePath(locale,"/insights/"+article.slug)} className="brand-card group flex flex-col p-6 transition hover:border-blue-500">
+              <span className="text-xs font-bold text-[var(--ui-link)]">{article.category[locale]}</span>
+              <h3 className="mt-3 text-lg font-black leading-8 text-[var(--foreground)]">{article.title[locale]}</h3>
+              <p className="brand-body mt-3 flex-1 text-sm">{article.description[locale]}</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{locale==="ar"?"اعرف خطوات الحل":"Explore the approach"}<ArrowUpRight size={16}/></span>
+            </Link>)}
+          </div>
+        </div>
+      </section> : null}
 
       <BeforeWeStart locale={locale} />
 
