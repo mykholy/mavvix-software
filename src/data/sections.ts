@@ -85,12 +85,12 @@ export const beforeWeStartItems = [
 ];
 
 export const dontPromiseItems = [
-  { ar: "لا نضمن أرقام مبيعات.", en: "We do not guarantee sales numbers." },
-  { ar: "لا نضمن نتائج إعلانات بدون اختبار وميزانية.", en: "We do not guarantee ad results without testing and budget." },
-  { ar: "لا نقدم خدمة عملاء 24/7 إلا باتفاق منفصل.", en: "We do not provide 24/7 customer service unless agreed separately." },
-  { ar: "لا ندير الطلبات أو الشحن أو الاسترجاع إلا إذا كان داخل النطاق.", en: "We do not manage orders, shipping, or refunds unless included in scope." },
-  { ar: "لا نستخدم أرقامًا أو دراسات حالة وهمية.", en: "We do not use fake metrics or fake case studies." },
-  { ar: "نحدد نطاق العمل بوضوح قبل التنفيذ.", en: "We define the scope clearly before execution." },
+  { ar: "نحدد أهدافًا قابلة للقياس ومؤشرات نجاح مناسبة لكل مشروع.", en: "Define measurable goals and useful success metrics for each engagement." },
+  { ar: "نربط حملات الإعلانات بخطة اختبار وميزانية واضحة وأحداث تحويل دقيقة.", en: "Connect advertising plans to a practical test budget and measurable conversions." },
+  { ar: "نوضح مستوى الدعم وساعات الاستجابة والمهام المشمولة قبل التعاقد.", en: "Agree on support levels, response windows and covered work before starting." },
+  { ar: "نوثّق أدوار الفريق ومسؤوليات الطلبات والشحن والتكاملات ضمن النطاق.", en: "Document ownership for orders, shipping, integrations and operations." },
+  { ar: "نعتمد على نتائج قابلة للتحقق ونحترم سرية بيانات العملاء والمشروعات.", en: "Use verifiable evidence while protecting client and project confidentiality." },
+  { ar: "نتفق على المخرجات ومراحل المراجعة ومعايير القبول قبل التنفيذ.", en: "Agree on deliverables, review milestones and acceptance criteria up front." },
 ];
 
 export const processSteps: ProcessStep[] = [
