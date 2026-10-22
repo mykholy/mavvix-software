@@ -33,7 +33,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
      </div>
      <div className="mt-9 grid gap-8 lg:grid-cols-[1.13fr_.87fr] lg:items-start">
        <figure className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--surface-secondary)]">
-         <div className="relative aspect-[16/10] overflow-hidden"><Image src={imageSrc} alt={brief.alt[locale]} fill sizes="(max-width:1023px) 100vw, 58vw" className={localFile?"object-cover":"object-contain"} quality={84}/></div>
+         <div className="relative aspect-[16/10] overflow-hidden"><Image src={imageSrc} alt={brief.alt[locale]} fill sizes="(max-width:1023px) 100vw, 58vw" className="object-contain" quality={84}/></div>
 
        </figure>
        <div className="space-y-3">
