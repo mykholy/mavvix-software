@@ -20,7 +20,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
  const commonFaq=[
    {q:ar?"هل الحل قابل للتخصيص حسب نشاطي؟":"Can the solution be tailored to my workflow?",a:ar?"نراجع طريقة التشغيل الحالية ونحدد المكونات والتكاملات المطلوبة قبل اعتماد نطاق التنفيذ.":"We review your current workflow and agree on the required features and integrations before implementation."},
    {q:ar?"هل السعر والمدة ثابتين؟":"Are price and timeline fixed?",a:ar?"بنراجع النطاق والتكاملات والبيانات المطلوبة الأول، وبعدها نقدم عرضًا بمخرجات ومراحل واضحة.":"Scope, integrations and data requirements are reviewed before a deliverable-based estimate."},
-   {q:ar?"هستلم إيه في "+brief.eyebrow.ar+"؟":"What would be delivered for "+brief.eyebrow.en+"?",a:brief.deliver[locale].join(ar?"؛ ":"; ")},
+   {q:ar?"هستلم إيه في "+brief.eyebrow.ar+"؟":"What would be delivered for "+brief.eyebrow.en+"?",a:brief.deliver[locale].map(x=>x.replace(/[.؛;\s]+$/u,"")).join(ar?"، ":"; ")},
  ];
  const schema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:commonFaq.map(x=>({"@type":"Question",name:x.q,acceptedAnswer:{"@type":"Answer",text:x.a}}))};
  return <>
@@ -29,11 +29,11 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
      <div className="max-w-3xl"><p className="brand-eyebrow">{brief.eyebrow[locale]}</p>
        <h2 id={"inside-"+kind+"-"+slug} className="brand-heading mt-4">{brief.hook[locale]}</h2>
-       <p className="brand-body mt-4 text-base">{ar?"بدل وعود عامة، دي رحلة تشغيل واقعية نقدر نحددها في عقد التنفيذ ونختبرها سوا.":"Instead of a vague feature list, explore the real operational steps we can scope and validate together."}</p>
+       <p className="brand-body mt-4 text-base">{ar?"بنحوّل المشكلة لمسار واضح: إيه اللي بيضيع دلوقتي، وإزاي فريقك هيمسك كل حالة من غير ما يفضل يدور في الشات والجداول.":"Turn the bottleneck into a clear operating flow, with ownership and measurable handover rather than another disconnected tool."}</p>
      </div>
      <div className="mt-9 grid gap-8 lg:grid-cols-[1.13fr_.87fr] lg:items-start">
        <figure className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--surface-secondary)]">
-         <div className="relative aspect-[16/10]"><Image src={imageSrc} alt={brief.alt[locale]} fill sizes="(max-width:1023px) 100vw, 58vw" className="object-contain" quality={84}/></div>
+         <div className="relative aspect-[16/10] overflow-hidden"><Image src={imageSrc} alt={brief.alt[locale]} fill sizes="(max-width:1023px) 100vw, 58vw" className={localFile?"object-cover":"object-contain"} quality={84}/></div>
 
        </figure>
        <div className="space-y-3">
