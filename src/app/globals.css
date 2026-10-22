@@ -15,6 +15,8 @@
   --header-bg: rgba(255,255,255,.93);
   --ui-muted: #526079;
   --ui-link: #0758d9;
+  --surface-accent: #eaf3ff;
+  --accent-label: #144a9f;
 }
 html[data-theme="dark"] {
   --background: #08111f;
@@ -27,6 +29,8 @@ html[data-theme="dark"] {
   --header-bg: rgba(8,17,31,.93);
   --ui-muted: #bac8d9;
   --ui-link: #6bafff;
+  --surface-accent: #183554;
+  --accent-label: #c4e1ff;
 }
 
 @theme inline {
