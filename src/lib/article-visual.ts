@@ -23,7 +23,7 @@ export function getArticleVisual(article: {
     && existsSync(join(process.cwd(), "public", candidate.slice(1))));
 
   if (localAsset && candidate && visual) {
-    return { src: candidate, alt: visual.alt[locale], illustrative: false };
+    return { src: candidate, alt: visual.alt[locale], illustrative: true };
   }
 
   const sector = solutionVisuals[article.relatedSolution];
