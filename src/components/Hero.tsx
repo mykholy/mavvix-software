@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, MessageCircle, ArrowLeftRight, CalendarDays } from "lucide-react";
 import type { Locale } from "@/lib/types";
@@ -6,7 +8,8 @@ import { localizePath } from "@/lib/i18n";
 import { getDictionary } from "@/data/dictionary";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 
-const heroPhoto="https://images.unsplash.com/photo-1770425616829-61d6912705ad?auto=format&fit=crop&w=1600&q=85";
+const candidate="/images/mavvix/00-homepage/home-hero-egypt-business-team.webp";
+const heroPhoto=existsSync(join(process.cwd(),"public",candidate.slice(1)))?candidate:"https://images.unsplash.com/photo-1770425616829-61d6912705ad?auto=format&fit=crop&w=1600&q=85";
 
 export function Hero({locale}:{locale:Locale}) {
  const ar=locale==="ar";
@@ -45,7 +48,7 @@ export function Hero({locale}:{locale:Locale}) {
            </div>
          </div>
        </div>
-       <p className="mt-3 text-center text-xs text-slate-400">{ar?"صورة مرخّصة من Unsplash؛ مسار العمل مثال توضيحي وليس لوحة عميل":"Licensed Unsplash photography; example workflow, not a client dashboard."}</p>
+       <p className="mt-3 text-center text-xs text-slate-400">{ar?"تصور بصري ومسار عمل توضيحيان، وليسا لوحة نظام عميل منشور":"Illustrative photo and workflow; not a client dashboard."}</p>
      </div>
    </div>
  </section>;
