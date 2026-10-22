@@ -5,6 +5,7 @@ import { portfolioVisuals, portfolioTeaserIds } from "@/data/portfolio-visuals";
 import { caseModels } from "@/data/portfolio";
 import { ArrowUpRight, CheckCircle2, GraduationCap, HeartPulse, Scissors, Wrench, ShoppingBag, Code2, Compass, Layers3, Rocket, ShieldCheck } from "lucide-react";
 import { Hero } from "@/components/Hero";
+import { ProductionShowcase } from "@/components/ProductionShowcase";
 import { ServiceCard } from "@/components/ServiceCard";
 import { IconBadge } from "@/components/IconBadge";
 import { services } from "@/data/services";
@@ -41,6 +42,7 @@ export default async function HomePage({params}:{params:LocaleParams}) {
     {(ar?[["نطاق محدد","نعرف هنسلّم إيه"],["خطوات عملية","من الاحتياج إلى التنفيذ"],["تكاملات مناسبة","نستخدم الموجود بذكاء"],["تسليم واضح","ومعايير قبول متفق عليها"]]:[["Clear scope","Know what will be delivered"],["Practical approach","From need to execution"],["Smart integrations","Build on what already works"],["Accountable handover","Agreed acceptance criteria"]]).map(([title,desc],i)=><div key={title} className="flex items-center gap-3 sm:justify-center"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-black text-blue-700">0{i+1}</span><div><p className="text-sm font-black text-[var(--foreground)]">{title}</p><p className="mt-1 text-xs text-[var(--ui-muted)]">{desc}</p></div></div>)}
    </div>
   </section>
+  <ProductionShowcase locale={locale}/>
   <section className="section-pad brand-surface" id="services">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
