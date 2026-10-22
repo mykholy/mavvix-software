@@ -1,4 +1,6 @@
 import type { Localized } from "@/lib/types";
+import { extraInsights } from "@/data/extra-insights";
+import { extraInsightsMore } from "@/data/extra-insights-more";
 
 type ArticleSection = { heading: Localized; body: Localized; checklist?: Localized<string[]> };
 export type InsightArticle = {
@@ -10,11 +12,14 @@ export type InsightArticle = {
   date: string;
   minutes: number;
   relatedSolution: string;
+  relatedService?: string;
   sections: ArticleSection[];
   takeaway: Localized;
 };
 
 export const insights: InsightArticle[] = [
+  ...extraInsights,
+  ...extraInsightsMore,
 {
   "slug": "whatsapp-automation-for-small-businesses",
   "category": {
