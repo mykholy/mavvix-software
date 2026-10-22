@@ -34,7 +34,12 @@ for(const slug of guideSlugs){
 if(!sitemap.includes("servicePaths")||!sitemap.includes("servicePages"))fail.push("Service detail paths absent in sitemap");
 if(!servicePage.includes("serviceConversionBriefs[slug]"))fail.push("Service content not rendered");
 if(!solutionPage.includes("solutionConversionBriefs[slug]"))fail.push("Solution content not rendered");
-if(!servicePage.includes("path:item.href,title:item.title"))fail.push("Per-service canonical metadata missing");
+if(!servicePage.includes("serviceSeo[service]?.title"))fail.push("Service-specific SEO metadata missing");
+for(const slug of ["ecommerce-order-confirmation-reduce-returns","clinic-appointment-no-show-whatsapp-reminders","repair-center-ticket-tracking-whatsapp-customer-updates","pos-inventory-small-retail-business-guide","company-website-no-leads-landing-page-fix"]){
+ if(!read("src/data/extra-insights.ts").includes(slug)&&!read("src/data/extra-insights-more.ts").includes(slug))fail.push("Editorial guide missing "+slug);
+}
+if(!existsSync("src/app/feed.xml/route.ts"))fail.push("RSS route missing");
+if(!read("src/data/insights.ts").includes("...extraInsightsMore"))fail.push("Extra guides are not published");
 if(!read("src/components/ConversionDetail.tsx").includes("existsSync"))fail.push("Image fallback missing");
 if(fail.length){console.error(fail.map(s=>"FAIL "+s).join("\n"));process.exitCode=1}
 else console.log("PASS: 8 expanded services, 12+ service briefs, 7 industry briefs, 6 buyer guides, canonical/sitemap and safe visual fallback");
