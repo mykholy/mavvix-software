@@ -11,6 +11,7 @@ import { siteConfig } from "@/lib/site";
 
 type ContactFormProps = {
   locale: Locale;
+  initialService?: string;
 };
 
 type FormState = "idle" | "sending" | "success" | "error" | "handoff";
@@ -28,13 +29,13 @@ type LeadState = {
   preferredContact: string;
 };
 
-function createInitialLead(locale: Locale): LeadState {
+function createInitialLead(locale: Locale, initialService = ""): LeadState {
   return {
     name: "",
     phone: "",
     email: "",
     businessType: "",
-    requestedService: "",
+    requestedService: initialService,
     currentLink: "",
     budget: "",
     contentReady: "",
@@ -44,9 +45,9 @@ function createInitialLead(locale: Locale): LeadState {
   };
 }
 
-export function ContactForm({ locale }: ContactFormProps) {
+export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   const dict = getDictionary(locale);
-  const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale));
+  const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale, initialService));
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
@@ -70,7 +71,7 @@ export function ContactForm({ locale }: ContactFormProps) {
       ...lead,
       locale,
       attribution: {
-        landingPage: window.location.pathname.slice(0, 200),
+        landingPage: (window.location.pathname + window.location.search).slice(0, 200),
         referrer: document.referrer.slice(0, 500),
         utmSource: query.get("utm_source")?.slice(0, 120) ?? undefined,
         utmMedium: query.get("utm_medium")?.slice(0, 120) ?? undefined,
