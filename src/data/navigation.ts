@@ -14,7 +14,7 @@ export const navItems: NavItem[] = [
 
 export const footerPageLinks: NavItem[] = [
   ...navItems,
-  { href: "/demos/lead-flow", label: { ar: "ديمو تفاعلي", en: "Interactive demo" } },
+  { href: "/demos/lead-flow", label: { ar: "رحلة متابعة الاستفسارات", en: "Lead follow-up workflow" } },
   { href: "/about", label: { ar: "عن مافكس", en: "About" } },
   { href: "/process", label: { ar: "طريقة العمل", en: "Process" } },
   { href: "/faq", label: { ar: "الأسئلة الشائعة", en: "FAQ" } },

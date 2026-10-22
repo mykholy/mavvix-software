@@ -25,7 +25,7 @@ const copy = {
     primaryCta: "Discuss a partnership",
     secondaryCta: "Explore the delivery model",
     promise: ["Your client relationship stays yours", "A scoped pilot before a long-term commitment", "Documented, reviewable handovers"],
-    flowEyebrow: "A sample handover — not a client project",
+    flowEyebrow: "Our delivery checklist",
     flowTitle: "delivery-checklist.md",
     flow: ["Scope and acceptance criteria", "Sprint plan and progress notes", "Pull request, tests and review", "Release notes and handover"],
     topNote: "Built for agencies that need reliable execution, not another competing agency.",
@@ -105,7 +105,7 @@ const copy = {
     primaryCta: "ناقش شراكة معنا",
     secondaryCta: "اكتشف طريقة التنفيذ",
     promise: ["العلاقة مع العميل تظل ملكًا لك", "مشروع تجريبي مدفوع قبل أي التزام طويل", "تسليمات موثقة قابلة للمراجعة"],
-    flowEyebrow: "مثال توضيحي لطريقة التسليم — وليس مشروع عميل",
+    flowEyebrow: "قائمة مراجعة التسليم",
     flowTitle: "delivery-checklist.md",
     flow: ["تحديد النطاق ومعايير القبول", "خطة التنفيذ وتحديثات التقدم", "مراجعة الكود والاختبارات", "ملاحظات الإطلاق والتسليم"],
     topNote: "للشركات التي تحتاج شريك تنفيذ موثوق، وليس وكالة جديدة تنافسها على العميل.",
@@ -244,12 +244,12 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {c.capabilities.map((item, index) => {
               const Icon = icons[index];
-              return <article key={item.title} className="group rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-teal-300/30 hover:bg-white/[0.06] sm:p-8">
-                <span className="flex size-12 items-center justify-center rounded-xl border border-teal-300/15 bg-teal-300/10 text-teal-200"><Icon className="size-6" aria-hidden="true"/></span>
-                <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
+              return <article key={item.title} className="group rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6 transition hover:border-teal-300/30 hover:bg-[var(--surface-deep)] sm:p-8">
+                <span className="flex size-12 items-center justify-center rounded-xl border border-teal-300/15 bg-teal-300/10 text-[var(--ui-link)]"><Icon className="size-6" aria-hidden="true"/></span>
+                <h3 className="mt-5 text-xl font-bold text-[var(--foreground)]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[var(--ui-muted)]">{item.description}</p>
                 <ul className="mt-6 space-y-2">
-                  {item.points.map((point) => <li key={point} className="flex items-start gap-2 text-sm text-slate-400"><CheckCircle2 className="mt-1 size-3.5 shrink-0 text-teal-300" aria-hidden="true"/>{point}</li>)}
+                  {item.points.map((point) => <li key={point} className="flex items-start gap-2 text-sm text-[var(--ui-muted)]"><CheckCircle2 className="mt-1 size-3.5 shrink-0 text-[var(--ui-link)]" aria-hidden="true"/>{point}</li>)}
                 </ul>
               </article>;
             })}
@@ -262,12 +262,12 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
           <SectionIntro eyebrow={c.fitEyebrow} title={c.fitTitle} />
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-teal-300/20 bg-teal-300/[0.05] p-6">
-              <h3 className="text-lg font-bold text-teal-200">{c.goodFit}</h3>
-              <ul className="mt-5 space-y-4">{c.goodFitItems.map((x)=><li key={x} className="flex items-start gap-3 text-sm leading-7 text-slate-200"><CheckCircle2 className="mt-1 size-4 shrink-0 text-teal-300"/>{x}</li>)}</ul>
+              <h3 className="text-lg font-bold text-[var(--ui-link)]">{c.goodFit}</h3>
+              <ul className="mt-5 space-y-4">{c.goodFitItems.map((x)=><li key={x} className="flex items-start gap-3 text-sm leading-7 text-[var(--ui-muted)]"><CheckCircle2 className="mt-1 size-4 shrink-0 text-[var(--ui-link)]"/>{x}</li>)}</ul>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-              <h3 className="text-lg font-bold text-white">{c.notFit}</h3>
-              <ul className="mt-5 space-y-4">{c.notFitItems.map((x)=><li key={x} className="flex items-start gap-3 text-sm leading-7 text-slate-300"><span className="mt-2 size-2 shrink-0 rounded-full bg-slate-500"/>{x}</li>)}</ul>
+            <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6">
+              <h3 className="text-lg font-bold text-[var(--foreground)]">{c.notFit}</h3>
+              <ul className="mt-5 space-y-4">{c.notFitItems.map((x)=><li key={x} className="flex items-start gap-3 text-sm leading-7 text-[var(--ui-muted)]"><span className="mt-2 size-2 shrink-0 rounded-full bg-slate-500"/>{x}</li>)}</ul>
             </div>
           </div>
         </div>
@@ -275,7 +275,7 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
 
       <section id="delivery" className="section-pad border-y border-white/10 bg-[#0a1421]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionIntro eyebrow={c.processEyebrow} title={c.processTitle} />
+          <SectionIntro eyebrow={c.processEyebrow} title={c.processTitle} dark />
           <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {c.process.map((step)=><article key={step.number} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
               <span className="font-mono text-3xl font-black text-teal-300/70">{step.number}</span>
@@ -290,13 +290,13 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionIntro eyebrow={c.engagementEyebrow} title={c.engagementTitle} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {c.engagements.map((item,index)=><article key={item.title} className={"flex flex-col rounded-2xl border p-6 sm:p-7 " + (index===0?"border-teal-300/40 bg-gradient-to-b from-teal-300/[0.09] to-transparent":"border-white/10 bg-white/[0.04]")}>
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-200">{item.tag}</span>
-              <h3 className="mt-4 text-2xl font-black text-white">{item.title}</h3>
-              <p className="mt-3 min-h-20 text-sm leading-7 text-slate-300">{item.description}</p>
-              <ul className="mt-6 flex-1 space-y-3">{item.bullets.map((x)=><li key={x} className="flex items-start gap-2 text-sm text-slate-200"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-300"/>{x}</li>)}</ul>
-              <p className="mt-8 border-t border-white/10 pt-4 text-sm font-semibold text-white">{item.foot}</p>
-              <a href="#partner-inquiry" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-200 hover:text-white">{c.primaryCta}<ArrowUpRight className="size-4" aria-hidden="true"/></a>
+            {c.engagements.map((item,index)=><article key={item.title} className={"flex flex-col rounded-2xl border p-6 sm:p-7 " + (index===0?"border-teal-300/40 bg-gradient-to-b from-teal-300/[0.09] to-transparent":"border-[var(--card-border)] bg-[var(--card)]")}>
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--ui-link)]">{item.tag}</span>
+              <h3 className="mt-4 text-2xl font-black text-[var(--foreground)]">{item.title}</h3>
+              <p className="mt-3 min-h-20 text-sm leading-7 text-[var(--ui-muted)]">{item.description}</p>
+              <ul className="mt-6 flex-1 space-y-3">{item.bullets.map((x)=><li key={x} className="flex items-start gap-2 text-sm text-[var(--ui-muted)]"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--ui-link)]"/>{x}</li>)}</ul>
+              <p className="mt-8 border-t border-[var(--card-border)] pt-4 text-sm font-semibold text-[var(--foreground)]">{item.foot}</p>
+              <a href="#partner-inquiry" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:text-[var(--foreground)]">{c.primaryCta}<ArrowUpRight className="size-4" aria-hidden="true"/></a>
             </article>)}
           </div>
         </div>
@@ -308,10 +308,10 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {c.safeguards.map((item,index)=>{
               const Icon=safeguardIcons[index];
-              return <article key={item.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
-                <Icon aria-hidden="true" className="size-6 text-teal-300"/>
-                <h3 className="mt-5 font-bold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
+              return <article key={item.title} className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6">
+                <Icon aria-hidden="true" className="size-6 text-[var(--ui-link)]"/>
+                <h3 className="mt-5 font-bold text-[var(--foreground)]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[var(--ui-muted)]">{item.description}</p>
               </article>;
             })}
           </div>
@@ -322,11 +322,11 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:px-8">
           <SectionIntro eyebrow={c.faqEyebrow} title={c.faqTitle} />
           <div className="space-y-3">
-            {c.faqs.map((item)=><details key={item.q} className="group rounded-xl border border-white/10 bg-white/[0.04] open:border-teal-300/30">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-5 text-sm font-bold leading-6 text-white sm:text-base">
-                {item.q}<span className="text-xl text-teal-300 transition group-open:rotate-45" aria-hidden="true">+</span>
+            {c.faqs.map((item)=><details key={item.q} className="group rounded-xl border border-[var(--card-border)] bg-[var(--card)] open:border-teal-300/30">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-5 text-sm font-bold leading-6 text-[var(--foreground)] sm:text-base">
+                {item.q}<span className="text-xl text-[var(--ui-link)] transition group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p className="px-5 pb-6 text-sm leading-7 text-slate-300">{item.a}</p>
+              <p className="px-5 pb-6 text-sm leading-7 text-[var(--ui-muted)]">{item.a}</p>
             </details>)}
           </div>
         </div>
@@ -335,7 +335,7 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
       <section id="partner-inquiry" className="section-pad scroll-mt-24 border-t border-white/10 bg-[#0a1421]">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
           <div>
-            <SectionIntro eyebrow={c.contactEyebrow} title={c.contactTitle} description={c.contactLead} />
+            <SectionIntro eyebrow={c.contactEyebrow} title={c.contactTitle} description={c.contactLead} dark />
             <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.045] p-6">
               <p className="font-bold text-white">{c.contactAsideTitle}</p>
               <ul className="mt-4 space-y-3">{c.contactAside.map((x)=><li key={x} className="flex items-start gap-2 text-sm leading-6 text-slate-300"><CheckCircle2 aria-hidden="true" className="mt-1 size-4 shrink-0 text-teal-300"/>{x}</li>)}</ul>
@@ -347,23 +347,23 @@ export default async function PartnersPage({ params }: { params: LocaleParams })
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-surface-primary">
+      <section className="border-t border-[var(--card-border)] bg-surface-primary">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div><h2 className="text-xl font-black text-white sm:text-2xl">{c.closing}</h2><p className="mt-2 text-sm text-slate-300">{c.closingLead}</p></div>
-          <a href="#partner-inquiry" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-teal-100">{c.bottomCta}<ArrowUpRight aria-hidden="true" className="size-4"/></a>
+          <div><h2 className="text-xl font-black text-[var(--foreground)] sm:text-2xl">{c.closing}</h2><p className="mt-2 text-sm text-[var(--ui-muted)]">{c.closingLead}</p></div>
+          <a href="#partner-inquiry" className="brand-button shrink-0">{c.bottomCta}<ArrowUpRight aria-hidden="true" className="size-4"/></a>
         </div>
         <div className="mx-auto max-w-7xl px-4 pb-7 text-xs text-slate-500 sm:px-6 lg:px-8">
-          <Link href={localizePath(locale,"/privacy-policy")} className="underline underline-offset-4 hover:text-white">{locale==="ar"?"سياسة الخصوصية":"Privacy policy"}</Link>
+          <Link href={localizePath(locale,"/privacy-policy")} className="underline underline-offset-4 hover:text-[var(--foreground)]">{locale==="ar"?"سياسة الخصوصية":"Privacy policy"}</Link>
         </div>
       </section>
     </>
   );
 }
 
-function SectionIntro({eyebrow,title,description}:{eyebrow:string;title:string;description?:string}){
+function SectionIntro({eyebrow,title,description,dark=false}:{eyebrow:string;title:string;description?:string;dark?:boolean}){
   return <div className="max-w-2xl">
-    <p className="text-xs font-black uppercase tracking-[0.18em] text-teal-300">{eyebrow}</p>
-    <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">{title}</h2>
-    {description?<p className="mt-5 text-base leading-8 text-slate-300">{description}</p>:null}
+    <p className={"text-xs font-black uppercase tracking-[0.18em] "+(dark?"text-teal-300":"text-[var(--ui-link)]")}>{eyebrow}</p>
+    <h2 className={"mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl "+(dark?"text-white":"text-[var(--foreground)]")}>{title}</h2>
+    {description?<p className={"mt-5 text-base leading-8 "+(dark?"text-slate-300":"text-[var(--ui-muted)]")}>{description}</p>:null}
   </div>;
 }

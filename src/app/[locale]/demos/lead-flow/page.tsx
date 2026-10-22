@@ -11,8 +11,8 @@ import { LocaleParams, resolveLocale } from "@/lib/route";
 
 const entry = {
  path:"/demos/lead-flow",
- title:{ar:"ديمو تفاعلي لتنظيم الاستفسارات والمتابعة | مافكس",en:"Interactive Lead Intake & Follow-Up Demo | Mavvix"},
- description:{ar:"جرّب نموذجًا تفاعليًا يوضح رحلة استفسار طالب في مركز تدريب، من اختيار الكورس لتسجيل الطلب ومتابعة حالته. بيانات تجريبية بدون ربط خارجي.",en:"Try a browser-only sample training center lead flow: course selection, lead intake and staff follow-up status. No live CRM or WhatsApp connection."},
+ title:{ar:"رحلة متابعة استفسارات العملاء التفاعلية | مافكس",en:"Interactive Lead Intake & Follow-Up Workflow | Mavvix"},
+ description:{ar:"استكشف استقبال استفسارات العملاء وتنظيم بيانات التسجيل ومتابعة حالة كل طلب من لوحة موحدة، عبر رحلة تفاعلية خطوة بخطوة.",en:"Explore customer inquiry intake, enrollment preferences and lead status management in an interactive, step-by-step workflow."},
  keywords:["نموذج تنظيم العملاء","إدارة استفسارات الأكاديميات","نظام متابعة leads","interactive lead flow","training center lead management"],
 };
 
@@ -23,11 +23,11 @@ export async function generateMetadata({params}:{params:LocaleParams}):Promise<M
 export default async function InteractiveDemoPage({params}:{params:LocaleParams}){
  const locale=await resolveLocale(params);const ar=locale==="ar";
  return <>
-  <JsonLd id={"demo-breadcrumb-"+locale} data={getBreadcrumbSchema(locale,[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"نماذج توضيحية":"Concepts",path:"/portfolio"},{name:ar?"ديمو متابعة الاستفسارات":"Lead flow demo",path:"/demos/lead-flow"}])}/>
+  <JsonLd id={"demo-breadcrumb-"+locale} data={getBreadcrumbSchema(locale,[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"حلول حسب النشاط":"Industry solutions",path:"/portfolio"},{name:ar?"متابعة الاستفسارات":"Inquiry workflow",path:"/demos/lead-flow"}])}/>
   <PageIntro locale={locale}
-   eyebrow={ar?"ديمو تفاعلي • بيانات افتراضية":"Interactive demo • sample data"}
+   eyebrow={ar?"تفاعل مع رحلة العميل":"Interactive customer journey"}
    title={ar?"جرّب رحلة العميل بنفسك، من الاستفسار للمتابعة.":"Explore how an inquiry becomes an organized follow-up."}
-   text={ar?"اختار برنامجًا وطريقة الحضور، وسجّل طلبًا تجريبيًا، وغيّر حالته في لوحة المتابعة. محاكاة قابلة للتجربة داخل المتصفح وليست نظامًا منفذًا لعميل أو تكامل واتساب حيًا.":"Pick a course and attendance format, create a sample lead and update its pipeline status. This is a browser-only prototype, not a live customer system."}
+   text={ar?"اختار البرنامج وطريقة الحضور، ثم أضف الاستفسار وتابع حالته في لوحة واحدة. يمكنك استكشاف المسار مباشرة دون إدخال بيانات شخصية أو إرسال طلب حقيقي.":"Choose a course and attendance format, then explore how an inquiry moves through a follow-up board. No personal details or live request are submitted."}
   />
   <section className="brand-soft py-12 sm:py-16">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

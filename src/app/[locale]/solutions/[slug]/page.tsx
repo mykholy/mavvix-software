@@ -39,9 +39,7 @@ export default async function SolutionPage({params}:{params:Params}){
         {visual
           ? <Image src={visual.src} alt={visual.alt[locale]} fill priority sizes="(max-width:1023px) 100vw, 50vw" className="object-cover" quality={80}/>
           : <Image src="/visuals/operations-map.svg" alt={ar?"مخطط توضيحي لتدفق عمليات النظام":"Illustrative business workflow architecture"} fill priority sizes="(max-width:1023px) 100vw, 50vw" className="object-cover"/>}
-        <span className="absolute bottom-4 start-4 rounded-lg border border-white/20 bg-[#091d32]/90 px-3 py-2 text-xs font-bold text-white backdrop-blur">
-          {ar?"صورة نشاط توضيحية وليست مشروع عميل":"Industry illustration, not a client project"}
-        </span>
+
       </div>
       {visual ? <p className="mt-3 text-xs leading-6 text-slate-300">
         {ar?"صورة مرخّصة من ":"Licensed photo by "}

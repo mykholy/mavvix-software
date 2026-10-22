@@ -112,10 +112,10 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
   },
   portfolio: {
     path: "/portfolio",
-    title: { ar: "نماذج تطبيقية توضيحية للأنظمة | مافكس", en: "Illustrative Software Implementation Briefs | Mavvix" },
+    title: { ar: "حلول وأنظمة للأعمال حسب القطاع | مافكس", en: "Business Software & Workflow Solutions | Mavvix" },
     description: {
-      ar: "نماذج أعمال قابلة للتخصيص توضح طريقة التفكير في المواقع، المتاجر، الأنظمة، السوشيال، وأتمتة واتساب بدون ادعاءات وهمية.",
-      en: "Illustrative implementation briefs—not customer case studies—showing common workflows for websites, software, e-commerce and automation.",
+      ar: "استكشف حلول مافكس للمواقع والمتاجر والعيادات وإدارة الطلبات والعملاء، مع خطوات تنفيذ تلائم احتياجات كل نشاط.",
+      en: "Explore Mavvix workflow solutions for e-commerce, booking, customer follow-up, business websites and operational automation.",
     },
     keywords,
   },

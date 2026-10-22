@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
+import { getArticleVisual } from "@/lib/article-visual";
 import { insights } from "@/data/insights";
 import { seoEntries } from "@/data/seo";
 import { localizePath } from "@/lib/i18n";
@@ -32,12 +33,12 @@ export default async function InsightsPage({params}:{params:LocaleParams}){
   </section>
   <section className="section-pad bg-surface-primary">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-     <div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-black text-[var(--foreground)]">{ar?"أحدث الأدلة":"Featured guides"}</h2><p className="mt-2 text-sm text-[var(--ui-muted)]">{ar?"اختيار النظام، عمليات التشغيل، والتكاملات":"Buying decisions, operations and integrations"}</p></div><span className="text-xs text-slate-400">{insights.length} {ar?"أدلة":"guides"}</span></div>
+     <div className="mb-9 flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-2xl font-black text-[var(--foreground)]">{ar?"أحدث الأدلة":"Featured guides"}</h2><p className="mt-2 text-sm text-[var(--ui-muted)]">{ar?"اختيار النظام، عمليات التشغيل، والتكاملات":"Buying decisions, operations and integrations"}</p></div><span className="text-xs text-[var(--ui-muted)]">{insights.length} {ar?"أدلة":"guides"}</span></div>
      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-       {insights.map(article=><Link key={article.slug} href={localizePath(locale,"/insights/"+article.slug)} className="brand-card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-blue-400">
-         <div className="relative h-44 overflow-hidden border-b border-white/10 bg-[#0d1a2a]"><Image src="/visuals/editorial-library.svg" alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover opacity-80 transition duration-500 group-hover:scale-105"/></div>
+       {insights.map(article=>{const cover=getArticleVisual(article,locale);return <Link key={article.slug} href={localizePath(locale,"/insights/"+article.slug)} className="brand-card group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-blue-400">
+         <div className="relative h-44 overflow-hidden border-b border-white/10 bg-[#0d1a2a]"><Image src={cover.src} alt={cover.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="bg-[var(--surface-deep)] object-contain transition duration-500 group-hover:scale-[1.03]"/></div>
          <div className="flex flex-1 flex-col p-6"><span className="text-xs font-semibold text-[var(--ui-link)]">{article.category[locale]}</span><h3 className="mt-3 text-xl font-bold leading-snug text-[var(--foreground)]">{article.title[locale]}</h3><p className="mt-3 flex-1 text-sm leading-7 text-[var(--ui-muted)]">{article.description[locale]}</p><div className="mt-7 flex items-center justify-between border-t border-[var(--card-border)] pt-4 text-xs text-[var(--ui-muted)]"><span className="inline-flex items-center gap-2"><Clock3 size={14}/>{article.minutes} {ar?"دقائق قراءة":"min read"}</span><span className="inline-flex items-center gap-1 font-bold text-[var(--ui-link)]">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={15}/></span></div></div>
-       </Link>)}
+       </Link>})}
      </div>
     </div>
   </section>

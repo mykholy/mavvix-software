@@ -39,14 +39,14 @@ export default async function HomePage({params}:{params:LocaleParams}) {
   <Hero locale={locale}/>
   <section className="brand-surface border-b border-[var(--card-border)] py-6">
    <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8">
-    {(ar?[["نطاق محدد","نعرف هنسلّم إيه"],["خطوات عملية","من الاحتياج إلى التنفيذ"],["تكاملات مناسبة","نستخدم الموجود بذكاء"],["تسليم واضح","ومعايير قبول متفق عليها"]]:[["Clear scope","Know what will be delivered"],["Practical approach","From need to execution"],["Smart integrations","Build on what already works"],["Accountable handover","Agreed acceptance criteria"]]).map(([title,desc],i)=><div key={title} className="flex items-center gap-3 sm:justify-center"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-black text-blue-700">0{i+1}</span><div><p className="text-sm font-black text-[var(--foreground)]">{title}</p><p className="mt-1 text-xs text-[var(--ui-muted)]">{desc}</p></div></div>)}
+    {(ar?[["نطاق محدد","نعرف هنسلّم إيه"],["خطوات عملية","من الاحتياج إلى التنفيذ"],["تكاملات مناسبة","نستخدم الموجود بذكاء"],["تسليم واضح","ومعايير قبول متفق عليها"]]:[["Clear scope","Know what will be delivered"],["Practical approach","From need to execution"],["Smart integrations","Build on what already works"],["Accountable handover","Agreed acceptance criteria"]]).map(([title,desc],i)=><div key={title} className="flex items-center gap-3 sm:justify-center"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-accent)] text-sm font-black text-[var(--accent-label)]">0{i+1}</span><div><p className="text-sm font-black text-[var(--foreground)]">{title}</p><p className="mt-1 text-xs text-[var(--ui-muted)]">{desc}</p></div></div>)}
    </div>
   </section>
   <ProductionShowcase locale={locale}/>
   <section className="section-pad brand-surface" id="services">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div className="max-w-2xl"><p className="brand-eyebrow">{ar?"الخدمات":"Our services"}</p><h2 className="brand-heading mt-4">{ar?<>كل اللي تحتاجه <span className="text-blue-600">لتبني وتطوّر</span> مشروعك.</>:<>Everything you need to <span className="text-blue-600">build and grow.</span></>}</h2><p className="brand-body mt-4">{ar?"من صفحة تستقبل العملاء إلى نظام يربط العمليات: نختار حلولًا تتناسب مع احتياجك، وليس أكبر نظام ممكن.":"From customer-facing pages to connected operations: the right solution for your business, not unnecessary complexity."}</p></div>
+      <div className="max-w-2xl"><p className="brand-eyebrow">{ar?"الخدمات":"Our services"}</p><h2 className="brand-heading mt-4">{ar?<>كل اللي تحتاجه <span className="text-[var(--ui-link)]">لتبني وتطوّر</span> مشروعك.</>:<>Everything you need to <span className="text-[var(--ui-link)]">build and grow.</span></>}</h2><p className="brand-body mt-4">{ar?"من صفحة تستقبل العملاء إلى نظام يربط العمليات: نختار حلولًا تتناسب مع احتياجك، وليس أكبر نظام ممكن.":"From customer-facing pages to connected operations: the right solution for your business, not unnecessary complexity."}</p></div>
       <Link href={localizePath(locale,"/services")} className="inline-flex shrink-0 items-center gap-2 text-sm font-black text-[var(--ui-link)] hover:underline">{ar?"استعرض جميع الخدمات":"Explore all services"}<ArrowUpRight size={17}/></Link>
     </div>
     <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -74,14 +74,14 @@ export default async function HomePage({params}:{params:LocaleParams}) {
   </section>
   <section className="section-pad brand-soft" id="offers">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="brand-eyebrow">{ar?"باقات البداية":"Quick-start packages"}</p><h2 className="brand-heading mt-4">{ar?<>ابدأ أسرع <span className="text-blue-600">بباقة واضحة.</span></>:<>Launch faster with <span className="text-blue-600">a clear scope.</span></>}</h2><p className="brand-body mt-4">{ar?"أسعار بداية لخدمات محددة، والنطاق والتكلفة النهائية بيتأكدوا قبل التعاقد.":"Transparent starting prices, agreed inclusions and exclusions before any project begins."}</p></div><Link href={localizePath(locale,"/offers")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الباقات":"Compare quick-start offers"}<ArrowUpRight size={16}/></Link></div>
+    <div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-2xl"><p className="brand-eyebrow">{ar?"باقات البداية":"Quick-start packages"}</p><h2 className="brand-heading mt-4">{ar?<>ابدأ أسرع <span className="text-[var(--ui-link)]">بباقة واضحة.</span></>:<>Launch faster with <span className="text-[var(--ui-link)]">a clear scope.</span></>}</h2><p className="brand-body mt-4">{ar?"أسعار بداية لخدمات محددة، والنطاق والتكلفة النهائية بيتأكدوا قبل التعاقد.":"Transparent starting prices, agreed inclusions and exclusions before any project begins."}</p></div><Link href={localizePath(locale,"/offers")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الباقات":"Compare quick-start offers"}<ArrowUpRight size={16}/></Link></div>
     <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
      {homepageOffers.map(offer=><article key={offer.id} className={"brand-card flex flex-col p-6 "+(offer.id==="landing-business"?"ring-2 ring-blue-600":"")}>
-      <span className="self-start rounded-lg bg-blue-50 px-3 py-1 text-[10px] font-black text-blue-700">{ar?(offer.id==="landing-business"?"مناسب للحملات":"سعر يبدأ من"):(offer.id==="landing-business"?"For campaigns":"Starting price")}</span>
+      <span className="self-start rounded-lg bg-[var(--surface-accent)] px-3 py-1 text-[10px] font-black text-[var(--accent-label)]">{ar?(offer.id==="landing-business"?"مناسب للحملات":"سعر يبدأ من"):(offer.id==="landing-business"?"For campaigns":"Starting price")}</span>
       <h3 className="mt-5 text-xl font-black">{offer.title[locale]}</h3>
       <p className="mt-3 text-3xl font-black tracking-tight">{offer.price} <span className="text-sm font-bold text-[var(--ui-muted)]">{ar?"جنيه":"EGP"}</span></p>
       <p className="brand-body mt-3 min-h-20 text-sm">{offer.ideal[locale]}</p>
-      <ul className="mt-5 flex-1 space-y-3">{offer.deliverables[locale].slice(0,3).map(item=><li className="flex gap-2 text-xs leading-6 text-[var(--ui-muted)]" key={item}><CheckCircle2 size={15} className="mt-1 shrink-0 text-blue-600"/>{item}</li>)}</ul>
+      <ul className="mt-5 flex-1 space-y-3">{offer.deliverables[locale].slice(0,3).map(item=><li className="flex gap-2 text-xs leading-6 text-[var(--ui-muted)]" key={item}><CheckCircle2 size={15} className="mt-1 shrink-0 text-[var(--ui-link)]"/>{item}</li>)}</ul>
       <Link href={localizePath(locale,"/offers#"+offer.id)} className={"mt-7 "+(offer.id==="landing-business"?"brand-button":"brand-button-outline")}>{ar?"شوف التفاصيل":"View details"}<ArrowUpRight size={16}/></Link>
      </article>)}
     </div>
@@ -89,20 +89,20 @@ export default async function HomePage({params}:{params:LocaleParams}) {
   </section>
   <section className="section-pad brand-surface">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div className="mb-10"><p className="brand-eyebrow">{ar?"كيف نعمل؟":"How we work"}</p><h2 className="brand-heading mt-4">{ar?<>خطوات واضحة <span className="text-blue-600">من الفكرة للتسليم.</span></>:<>A clear path from <span className="text-blue-600">idea to impact.</span></>}</h2></div>
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">{steps.map((step,i)=>{const Icon=step.icon;return <div key={step.title} className="relative rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6"><span className="absolute end-5 top-5 text-3xl font-black text-blue-100">0{i+1}</span><Icon size={25} className="relative text-blue-600" strokeWidth={1.7}/><h3 className="mt-6 text-base font-black">{step.title}</h3><p className="brand-body mt-3 text-sm">{step.body}</p></div>})}</div>
+    <div className="mb-10"><p className="brand-eyebrow">{ar?"كيف نعمل؟":"How we work"}</p><h2 className="brand-heading mt-4">{ar?<>خطوات واضحة <span className="text-[var(--ui-link)]">من الفكرة للتسليم.</span></>:<>A clear path from <span className="text-[var(--ui-link)]">idea to impact.</span></>}</h2></div>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">{steps.map((step,i)=>{const Icon=step.icon;return <div key={step.title} className="relative rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6"><span className="absolute end-5 top-5 text-3xl font-black text-[var(--accent-label)]/25">0{i+1}</span><Icon size={25} className="relative text-[var(--ui-link)]" strokeWidth={1.7}/><h3 className="mt-6 text-base font-black">{step.title}</h3><p className="brand-body mt-3 text-sm">{step.body}</p></div>})}</div>
    </div>
   </section>
   <section className="section-pad brand-surface">
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
      <div className="flex flex-wrap items-end justify-between gap-6">
        <div className="max-w-2xl">
-         <p className="brand-eyebrow">{ar?"تصوّر الحل قبل تنفيذه":"Industry inspiration"}</p>
-         <h2 className="brand-heading mt-4">{ar?"أمثلة أقرب لشغلك، بصور من الواقع.":"Real-world settings. Practical solution ideas."}</h2>
-         <p className="brand-body mt-4">{ar?"صور فوتوغرافية حقيقية توضح قطاعات الأعمال، مع أفكار لحلول يمكن تطويرها. ليست صور مشاريع عملاء مافكس.":"Licensed photographs illustrate different industries and example solutions. These are not delivered client projects."}</p>
+         <p className="brand-eyebrow">{ar?"حلول حسب نشاطك":"Solutions by industry"}</p>
+         <h2 className="brand-heading mt-4">{ar?"حلول عملية للمبيعات والحجوزات وإدارة التشغيل.":"Practical solutions for sales, bookings and operations."}</h2>
+         <p className="brand-body mt-4">{ar?"من تنظيم المنتجات ومتابعة العملاء إلى إدارة المواعيد والتقارير؛ استكشف كيف ممكن نخلي العمليات أوضح وأسرع لفريقك.":"From order management and appointment booking to customer follow-up, explore how better workflows can make daily operations easier."}</p>
        </div>
        <div className="flex flex-wrap items-center gap-4">
-       <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"جرّب ديمو تفاعلي":"Try an interactive demo"}<ArrowUpRight size={16}/></Link>
+       <Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button">{ar?"استكشف رحلة متابعة العملاء":"Explore the lead workflow"}<ArrowUpRight size={16}/></Link>
        <Link href={localizePath(locale,"/portfolio")} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شاهد كل الأمثلة":"Explore examples"}<ArrowUpRight size={16}/></Link>
        </div>
      </div>
@@ -114,9 +114,9 @@ export default async function HomePage({params}:{params:LocaleParams}) {
          return <Link key={id} href={localizePath(locale,"/portfolio#"+id)} className="brand-card group overflow-hidden">
            <div className="relative aspect-[16/10] overflow-hidden">
              <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/>
-             <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{ar?"مثال توضيحي":"Concept example"}</span>
+             <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{entry.serviceType[locale]}</span>
            </div>
-           <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"تفاصيل الفكرة":"Explore concept"}<ArrowUpRight size={16}/></span></div>
+           <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"استعرض الحل":"Explore solution"}<ArrowUpRight size={16}/></span></div>
          </Link>;
        })}
      </div>
@@ -125,7 +125,7 @@ export default async function HomePage({params}:{params:LocaleParams}) {
   <section className="brand-soft border-y border-[var(--card-border)] py-16">
    <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
     <div><p className="brand-eyebrow">{ar?"للوكالات وشركات البرمجيات":"For agencies & product teams"}</p><h2 className="brand-heading mt-4">{ar?"شريك Laravel وAPI يكمل مع فريقك.":"White-label Laravel and API expertise."}</h2><p className="brand-body mt-5 max-w-2xl">{ar?"لو عندك تكامل متأخر أو Backend محتاج تنفيذ مضبوط، نبدأ بمهمة Pilot مدفوعة بنطاق واختبارات وتسليم قابل للمراجعة.":"Get help with a scoped Laravel ticket, API integration or backend milestone through a reviewable paid pilot."}</p><Link className="brand-button mt-7" href={localizePath(locale,"/partners")}>{ar?"اعرف تفاصيل الشراكة":"Explore agency partnership"}<ArrowUpRight size={17}/></Link></div>
-    <div className="brand-card p-7"><p className="text-sm font-bold text-[var(--ui-link)]">{ar?"طريقة تسليم واضحة":"What the pilot covers"}</p><div className="mt-6 space-y-4">{(ar?["Ticket واضح ومعايير قبول","Pull Request قابل للمراجعة","اختبارات مناسبة للتغيير","توثيق وتسليم متفق عليه"]:["One ticket with acceptance criteria","Reviewable pull request","Relevant tests","Documented handover"]).map(t=><p key={t} className="flex gap-3 border-b border-[var(--card-border)] pb-3 text-sm font-semibold last:border-0"><CheckCircle2 className="shrink-0 text-blue-600" size={17}/>{t}</p>)}</div></div>
+    <div className="brand-card p-7"><p className="text-sm font-bold text-[var(--ui-link)]">{ar?"طريقة تسليم واضحة":"What the pilot covers"}</p><div className="mt-6 space-y-4">{(ar?["Ticket واضح ومعايير قبول","Pull Request قابل للمراجعة","اختبارات مناسبة للتغيير","توثيق وتسليم متفق عليه"]:["One ticket with acceptance criteria","Reviewable pull request","Relevant tests","Documented handover"]).map(t=><p key={t} className="flex gap-3 border-b border-[var(--card-border)] pb-3 text-sm font-semibold last:border-0"><CheckCircle2 className="shrink-0 text-[var(--ui-link)]" size={17}/>{t}</p>)}</div></div>
    </div>
   </section>
   <section className="section-pad brand-surface">

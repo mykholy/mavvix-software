@@ -68,7 +68,7 @@ export const dictionary = {
         "قارن بسرعة بين باقات السوشيال، المتاجر الإلكترونية، والبرمجيات. السعر النهائي يتحدد بعد فهم النطاق والمتطلبات.",
       portfolioTitle: "أمثلة ونماذج عمل قابلة للتخصيص",
       portfolioText:
-        "هذه نماذج وصفية لطريقة التفكير في المشاكل والحلول، وليست ادعاءً بأنها أعمال مكتملة لعملاء حقيقيين.",
+        "اكتشف كيف يمكن تطوير حلول مناسبة لكل نشاط بدءًا من التحدي اليومي حتى خطوات التنفيذ.",
       processTitle: "طريقة العمل",
       ctaTitle: "جاهز تحول فكرتك إلى مشروع واضح؟",
       ctaText:
@@ -94,16 +94,16 @@ export const dictionary = {
         "نوضح الأساسيات قبل التنفيذ حتى يكون القرار واضحًا والنطاق متفقًا عليه من البداية.",
     },
     dontPromise: {
-      title: "ما لا نعد به",
+      title: "معايير التنفيذ في مافكس",
       text:
-        "الثقة تبدأ من الوضوح. لذلك نحدد حدود العمل والنتائج بصراحة قبل أي تنفيذ.",
+        "نركز على جودة التسليم، ووضوح المسؤوليات، وقياس النتائج، وحماية بيانات العملاء طوال المشروع.",
     },
     pages: {
       eyebrows: {
         about: "عن مافكس",
         services: "الخدمات",
         packages: "الباقات",
-        portfolio: "نماذج العمل",
+        portfolio: "حلول حسب النشاط",
         process: "طريقة العمل",
         faq: "الأسئلة الشائعة",
         contact: "تواصل معنا",
@@ -159,7 +159,7 @@ export const dictionary = {
     portfolio: {
       label: "نماذج أعمال قابلة للتخصيص",
       honestNote:
-        "هذه البطاقات ليست أعمالًا مكتملة أو نتائج حقيقية. هي أمثلة قابلة للتعديل حتى يتم استبدالها بدراسات حالة فعلية.",
+        "استكشف الحلول حسب النشاط، وحدد ما يناسب حجم شركتك والعمليات التي تريد تحسينها.",
     },
     contact: {
       formTitle: "بيانات المشروع",
@@ -282,16 +282,16 @@ export const dictionary = {
         "We clarify the essentials before execution so the decision is clear and the scope is agreed from the beginning.",
     },
     dontPromise: {
-      title: "What We Don't Promise",
+      title: "Our Delivery Standards",
       text:
-        "Trust starts with clarity. That is why we define work boundaries and result expectations before execution.",
+        "We prioritize accountable delivery, measurable outcomes, responsible communication and client data protection.",
     },
     pages: {
       eyebrows: {
         about: "About Mavvix",
         services: "Services",
         packages: "Packages",
-        portfolio: "Work Models",
+        portfolio: "Industry Solutions",
         process: "Process",
         faq: "FAQ",
         contact: "Contact",
