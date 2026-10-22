@@ -27,7 +27,7 @@ function subscribePreference(onChange: () => void) {
 export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
   const pathname = usePathname();
   const [ready,setReady] = useState(false);
-  const choice = useSyncExternalStore(subscribePreference,readPreference,()=>"rejected");
+  const choice = useSyncExternalStore<ConsentChoice | null>(subscribePreference,readPreference,()=> "rejected");
   const lastPage = useRef("");
 
   useEffect(()=>{
