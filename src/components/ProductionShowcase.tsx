@@ -2,13 +2,13 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { localizePath } from "@/lib/i18n";
 
 const photos=[
  {file:"/images/mavvix/00-homepage/home-real-product-deliverables-showcase.webp",
-  alt:{ar:"تصور توضيحي لشاشات تسليم موقع، إدارة طلبات ومتابعة العملاء",en:"Illustrative web product handover: site, lead management and operations"},
+  alt:{ar:"واجهات موقع وإدارة الطلبات ومتابعة العملاء",en:"Website, order management and customer follow-up interfaces"},
   title:{ar:"بدل صورة عامة: شوف شكل الحل اللي بنتكلم عنه",en:"See the product structure, not another stock photograph"},
   body:{ar:"واجهة يراها عميلك، ولوحة متابعة داخلية يستخدمها فريقك، ومسار واضح يربط الاتنين.",en:"A customer-facing interface, an operational dashboard and a traceable handoff between them."}},
  {file:"/images/mavvix/00-homepage/home-solutions-four-categories.webp",
@@ -41,7 +41,7 @@ export function ProductionShowcase({locale}:{locale:Locale}) {
      <figcaption className="p-6">
       <h3 className="text-xl font-black text-[var(--foreground)]">{photo.title[locale]}</h3>
       <p className="brand-body mt-3 text-sm">{photo.body[locale]}</p>
-      <p className="mt-4 flex items-start gap-2 text-xs leading-6 text-[var(--ui-muted)]"><CheckCircle2 size={15} className="mt-1 shrink-0 text-[var(--ui-link)]"/>{ar?"واجهة توضيحية ببيانات افتراضية؛ ليست لقطة من حساب عميل أو منتج جاهز للبيع.":"Illustrative design with sample data, not a verified client screenshot or a ready-made product."}</p>
+
      </figcaption>
     </figure>)}
    </div>
