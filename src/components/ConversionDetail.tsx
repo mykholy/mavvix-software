@@ -20,7 +20,7 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
  const commonFaq=[
    {q:ar?"هل الحل قابل للتخصيص حسب نشاطي؟":"Can the solution be tailored to my workflow?",a:ar?"نراجع طريقة التشغيل الحالية ونحدد المكونات والتكاملات المطلوبة قبل اعتماد نطاق التنفيذ.":"We review your current workflow and agree on the required features and integrations before implementation."},
    {q:ar?"هل السعر والمدة ثابتين؟":"Are price and timeline fixed?",a:ar?"بنراجع النطاق والتكاملات والبيانات المطلوبة الأول، وبعدها نقدم عرضًا بمخرجات ومراحل واضحة.":"Scope, integrations and data requirements are reviewed before a deliverable-based estimate."},
-   {q:ar?"هستلم إيه في "+brief.eyebrow.ar+"؟":"What would be delivered for "+brief.eyebrow.en+"?",a:brief.deliver[locale].map(x=>x.replace(/[.؛;\s]+$/u,"")).join(ar?"، ":"; ")},
+   {q:ar?"إيه اللي بيكون ضمن التسليم للمشروع ده؟":"What exactly is included in the project handover?",a:brief.deliver[locale].map(x=>x.replace(/[.؛;\s]+$/u,"")).join(ar?"، ":"; ")},
  ];
  const schema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:commonFaq.map(x=>({"@type":"Question",name:x.q,acceptedAnswer:{"@type":"Answer",text:x.a}}))};
  return <>
