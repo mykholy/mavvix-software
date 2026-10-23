@@ -10,7 +10,7 @@
     "brand:check": "node scripts/brand-check.mjs",
     "seo:check": "node scripts/seo-content-check.mjs",
     "analytics:check": "node scripts/analytics-check.mjs",
-    "prebuild": "node scripts/install-mavvix-images.mjs && node scripts/emit-release.mjs",
+    "prebuild": "node scripts/check-security-versions.mjs && node scripts/install-mavvix-images.mjs && node scripts/emit-release.mjs",
     "assets:check": "node scripts/install-mavvix-images.mjs --check",
     "content:check": "node scripts/content-theme-check.mjs",
     "editorial:check": "node scripts/editorial-integrity.mjs",
