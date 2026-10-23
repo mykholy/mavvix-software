@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Facebook, Linkedin, MessageCircle, Share2 } from "lucide-react";
+import { Check, Copy, MessageCircle, Share2 } from "lucide-react";
 import { useState } from "react";
 import type { Locale } from "@/lib/types";
 
@@ -58,10 +58,10 @@ export function ArticleShare({ locale, url, title }: ArticleShareProps) {
           <MessageCircle aria-hidden="true" size={17} />WhatsApp
         </a>
         <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={ar ? "مشاركة على لينكدإن" : "Share on LinkedIn"} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--card-border)] px-3 py-2 text-sm text-[var(--foreground)] hover:opacity-80">
-          <Linkedin aria-hidden="true" size={17} />LinkedIn
+          LinkedIn
         </a>
         <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label={ar ? "مشاركة على فيسبوك" : "Share on Facebook"} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--card-border)] px-3 py-2 text-sm text-[var(--foreground)] hover:opacity-80">
-          <Facebook aria-hidden="true" size={17} />Facebook
+          Facebook
         </a>
       </div>
       <p role="status" aria-live="polite" className="mt-2 text-xs text-[var(--ui-muted)]">
