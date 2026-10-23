@@ -45,8 +45,11 @@ export async function POST(request: Request) {
   if (!contact.success && !partner?.success) {
     return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
   }
-  const leadType = contact.success ? "contact" : "partner";
-  const lead = contact.success ? contact.data : partner!.data;
+  // Explicit discriminant makes the two payload contracts type-safe.
+  const payload = contact.success
+    ? { leadType: "contact", lead: contact.data }
+    : { leadType: "partner", lead: partner!.success ? partner.data : null };
+  if (!payload.lead) return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
   const requestId = crypto.randomUUID();
   const token = process.env.LEADS_WEBHOOK_TOKEN?.trim();
   try {
@@ -57,7 +60,7 @@ export async function POST(request: Request) {
         "X-Mavvix-Request-Id": requestId,
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ source: "mavvix-website", leadType, requestId, submittedAt: new Date().toISOString(), lead }),
+      body: JSON.stringify({ source: "mavvix-website", leadType: payload.leadType, requestId, submittedAt: new Date().toISOString(), lead: payload.lead }),
       signal: AbortSignal.timeout(9000),
       cache: "no-store",
     });
