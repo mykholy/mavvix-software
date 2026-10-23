@@ -12,6 +12,9 @@ const root=process.cwd();
 const packages=[
   ["next","15.5.28"],
   ["sharp","0.35.5"],
+  ["postcss","8.5.31"],
+  ["nanoid","3.3.20"],
+  ["source-map-js","1.2.2"],
 ];
 if (existsSync(join(root,"node_modules","eslint-config-next","package.json")))
   packages.push(["eslint-config-next","15.5.28"]);
@@ -37,6 +40,16 @@ if (existsSync(nestedSharp)){
       failures++;
     }
   }catch(error){console.error("FAIL cannot inspect nested sharp: "+String(error));failures++;}
+}
+const nestedPostcss=join(root,"node_modules","next","node_modules","postcss","package.json");
+if(existsSync(nestedPostcss)){
+  try{
+    const version=JSON.parse(readFileSync(nestedPostcss,"utf8")).version;
+    if(version!=="8.5.31"){
+      console.error("FAIL Next.js resolves vulnerable or unreviewed nested postcss@"+version);
+      failures++;
+    }
+  }catch(error){console.error("FAIL cannot inspect nested postcss: "+String(error));failures++;}
 }
 if(failures)process.exitCode=1;
 else console.log("PASS targeted production dependency security versions; run npm audit for full advisory coverage");
