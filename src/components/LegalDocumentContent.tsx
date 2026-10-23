@@ -19,9 +19,9 @@ export function LegalDocumentContent({ locale, content }: LegalDocumentContentPr
       <section className="section-pad bg-surface-secondary">
         <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 lg:px-8">
           {content.sections.map((section) => (
-            <article key={section.title.en} className="rounded-xl border border-white/10 bg-white/[0.045] p-5">
-              <h2 className="text-xl font-bold text-white">{text(section.title, locale)}</h2>
-              <p className="mt-3 text-sm leading-8 text-slate-300">{text(section.body, locale)}</p>
+            <article key={section.title.en} className="brand-card p-5">
+              <h2 className="text-xl font-bold text-[var(--foreground)]">{text(section.title, locale)}</h2>
+              <p className="mt-3 text-sm leading-8 text-[var(--ui-muted)]">{text(section.body, locale)}</p>
             </article>
           ))}
           <CompanyDetails locale={locale} />
