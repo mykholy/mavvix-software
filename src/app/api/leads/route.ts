@@ -48,8 +48,10 @@ export async function POST(request: Request) {
   // Explicit discriminant makes the two payload contracts type-safe.
   const payload = contact.success
     ? { leadType: "contact", lead: contact.data }
-    : { leadType: "partner", lead: partner!.success ? partner.data : null };
-  if (!payload.lead) return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
+    : partner?.success
+      ? { leadType: "partner", lead: partner.data }
+      : null;
+  if (!payload) return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
   const requestId = crypto.randomUUID();
   const token = process.env.LEADS_WEBHOOK_TOKEN?.trim();
   try {
