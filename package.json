@@ -16,14 +16,17 @@
     "editorial:check": "node scripts/editorial-integrity.mjs",
     "browser:check": "node scripts/browser-theme-audit.mjs",
     "verify:production": "node scripts/verify-production.mjs",
-    "audit:live": "node scripts/live-audit.mjs"
+    "audit:live": "node scripts/live-audit.mjs",
+    "security:check": "npm audit --audit-level=moderate",
+    "versions:check": "node scripts/check-security-versions.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
-    "next": "^15.5.19",
+    "next": "15.5.28",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -31,7 +34,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.19",
+    "eslint-config-next": "15.5.28",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
