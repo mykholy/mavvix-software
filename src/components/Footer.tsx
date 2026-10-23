@@ -32,7 +32,14 @@ export function Footer({locale}:{locale:Locale}) {
     <AnalyticsPreferences locale={locale} />
    </Column>
   </div>
-  <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-400">© {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}</div>
+  <div className="border-t border-white/10 px-4 py-5 text-xs text-slate-400">
+   <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 lg:flex-row">
+    <p className="text-center">© {new Date().getFullYear()} Mavvix Software. {dict.footer.rights}</p>
+    <nav aria-label={locale === "ar" ? "المعلومات والسياسات" : "Information and policies"} className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+     {footerPageLinks.slice(9).map(item=><Link key={item.href} href={localizePath(locale,item.href)} className="footer-link text-xs">{text(item.label,locale)}</Link>)}
+    </nav>
+   </div>
+  </div>
  </footer>;
 }
 function Column({title,children}:{title:string;children:React.ReactNode}) {
