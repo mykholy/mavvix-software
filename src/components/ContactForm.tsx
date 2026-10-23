@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { getDictionary } from "@/data/dictionary";
 import { contactLeadSchema, ContactLeadInput } from "@/lib/validation";
 import { createWhatsAppHref } from "@/lib/whatsapp";
@@ -50,6 +50,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale, initialService));
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
+  const requestIdRef = useRef("");
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
   const whatsappHref = createWhatsAppHref(message);
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
@@ -71,6 +72,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (state === "sending" || state === "success") return;
     setError("");
 
     const query = new URLSearchParams(window.location.search);
@@ -114,9 +116,10 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
     setState("sending");
 
     try {
+      if (!requestIdRef.current) requestIdRef.current = crypto.randomUUID();
       const response = await fetch("/api/leads", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": requestIdRef.current },
         body: JSON.stringify(parsed.data),
       });
 
@@ -224,7 +227,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          disabled={state === "sending"}
+          disabled={state === "sending" || state === "success"}
           className="brand-button disabled:cursor-not-allowed disabled:opacity-60"
         >
           {state === "sending"
