@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/site";
 import { trackEvent } from "@/lib/tracking";
 import { Locale } from "@/lib/types";
@@ -68,6 +68,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
   const [error, setError] = useState("");
   const [fallbackHref, setFallbackHref] = useState("");
   const [requestId, setRequestId] = useState("");
+  const requestIdRef = useRef("");
 
   useEffect(() => {
     let active = true;
@@ -128,9 +129,10 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     }
     setSending(true);
     try {
+      if (!requestIdRef.current) requestIdRef.current = crypto.randomUUID();
       const response = await fetch("/api/leads", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": requestIdRef.current },
         body: JSON.stringify(payload.data),
       });
       if (!response.ok) throw new Error("Agency lead intake unavailable");
