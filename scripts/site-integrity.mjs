@@ -77,6 +77,31 @@ function checkPage({path,html,status}) {
 
 try {
   await ready();
+  const feed=await get("/feed.xml");
+  if(feed.status!==200)errors.push("RSS feed: HTTP "+feed.status);
+  else {
+    const rss=await feed.text();
+    if(!String(feed.headers.get("content-type")).includes("application/rss+xml"))
+      errors.push("RSS feed: wrong content-type");
+    for(const slug of [
+      "ecommerce-order-confirmation-reduce-returns",
+      "clinic-appointment-no-show-whatsapp-reminders",
+      "repair-center-ticket-tracking-whatsapp-customer-updates",
+      "pos-inventory-small-retail-business-guide",
+      "company-website-no-leads-landing-page-fix"
+    ]) if(!rss.includes(slug))errors.push("RSS feed missing article "+slug);
+  }
+  for(const path of [
+    "/images/mavvix/00-homepage/home-hero-egypt-business-team.webp",
+    "/images/mavvix/01-whatsapp-automation/whatsapp-automation-hero-inquiry-workflow.webp",
+    "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
+    "/images/mavvix/10-clinics-appointments/clinics-appointments-front-desk-dashboard.webp"
+  ]){
+    const result=await get(path);
+    if(result.status!==200)errors.push("WebP missing "+path+": HTTP "+result.status);
+    else if(!String(result.headers.get("content-type")).startsWith("image/webp"))
+      errors.push("WebP invalid content-type "+path);
+  }
   const sitemap=await get("/sitemap.xml");
   if(sitemap.status!==200)throw Error("No sitemap HTTP 200: "+sitemap.status);
   const xml=await sitemap.text();

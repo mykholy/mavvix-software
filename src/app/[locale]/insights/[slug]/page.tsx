@@ -20,15 +20,27 @@ export function generateStaticParams(){return locales.flatMap(locale=>insights.m
 export async function generateMetadata({params}:{params:Params}):Promise<Metadata>{
  const {slug}=await params;const locale=await resolveLocale(params);const item=getInsight(slug);if(!item)notFound();
  const meta=buildMetadata(locale,{path:"/insights/"+slug,title:item.title,description:item.description});
- return {...meta,openGraph:{...meta.openGraph,type:"article",publishedTime:item.date,modifiedTime:item.date}};
+ const cover=getArticleVisual(item,locale);
+ const coverUrl=cover.src.startsWith("https://")?cover.src:absoluteUrl(cover.src);
+ return {...meta,openGraph:{...meta.openGraph,type:"article",publishedTime:item.date,modifiedTime:item.date,images:[{url:coverUrl,alt:cover.alt}]}};
+
 }
 export default async function InsightArticlePage({params}:{params:Params}){
  const {slug}=await params;const locale=await resolveLocale(params);const article=getInsight(slug);if(!article)notFound();
  const ar=locale==="ar";const related=getSolution(article.relatedSolution);
+ const relatedService=article.relatedService ?? ({
+ "whatsapp-automation-for-small-businesses":"whatsapp-automation",
+ "landing-page-for-meta-ads-egypt":"landing-pages",
+ "crm-lead-follow-up-pipeline-small-team":"lead-management",
+ "ai-customer-service-agent-knowledge-handoff":"ai-agent",
+ "laravel-api-integration-acceptance-checklist":"laravel-api"
+ } as Record<string,string>)[article.slug];
+ const cover=getArticleVisual(article,locale);
+
  const basePath="/insights/"+slug;
  const breadcrumbs=[{name:ar?"الرئيسية":"Home",path:"/"},{name:ar?"الأدلة":"Insights",path:"/insights"},{name:article.title[locale],path:basePath}];
- const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:absoluteUrl("/opengraph-image"),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
- const other=insights.filter(x=>x.slug!==slug).slice(0,3);
+ const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:article.title[locale],description:article.description[locale],datePublished:article.date,dateModified:article.date,inLanguage:ar?"ar-EG":"en",mainEntityOfPage:absoluteUrl("/"+locale+basePath),image:cover.src.startsWith("https://")?cover.src:absoluteUrl(cover.src),author:{"@type":"Organization",name:siteConfig.name,url:siteConfig.url},publisher:{"@type":"Organization",name:siteConfig.name,logo:{"@type":"ImageObject",url:absoluteUrl(siteConfig.logoPath)}}};
+ const other=insights.filter(x=>x.slug!==slug).sort((a,b)=>Number(b.relatedSolution===article.relatedSolution)-Number(a.relatedSolution===article.relatedSolution)).slice(0,3);
 
  return <>
   <JsonLd id={"article-"+slug+"-"+locale} data={schema}/>
@@ -44,14 +56,12 @@ export default async function InsightArticlePage({params}:{params:Params}){
     </div>
    </header>
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-     {(()=>{const cover=getArticleVisual(article,locale);
-       return <Image src={cover.src} width={1200} height={720} alt={cover.alt} sizes="(max-width:1024px) 100vw, 900px" className="w-full rounded-xl border border-[var(--card-border)] bg-[var(--surface-deep)] object-contain" priority/>;
-     })()}
+     <Image src={cover.src} width={1200} height={720} alt={cover.alt} sizes="(max-width:1024px) 100vw, 900px" className={"aspect-[5/3] w-full rounded-xl border border-[var(--card-border)] bg-[var(--surface-deep)] "+(cover.illustrative?"object-contain":"object-cover")} priority/>
 
      <div className="mt-12 space-y-12">
        {article.sections.map((section,index)=><section key={index} className="border-b border-[var(--card-border)] pb-10 last:border-b-0">
           <h2 className="mb-5 text-2xl font-black leading-snug text-[var(--foreground)]">{section.heading[locale]}</h2>
-          <p className="text-base leading-9 text-[var(--ui-muted)]">{section.body[locale]}</p>
+          <div className="space-y-5 text-base leading-9 text-[var(--ui-muted)]">{section.body[locale].split(/\n\s*\n/).filter(Boolean).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>
           {section.checklist?<ul className="mt-6 space-y-3 rounded-xl border border-teal-300/15 bg-teal-300/[0.05] p-5">{section.checklist[locale].map(line=><li key={line} className="flex items-start gap-3 text-sm leading-7 text-[var(--ui-muted)]"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-300"/>{line}</li>)}</ul>:null}
         </section>)}
      </div>
@@ -64,6 +74,12 @@ export default async function InsightArticlePage({params}:{params:Params}){
         <p className="mt-2 text-sm leading-7 text-[var(--ui-muted)]">{related.description[locale]}</p>
         <Link href={localizePath(locale,"/solutions/"+related.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)] hover:text-[var(--foreground)]">{ar?"استكشف متطلبات الحل":"Explore the solution"}<ArrowUpRight size={16}/></Link>
      </div>:null}
+     {relatedService ? <aside className="mt-8 rounded-2xl border border-[var(--card-border)] bg-[var(--surface-accent)] p-6 sm:p-8">
+       <p className="text-xs font-bold text-[var(--accent-label)]">{ar?"هل دي المشكلة اللي بتواجه نشاطك؟":"Is this the bottleneck your team faces?"}</p>
+       <h2 className="mt-3 text-2xl font-black text-[var(--foreground)]">{ar?"خلّي الحل على مقاس شغلك بدل تجربة أدوات عشوائية":"Get a scoped fix for your actual workflow"}</h2>
+       <p className="mt-3 text-sm leading-8 text-[var(--ui-muted)]">{ar?"ابعت نوع النشاط والأدوات اللي بتستخدمها وأهم خطوة بتضيع فيها الطلبات أو الوقت. نراجع هل الأفضل تعديل الموجود، ربط نظامين، أو بناء جزء مخصص.":"Share your business, current tools and the point where time or leads are lost. We will assess whether configuration, integration or focused development is the sensible first step."}</p>
+       <Link href={localizePath(locale,"/contact")+"?service="+encodeURIComponent(relatedService)} className="brand-button mt-5">{ar?"اطلب مراجعة المشكلة":"Discuss a practical fix"}<ArrowUpRight size={16}/></Link>
+     </aside> : null}
      <div className="mt-10 rounded-xl border border-[var(--card-border)] p-6">
        <h2 className="text-xl font-bold text-[var(--foreground)]">{ar?"عايز تراجع احتياج شركتك قبل شراء نظام؟":"Need to scope a system before purchasing?"}</h2>
        <p className="mt-3 text-sm leading-7 text-[var(--ui-muted)]">{ar?"ابعتلنا وصف المشكلة والأدوات الحالية، ونبدأ بتحديد الخطوة المناسبة دون افتراض إنك محتاج تطوير جديد.":"Tell us about your existing tools and actual bottleneck. We can start by deciding whether configuration, integration or custom development is justified."}</p>

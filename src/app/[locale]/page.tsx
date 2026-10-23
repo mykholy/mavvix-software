@@ -113,7 +113,7 @@ export default async function HomePage({params}:{params:LocaleParams}) {
          if(!visual||!entry)return null;
          return <Link key={id} href={localizePath(locale,"/portfolio#"+id)} className="brand-card group overflow-hidden">
            <div className="relative aspect-[16/10] overflow-hidden">
-             <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"/>
+             <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, 33vw" quality={80} className={(visual.fit==="contain"?"object-contain p-1 sm:p-2":"object-cover")+" transition-transform duration-500 group-hover:scale-[1.04]"}/>
              <span className="absolute bottom-4 start-4 rounded-lg bg-[#091d32]/85 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">{entry.serviceType[locale]}</span>
            </div>
            <div className="p-6"><h3 className="text-lg font-black">{entry.title[locale]}</h3><p className="brand-body mt-2 line-clamp-2 text-sm">{entry.problem[locale]}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ui-link)]">{ar?"استعرض الحل":"Explore solution"}<ArrowUpRight size={16}/></span></div>

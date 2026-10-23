@@ -23,7 +23,7 @@ export function Hero({locale}:{locale:Locale}) {
         {ar?<>موقع يشرح عرضك، <span className="brand-gradient-text">استفسارات ما تضيعش</span>، ونظام ينظّم شغلك.</>:<>Websites that win trust. <span className="brand-gradient-text">Workflows that keep leads moving.</span></>}
       </h1>
       <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-       {ar?"نصمم صفحة أو متجرًا يقود لطلب واضح، ونربط الحجز والاستفسار بمتابعة لها مسؤول وحالة. من أول زيارة العميل لحد تسليم بياناته للفريق، بخطوات قابلة للاختبار.":"A clear offer, a tested inquiry journey and an accountable staff handoff. We build business websites, stores and integrations around what your customers and team actually do."}
+       {ar?"بتدفع على موقع أو إعلانات، والعميل يسأل وبعدها يختفي؟ المشكلة ساعات مش في التسويق؛ الاستفسار بيضيع بين واتساب والشيت وموظف نسي المتابعة. مافكس تبني موقعًا يشرح عرضك وتربطه بمسار طلب واضح ومسؤول يتابع كل فرصة.":"A clear offer, a tested inquiry journey and an accountable staff handoff. We build business websites, stores and integrations around what your customers and team actually do."}
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
        <Link href={localizePath(locale,"/contact")} className="brand-button">{ar?"اطلب خطة بداية لمشروعك":"Get a scoped starting plan"}<ArrowUpRight size={17}/></Link>

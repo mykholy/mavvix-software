@@ -66,7 +66,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/01-whatsapp-automation/whatsapp-automation-hero-inquiry-workflow.webp",
     "alt": {
-      "ar": "تصور توضيحي لتدفق رسائل واتساب وربط الاستفسارات",
+      "ar": "مسار ربط محادثات واتساب ببيانات العملاء والمتابعة",
       "en": "Illustrative WhatsApp inquiry flow and lead capture"
     }
   },
@@ -342,7 +342,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/04-landing-pages/landing-pages-hero-responsive-lead-form.webp",
     "alt": {
-      "ar": "تصور صفحة هبوط تجريبية على الموبايل والكمبيوتر",
+      "ar": "واجهة صفحة هبوط متجاوبة على الهاتف والكمبيوتر",
       "en": "Illustrative responsive campaign landing page and lead form"
     }
   },
@@ -411,7 +411,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/05-business-websites/business-websites-hero-desktop-mobile.webp",
     "alt": {
-      "ar": "تصور موقع شركة متجاوب على جهاز كمبيوتر وهاتف",
+      "ar": "واجهة موقع شركة متجاوبة على الكمبيوتر والهاتف",
       "en": "Illustrative responsive corporate website"
     }
   },
@@ -549,7 +549,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
     "alt": {
-      "ar": "تصور توضيحي للوحة إدارة العملاء المحتملين",
+      "ar": "لوحة متابعة مراحل العملاء المحتملين ومهام الفريق",
       "en": "Illustrative CRM leads pipeline dashboard"
     }
   },
@@ -618,7 +618,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/08-booking-automation/booking-automation-admin-calendar-dashboard.webp",
     "alt": {
-      "ar": "تصور تقويم حجوزات داخلي بمواعيد تجريبية",
+      "ar": "تقويم تنظيم المواعيد وتأكيد الحجوزات للفريق",
       "en": "Illustrative booking calendar and staff dashboard"
     }
   },
@@ -687,7 +687,7 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/07-laravel-api/laravel-api-hero-development-workspace.webp",
     "alt": {
-      "ar": "تصور بيئة تطوير API وLaravel",
+      "ar": "مخطط بيئة تطوير واجهات البرمجة وتكاملات Laravel",
       "en": "Illustrative Laravel API engineering workspace"
     }
   }
@@ -753,12 +753,12 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
       ]
     },
     "cta": {
-      "ar": "اطلب تصور حجز لعيادتك",
+      "ar": "اطلب خطة لتنظيم حجوزات عيادتك",
       "en": "Scope clinic appointments"
     },
     "image": "/images/mavvix/10-clinics-appointments/clinics-appointments-front-desk-dashboard.webp",
     "alt": {
-      "ar": "تصور داخلي لاستقبال وحجوزات عيادة ببيانات تجريبية",
+      "ar": "لوحة استقبال وتنظيم طلبات حجز العيادات",
       "en": "Illustrative clinic front desk and appointment dashboard"
     }
   },
@@ -827,7 +827,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/09-training-centers/training-centers-students-courses-payments-dashboard.webp",
     "alt": {
-      "ar": "تصور لوحة إدارة طلبة ودورات وأقساط تجريبية",
+      "ar": "لوحة إدارة الطلاب والمجموعات والأقساط",
       "en": "Illustrative training center operations dashboard"
     }
   },
@@ -896,7 +896,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/00-homepage/home-real-product-deliverables-showcase.webp",
     "alt": {
-      "ar": "تصور توضيحي لنظام صيانة وتذاكر",
+      "ar": "سجل صيانة وتذاكر متابعة العملاء والأجهزة",
       "en": "Illustrative repair ticket workflow"
     }
   },
@@ -965,7 +965,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/06-ecommerce/ecommerce-orders-fulfillment-dashboard.webp",
     "alt": {
-      "ar": "تصور جدول طلبات وتجهيز وشحن",
+      "ar": "جدول إدارة الطلبات والتجهيز والشحن",
       "en": "Illustrative order fulfillment dashboard"
     }
   },
@@ -1034,7 +1034,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
     "alt": {
-      "ar": "تصور شاشة إدارة طلبات ومتابعة تجريبية",
+      "ar": "لوحة عمليات الطلبات ومتابعة العملاء",
       "en": "Illustrative distribution operations UI"
     }
   },
@@ -1103,7 +1103,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/08-booking-automation/booking-automation-admin-calendar-dashboard.webp",
     "alt": {
-      "ar": "تصور لوحة مهام ميدانية وجدولة",
+      "ar": "لوحة جدولة مهام الفرق الميدانية",
       "en": "Illustrative service scheduling dashboard"
     }
   },
@@ -1172,7 +1172,7 @@ export const solutionConversionBriefs:Record<string,ConversionBrief>={
     },
     "image": "/images/mavvix/07-laravel-api/laravel-api-architecture-and-integrations.webp",
     "alt": {
-      "ar": "تصور هندسة تكاملات Laravel",
+      "ar": "مخطط تكاملات Laravel وواجهات API",
       "en": "Illustrative Laravel integration architecture"
     }
   }

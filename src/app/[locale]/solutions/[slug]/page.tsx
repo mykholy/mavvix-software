@@ -42,7 +42,7 @@ export default async function SolutionPage({params}:{params:Params}){
 
       </div>
       {visual ? <p className="mt-3 text-xs leading-6 text-slate-300">
-        {ar?"صورة مرخّصة من ":"Licensed photo by "}
+        {ar?"تصوير: ":"Photography: "}
         <a href={visual.source} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:underline">{visual.credit} · Unsplash</a>
       </p> : null}
     </div>
