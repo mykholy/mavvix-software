@@ -15,7 +15,8 @@
     "content:check": "node scripts/content-theme-check.mjs",
     "editorial:check": "node scripts/editorial-integrity.mjs",
     "browser:check": "node scripts/browser-theme-audit.mjs",
-    "verify:production": "node scripts/verify-production.mjs"
+    "verify:production": "node scripts/verify-production.mjs",
+    "audit:live": "node scripts/live-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
