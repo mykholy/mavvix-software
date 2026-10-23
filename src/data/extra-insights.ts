@@ -302,7 +302,7 @@ export const extraInsights: InsightArticle[] = [
         },
         "body": {
           "ar": "أول نسخة مش محتاجة 40 شاشة. نحدد حقول الاستلام، 7 حالات، أدوار الاستقبال والفني والمدير، وتحديث واحد أو اثنين للعميل. نختبر تذكرة بقطعة غير متوفرة وأخرى رفض فيها العميل السعر.\n\nلو عندك برنامج حسابات شغال، مافكس تقدر تدرس ربطه بدل ما نعيد بناؤه. ابعت حجم الطلبات اليومي ومراحل الشغل الحالية علشان نحدد أقصر طريق للتحسين.",
-          "en": "A first release needs intake fields, actionable statuses, roles and a few useful notifications—not dozens of screens. Test out-of-stock parts and rejected estimates.\n\nIf your accounting program already works, Mavvix can evaluate an integration rather than replace it."
+          "en": "A first release needs intake fields, actionable statuses, roles and a few useful notifications—not dozens of screens. Test out-of-stock parts and rejected estimates.\n\nIf your accounting program already works, Mavvix can evaluate an integration rather than replace it. When a workshop already has billing software, require a sample ticket-to-invoice reconciliation in the pilot so new automation does not introduce a second, conflicting source of financial records."
         },
         "checklist": {
           "ar": [
