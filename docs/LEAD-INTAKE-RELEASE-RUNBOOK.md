@@ -17,7 +17,7 @@ LEADS_WEBHOOK_TOKEN=long-random-secret
 ```
 Do not commit real credentials. The token is optional in code for backwards compatibility; a protected endpoint using the token is strongly recommended. When set, the server sends `Authorization: Bearer <token>`.
 
-Never configure a webhook to respond 2xx just because it received an HTTP request. The receiver must **persist the lead durably and enqueue its notification** (or make an equivalent atomic durable acceptance) before returning 2xx. Failure/timeout must return non-2xx. Deduplicate `requestId` and avoid notifying twice after retries.
+Never configure a webhook to respond 2xx just because it received an HTTP request. The receiver must **persist the lead durably and enqueue its notification** (or make an equivalent atomic durable acceptance) before returning 2xx. Failure/timeout must return non-2xx. Deduplicate `requestId` and avoid notifying twice after retries. The browser sends a stable UUID in `Idempotency-Key` for retries of one form submission; the server validates and forwards it.
 
 Webhook body:
 ```json
