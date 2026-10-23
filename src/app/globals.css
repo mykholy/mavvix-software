@@ -97,23 +97,10 @@ html[dir="rtl"] .brand-device { transform:perspective(1000px) rotateY(5deg) rota
 .form-field::placeholder { color:var(--ui-muted); }
 html[data-theme="dark"] .form-field { color-scheme:dark; }
 
-/* Legacy content uses white-on-dark utility classes. Remap only sections that
-   use themed surfaces, not intentional dark editorial panels. */
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) :is(.text-white,.text-slate-50) { color:#12213a; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .text-slate-200 { color:#34435b; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .text-slate-300 { color:#465771; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .text-slate-400 { color:#596b82; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .text-teal-300,
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .text-teal-200 { color:#0667c9; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-white\/\[0\.045\],
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-white\/\[0\.04\],
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-white\/\[0\.035\] { background:#fff; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .border-white\/10 { border-color:#e0e8f2; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-teal-300 { background:#2b80ec; color:#fff; }
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-\[\#0b1b2c\] { color:#fff; }
-/* Preserve contrast for primary buttons in legacy panels. */
-html:not([data-theme="dark"]) :is(.bg-surface-primary,.bg-surface-secondary) .bg-white.text-slate-950 { background:#176cf8; color:#fff; }
-
+/* Theme-safe contract:
+   Surface components use --foreground/--ui-muted and branded dark panels use
+   explicit light text. Never recolor every descendant of a themed section:
+   this overrides nested dark editorial headers in LIGHT mode (WCAG failure). */
 @media (max-width: 640px) { .brand-device { transform:none!important; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
@@ -142,7 +129,4 @@ html[data-theme="dark"] .brand-logo-light { display: none; }
 html[data-theme="dark"] .brand-logo-dark { display: block; }
 /* Avoid faded focus styles on manually themed surfaces. */
 .brand-nav-link:focus-visible,.theme-toggle:focus-visible { outline:2px solid var(--ui-link); outline-offset:3px; }
-/* Some older editorial pages mix white labels with light surfaces; correct only on themed cards. */
-html:not([data-theme="dark"]) .brand-card :is(h2,h3).text-white { color:var(--foreground); }
-html[data-theme="dark"] .brand-card :is(h2,h3).text-white { color:var(--foreground); }
 @media (prefers-reduced-motion:reduce) { .brand-card:hover { transform:none!important; } }
