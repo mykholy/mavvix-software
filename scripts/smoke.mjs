@@ -54,7 +54,14 @@ try{
  await check("/en/insights/company-website-no-leads-landing-page-fix",["BlogPosting","/en/services/business-websites"]);
  const bad=await fetch(base+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:"en",name:"Test Lead",phone:"+201000000000",businessType:"Test Business",requestedService:"Software development",budget:"Test budget",contentReady:"Ready",startTime:"Soon",description:"Testing absent lead webhook handling",preferredContact:"Email"})});
  if(!process.env.LEADS_WEBHOOK_URL && bad.status!==503)throw new Error("Contact endpoint must not accept leads silently; status "+bad.status);
- console.log("Contact API fallback checked");
+ const capability=await fetch(base+"/api/leads");
+ if (!capability.ok) throw new Error("Lead API capability endpoint: "+capability.status);
+ const capabilityJson=await capability.json();
+ if (typeof capabilityJson.enabled !== "boolean") throw new Error("Lead API capability response must contain enabled boolean");
+ if (!process.env.LEADS_WEBHOOK_URL && capabilityJson.enabled !== false) throw new Error("Unconfigured lead endpoint must report disabled");
+ const invalidPartner=await fetch(base+"/api/leads", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:"ar",name:"Test"})});
+ if (!process.env.LEADS_WEBHOOK_URL && invalidPartner.status!==503) throw new Error("Unconfigured partner endpoint must fail closed");
+ console.log("Partner and contact API readiness checked");
 }finally{
   // Terminate the whole process group: Next's child server may outlive npm.
   if (child.pid) {

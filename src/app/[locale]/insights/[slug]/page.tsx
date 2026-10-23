@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
+import { ArticleShare } from "@/components/ArticleShare";
 import { insights, getInsight } from "@/data/insights";
 import { getSolution } from "@/data/solutions";
 import { localizePath } from "@/lib/i18n";
@@ -66,6 +67,8 @@ export default async function InsightArticlePage({params}:{params:Params}){
    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
      <Image src={cover.src} width={1200} height={720} alt={cover.alt} sizes="(max-width:1024px) 100vw, 900px" className={"aspect-[5/3] w-full rounded-xl border border-[var(--card-border)] bg-[var(--surface-deep)] "+(cover.illustrative?"object-contain":"object-cover")} priority/>
 
+     <ArticleShare locale={locale} title={article.title[locale]} url={absoluteUrl("/"+locale+basePath)} />
+
      <div className="mt-12 space-y-12">
        {article.sections.map((section,index)=><section key={index} className="border-b border-[var(--card-border)] pb-10 last:border-b-0">
           <h2 className="mb-5 text-2xl font-black leading-snug text-[var(--foreground)]">{section.heading[locale]}</h2>
@@ -88,11 +91,11 @@ export default async function InsightArticlePage({params}:{params:Params}){
        <p className="mt-3 text-sm leading-8 text-[var(--ui-muted)]">{ar?"ابعت نوع النشاط والأدوات اللي بتستخدمها وأهم خطوة بتضيع فيها الطلبات أو الوقت. نراجع هل الأفضل تعديل الموجود، ربط نظامين، أو بناء جزء مخصص.":"Share your business, current tools and the point where time or leads are lost. We will assess whether configuration, integration or focused development is the sensible first step."}</p>
        <Link href={localizePath(locale,"/contact")+"?service="+encodeURIComponent(relatedService)} className="brand-button mt-5">{ar?"اطلب مراجعة المشكلة":"Discuss a practical fix"}<ArrowUpRight size={16}/></Link>
      </aside> : null}
-     <div className="mt-10 rounded-xl border border-[var(--card-border)] p-6">
+     {!relatedService ? <div className="mt-10 rounded-xl border border-[var(--card-border)] p-6">
        <h2 className="text-xl font-bold text-[var(--foreground)]">{ar?"عايز تراجع احتياج شركتك قبل شراء نظام؟":"Need to scope a system before purchasing?"}</h2>
        <p className="mt-3 text-sm leading-7 text-[var(--ui-muted)]">{ar?"ابعتلنا وصف المشكلة والأدوات الحالية، ونبدأ بتحديد الخطوة المناسبة دون افتراض إنك محتاج تطوير جديد.":"Tell us about your existing tools and actual bottleneck. We can start by deciding whether configuration, integration or custom development is justified."}</p>
        <Link href={localizePath(locale,"/contact")} className="mt-5 brand-button">{ar?"ناقش احتياجك":"Discuss your requirements"}<ArrowUpRight size={16}/></Link>
-     </div>
+     </div> : null}
    </div>
   </article>
   <section className="section-pad border-t border-[var(--card-border)] bg-surface-secondary"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="mb-7 inline-flex items-center gap-2 text-2xl font-black text-[var(--foreground)]"><BookOpen size={22}/>{ar?"أدلة تانية ممكن تفيدك":"Read next"}</h2><div className="grid gap-4 md:grid-cols-3">{other.map(item=><Link key={item.slug} href={localizePath(locale,"/insights/"+item.slug)} className="rounded-xl border border-[var(--card-border)] p-5 transition hover:border-teal-300/30"><p className="text-xs text-[var(--ui-link)]">{item.category[locale]}</p><h3 className="mt-3 font-bold leading-7 text-[var(--foreground)]">{item.title[locale]}</h3><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ui-muted)]">{ar?"اقرأ الدليل":"Read guide"}<ArrowUpRight size={14}/></span></Link>)}</div></div></section>
