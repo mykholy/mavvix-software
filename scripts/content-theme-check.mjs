@@ -37,6 +37,29 @@ for (const [theme, vars] of [["light", light], ["dark", dark]]) {
   }
 }
 
+// CSS must not repaint every descendant of a themed surface. Article headers,
+// legal cards and nested dark CTA panels can live inside a light themed parent.
+const forbiddenGlobalSelectors = [
+  /html:not\(\[data-theme="dark"\]\)\s+:is\(\.bg-surface-primary,\.bg-surface-secondary\)\s+:is\(\.text-white/,
+  /html:not\(\[data-theme="dark"\]\)\s+:is\(\.bg-surface-primary,\.bg-surface-secondary\)\s+\.text-slate-300/,
+  /html:not\(\[data-theme="dark"\]\)\s+:is\(\.bg-surface-primary,\.bg-surface-secondary\)\s+\.text-teal-300/,
+  /html\[data-theme="dark"\]\s+\.brand-card\s+:is\(h2,h3\)\.text-white/,
+];
+for (const pattern of forbiddenGlobalSelectors) {
+  assert.ok(!pattern.test(css), "Unsafe global descendant theme override: "+pattern);
+}
+for (const [path, requiredTokens] of [
+ ["src/components/LegalDocumentContent.tsx",["brand-card","text-[var(--foreground)]","text-[var(--ui-muted)]"]],
+ ["src/components/ProcessTimeline.tsx",["brand-card","text-[var(--foreground)]","text-[var(--ui-muted)]"]],
+ ["src/components/MetricsSection.tsx",["brand-card","text-[var(--foreground)]"]],
+ ["src/components/IndustryCard.tsx",["brand-card","text-[var(--foreground)]"]],
+ ["src/app/[locale]/insights/[slug]/page.tsx",["bg-[#081320]","text-white","text-slate-300"]],
+]) {
+ const source=read(path);
+ for (const token of requiredTokens) assert.ok(source.includes(token),path+" missing theme-safe "+token);
+}
+console.log("PASS: nested dark headers, legal/process cards and themed sections have no global contrast overrides");
+
 const userFacing = [
  "src/components/Hero.tsx",
  "src/components/ProductionShowcase.tsx",
