@@ -27,7 +27,15 @@ export async function generateMetadata({params}:{params:Params}):Promise<Metadat
 }
 export default async function InsightArticlePage({params}:{params:Params}){
  const {slug}=await params;const locale=await resolveLocale(params);const article=getInsight(slug);if(!article)notFound();
- const ar=locale==="ar";const related=getSolution(article.relatedSolution);
+ const ar=locale==="ar";
+ const mismatchedIndustryGuide=new Set([
+   "whatsapp-automation-for-small-businesses",
+   "landing-page-for-meta-ads-egypt",
+   "crm-lead-follow-up-pipeline-small-team",
+   "ai-customer-service-agent-knowledge-handoff",
+   "company-website-no-leads-landing-page-fix",
+ ]);
+ const related=mismatchedIndustryGuide.has(article.slug) ? undefined : getSolution(article.relatedSolution);
  const relatedService=article.relatedService ?? ({
  "whatsapp-automation-for-small-businesses":"whatsapp-automation",
  "landing-page-for-meta-ads-egypt":"landing-pages",
