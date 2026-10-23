@@ -1,42 +1,69 @@
 import { NextResponse } from "next/server";
-import { contactLeadSchema } from "@/lib/validation";
+import { contactLeadSchema, partnerLeadSchema } from "@/lib/validation";
+
+export const dynamic = "force-dynamic";
+
+// Configuration is checked at request time so updating a delivery destination
+// does not require rebuilding client-side assets.
+function getDestination(): URL | null {
+  const configured = process.env.LEADS_WEBHOOK_URL?.trim();
+  if (!configured) return null;
+  try {
+    const destination = new URL(configured);
+    if (destination.protocol !== "https:" && !(process.env.NODE_ENV !== "production" && destination.hostname === "localhost")) return null;
+    return destination;
+  } catch {
+    return null;
+  }
+}
+
+export async function GET() {
+  return NextResponse.json({ enabled: Boolean(getDestination()) }, {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
 
 export async function POST(request: Request) {
+  // A bound on request size limits accidental oversized payloads and basic abuse.
+  if (Number(request.headers.get("content-length") || 0) > 16_384) {
+    return NextResponse.json({ ok: false, error: "Request too large" }, { status: 413 });
+  }
+  const destination = getDestination();
+  if (!destination) {
+    return NextResponse.json({ ok: false, error: "Lead collection is not configured" }, { status: 503 });
+  }
   let body: unknown;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > 16_384) return NextResponse.json({ ok: false, error: "Request too large" }, { status: 413 });
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
-  const parsed = contactLeadSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: parsed.error.flatten() }, { status: 400 });
+  const contact = contactLeadSchema.safeParse(body);
+  const partner = contact.success ? null : partnerLeadSchema.safeParse(body);
+  if (!contact.success && !partner?.success) {
+    return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
   }
-
-  const webhookUrl = process.env.LEADS_WEBHOOK_URL?.trim();
-  // Never claim success if the lead has nowhere to go.
-  if (!webhookUrl) {
-    return NextResponse.json({ ok: false, error: "Lead collection is not configured" }, { status: 503 });
-  }
+  const leadType = contact.success ? "contact" : "partner";
+  const lead = contact.success ? contact.data : partner!.data;
+  const requestId = crypto.randomUUID();
+  const token = process.env.LEADS_WEBHOOK_TOKEN?.trim();
   try {
-    const endpoint = new URL(webhookUrl);
-    if (endpoint.protocol !== "https:" && (process.env.NODE_ENV === "production" || endpoint.hostname !== "localhost")) {
-      return NextResponse.json({ ok: false, error: "Insecure lead destination" }, { status: 503 });
-    }
-    const response = await fetch(endpoint, {
+    const response = await fetch(destination, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "mavvix-website",
-        submittedAt: new Date().toISOString(),
-        lead: parsed.data,
-      }),
+      headers: {
+        "Content-Type": "application/json",
+        "X-Mavvix-Request-Id": requestId,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ source: "mavvix-website", leadType, requestId, submittedAt: new Date().toISOString(), lead }),
       signal: AbortSignal.timeout(9000),
+      cache: "no-store",
     });
-    if (!response.ok) {
-      return NextResponse.json({ ok: false, error: "Lead delivery failed" }, { status: 502 });
-    }
-    return NextResponse.json({ ok: true });
+    // Downstream must return 2xx only AFTER durable storage/acceptance.
+    if (!response.ok) return NextResponse.json({ ok: false, error: "Lead delivery failed" }, { status: 502 });
+    return NextResponse.json({ ok: true, requestId }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ ok: false, error: "Lead delivery unavailable" }, { status: 502 });
   }
