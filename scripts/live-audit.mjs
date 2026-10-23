@@ -68,6 +68,64 @@ async function main(){
       return type;
     });
   }
+  await check("production release fingerprint",async()=>{
+    const r=await request(origin+"/api/version");
+    if(r.status!==200)throw new Error("release endpoint HTTP "+r.status);
+    const v=await r.json();
+    if(!String(v.release??"").includes("seo-editorial-visuals-2026-10-23"))
+      throw new Error("Live deployment is not the merged October 23 content release: "+JSON.stringify(v));
+    return v.release+" / "+(v.commit??"commit not exposed");
+  });
+  await check("new editorial pages in XML sitemap",async()=>{
+    for(const slug of [
+      "ecommerce-order-confirmation-reduce-returns",
+      "clinic-appointment-no-show-whatsapp-reminders",
+      "repair-center-ticket-tracking-whatsapp-customer-updates",
+      "pos-inventory-small-retail-business-guide",
+      "company-website-no-leads-landing-page-fix",
+    ])for(const locale of ["ar","en"]){
+      if(!paths.includes(origin+"/"+locale+"/insights/"+slug))
+        throw new Error("missing "+locale+"/"+slug);
+    }
+    return "10 localized new articles indexed in sitemap";
+  });
+  await check("bilingual RSS feed",async()=>{
+    const r=await request(origin+"/feed.xml");
+    const xml=await r.text();
+    if(r.status!==200)throw new Error("RSS HTTP "+r.status);
+    if(!/application\/rss\+xml/.test(r.headers.get("content-type")??""))
+      throw new Error("Unexpected RSS Content-Type "+r.headers.get("content-type"));
+    if(!xml.includes("<rss ")||!xml.includes("xmlns:atom="))
+      throw new Error("Invalid RSS envelope");
+    const count=(xml.match(/<item>/g)??[]).length;
+    if(count<36)throw new Error("Expected at least 36 bilingual articles; got "+count);
+    return count+" RSS entries";
+  });
+  await check("portfolio visuals and label",async()=>{
+    const r=await request(origin+"/ar/portfolio");
+    const html=await r.text();
+    if(r.status!==200)throw new Error("portfolio HTTP "+r.status);
+    if(html.includes("الصورة:"))throw new Error("Old image label still displayed");
+    if(!html.includes("whatsapp-automation-lead-intake-chat-crm"))
+      throw new Error("Branded portfolio assets absent; old build likely served");
+    return "No old photo label and correct lead-CRM imagery";
+  });
+  for(const img of [
+    "/images/mavvix/00-homepage/home-hero-egypt-business-team.webp",
+    "/images/mavvix/01-whatsapp-automation/whatsapp-automation-lead-intake-chat-crm.webp",
+    "/images/mavvix/02-lead-management/lead-management-detailed-pipeline-dashboard.webp",
+    "/images/mavvix/05-business-websites/business-websites-hero-desktop-mobile.webp",
+    "/images/mavvix/06-ecommerce/ecommerce-hero-storefront-cart-checkout.webp",
+    "/images/mavvix/10-clinics-appointments/clinics-hero-patient-booking-and-routing.webp",
+  ]) {
+    await check("branded WebP "+img,async()=>{
+      const r=await request(origin+img);
+      if(r.status!==200)throw new Error("HTTP "+r.status);
+      if(!String(r.headers.get("content-type")).startsWith("image/webp"))
+        throw new Error("Incorrect image media type: "+r.headers.get("content-type"));
+      return "HTTP 200 / image/webp";
+    });
+  }
   await check("contact API invalid data rejected",async()=>{
     const r=await request(origin+"/api/leads",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({})});
     if(r.status!==400)throw new Error("HTTP "+r.status+" expected 400");
