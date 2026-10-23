@@ -12,6 +12,8 @@ const base = "http://127.0.0.1:3109";
 const canonicalOrigin = "https://mavvix.com";
 const errors = [];
 const warnings = [];
+const assetPaths = new Set();
+const titlesByLocale = new Map();
 let checked = 0;
 const child = spawn("npm", ["run","start","--","-p","3109"], {
   env: { ...process.env, NEXT_PUBLIC_SITE_URL: canonicalOrigin },
@@ -62,8 +64,19 @@ function checkPage({path,html,status}) {
   const ar=tagValue(html,"link","hreflang","ar","href");
   const en=tagValue(html,"link","hreflang","en","href");
   if(!ar || !en)errors.push(path+": bilingual alternates missing");
+  const localizedSuffix = path.replace(/^\/(ar|en)/, "");
+  if(ar!==canonicalOrigin+"/ar"+localizedSuffix || en!==canonicalOrigin+"/en"+localizedSuffix)
+    errors.push(path+": incorrect localized alternate URLs");
   if(!/<h1\b/i.test(html))errors.push(path+": no H1");
   if(!/<title[>\s]/i.test(html))errors.push(path+": no page title");
+  const pageTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
+  if(!pageTitle)errors.push(path+": empty title");
+  else {
+    const key=(path.startsWith("/ar")?"ar:":"en:")+pageTitle;
+    const first=titlesByLocale.get(key);
+    if(first && first!==path)warnings.push(path+": duplicate page title shared with "+first);
+    else titlesByLocale.set(key,path);
+  }
   const description=tagValue(html,"meta","name","description","content");
   if(!description.trim())errors.push(path+": missing meta description");
   const lang=path.startsWith("/ar")?"ar":"en";
@@ -72,7 +85,22 @@ function checkPage({path,html,status}) {
   if(/\/insights\/[^/]+$/.test(path)&&!/BlogPosting/.test(html))errors.push(path+": BlogPosting schema missing");
   if(/\/solutions\/[^/]+$/.test(path)&&!/"Service"/.test(html))errors.push(path+": Service schema missing");
   const images=html.match(/<img\s[^>]*>/gi) ?? [];
-  for(const img of images)if(!/\balt="/i.test(img))warnings.push(path+": img without alt");
+  for(const img of images){
+    if(!/\balt="/i.test(img))warnings.push(path+": img without alt");
+    let src=img.match(/\bsrc="([^"]+)"/i)?.[1]?.replaceAll("&amp;","&");
+    if(!src)continue;
+    try{
+      const url=new URL(src,canonicalOrigin);
+      if(url.pathname==="/_next/image")src=url.searchParams.get("url") || "";
+      else src=url.pathname;
+      if(/^\/(images\/mavvix\/|brand\/|visuals\/)/.test(src))assetPaths.add(src);
+    }catch{}
+  }
+  if(path==="/ar"||path==="/en"){
+    for(const legal of ["privacy-policy","terms","refund-policy","about","process","faq"])
+      if(!html.includes('href="'+path+"/"+legal+'"'))errors.push(path+": missing discoverable footer link "+legal);
+    if(!html.includes('href="#main-content"'))errors.push(path+": keyboard skip link missing");
+  }
 }
 
 try {
@@ -147,6 +175,14 @@ try {
     if(r.status!==200)errors.push("Asset "+path+": HTTP "+r.status);
     if(!String(r.headers.get("content-type")).startsWith("image/"))errors.push("Asset "+path+": wrong content type");
   }
+  for(const asset of assetPaths){
+    try{
+      const res=await get(asset);
+      if(res.status!==200)errors.push("Referenced image "+asset+": HTTP "+res.status);
+      else if(!String(res.headers.get("content-type")).startsWith("image/"))errors.push("Referenced image "+asset+": invalid content type");
+    }catch(e){errors.push("Referenced image "+asset+": "+String(e))}
+  }
+  console.log("Referenced local images checked: "+assetPaths.size);
   console.log("Link targets outside sitemap: "+linkedPaths.size);
   console.log("Warnings: "+warnings.length);
   for(const w of warnings.slice(0,15))console.warn("WARN "+w);

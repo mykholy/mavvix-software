@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/", "/dashboard/", "/auth/", "/login/", "/cart/", "/checkout/", "/search/"],
       },
     ],
-    sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/feed.xml`],
+    sitemap: [`${siteConfig.url}/sitemap.xml`],
   };
 }

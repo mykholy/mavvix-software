@@ -43,11 +43,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var v=localStorage.getItem("mavvix-theme");var t=v==="light"||v==="dark"?v:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var m=matchMedia("(prefers-color-scheme: dark)");m.addEventListener("change",function(e){try{if(localStorage.getItem("mavvix-theme"))return;var next=e.matches?"dark":"light";document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;}catch(_){}});}catch(e){document.documentElement.dataset.theme="light";}})();` }} />
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased">
+        <a className="skip-to-content" href="#main-content">{locale === "ar" ? "انتقل إلى المحتوى الرئيسي" : "Skip to main content"}</a>
         <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
         <TrackingBridge />
         <SiteAnalytics locale={locale} />
         <SiteHeader locale={locale} />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer locale={locale} />
         <FloatingWhatsAppButton locale={locale} />
       </body>
