@@ -52,7 +52,11 @@ export async function POST(request: Request) {
       ? { leadType: "partner", lead: partner.data }
       : null;
   if (!payload) return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
-  const requestId = crypto.randomUUID();
+  // Reuse a client's UUID for safe retry deduplication at the receiver.
+  const requestedId = request.headers.get("idempotency-key") ?? "";
+  const requestId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestedId)
+    ? requestedId.toLowerCase()
+    : crypto.randomUUID();
   const token = process.env.LEADS_WEBHOOK_TOKEN?.trim();
   try {
     const response = await fetch(destination, {
