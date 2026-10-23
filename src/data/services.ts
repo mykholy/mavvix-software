@@ -133,8 +133,8 @@ export const servicePages: ServicePage[] = [
       en: "We build systems and websites that support operations and sales, not just pages for display.",
     },
     body: {
-      ar: "نبدأ بفهم الهدف وطريقة التشغيل والمستخدمين، ثم نحدد النطاق ونبني موقعًا أو نظامًا يساعد العميل يتواصل، والفريق يتابع، والإدارة تقيس. هذا المسار مناسب للشركات التي تحتاج حلًا منظمًا قابلًا للتوسع.",
-      en: "We start by understanding the goal, operating flow, and users. Then we define the scope and build a website or system that helps customers act, teams follow up, and management measure. This suits businesses that need a structured and scalable solution.",
+      ar: "لو فريقك بينقل نفس البيانات بين شيتات وواتساب ونظام قديم، كل خطوة يدوية ممكن تضيع طلب أو تأخر قرار. نراجع نقطة التعطل ونبني الجزء اللي هيحلها فعلاً: لوحة تشغيل، صلاحيات، متابعة طلبات، أو تكامل آمن مع الأدوات الموجودة. هتستلم نطاقًا واضحًا، اختبارات لرحلة المستخدم، وتوثيقًا يساعد فريقك يشغّل الحل بدل الاعتماد على المطور كل مرة.",
+      en: "When teams copy the same information across spreadsheets, messaging and legacy apps, requests get lost and decisions slow down. We identify the broken handoff, then build the smallest useful system or integration with clear roles, tested workflows and documented operating procedures. The outcome is a tool your staff can use and manage, not just an attractive admin screen.",
     },
     suitedFor: {
       ar: ["الشركات", "أصحاب المشاريع", "المتاجر", "المنصات التعليمية", "الخدمات الرقمية", "الأنظمة الداخلية للشركات"],
@@ -154,8 +154,8 @@ export const servicePages: ServicePage[] = [
       en: "A store prepared from day one: clear products, easier ordering, and ready measurement.",
     },
     body: {
-      ar: "نجهز المتجر بشكل عملي بدون ربطه بمنصة محددة: تنظيم المنتجات، الأقسام، طرق الشحن والدفع، واتساب، أدوات التتبع، وتجربة الطلب على الموبايل. الهدف أن يكون المتجر مفهومًا للعميل وجاهزًا للحملات.",
-      en: "We prepare stores in a platform-neutral way: products, categories, shipping, payments, WhatsApp, tracking tools, and the mobile order journey. The goal is a store that customers understand and campaigns can measure.",
+      ar: "بتجيب زيارات للمتجر لكن العملاء بيسيبوا السلة؟ أو الطلب بيتأكد وبعدها يرجع من شركة الشحن؟ هنراجع رحلة الشراء من صفحة المنتج للسلة والدفع والتوصيل ثم وصول الطلب للفريق. نرتب المنتجات والمتغيرات والسياسات ونختبر سيناريوهات الدفع الفاشل والعنوان الناقص والإلغاء، ونحدد تكاملات الشحن والمتابعة اللي تستحق التنفيذ قبل زيادة الإعلانات.",
+      en: "Are visitors leaving at checkout, or do confirmed orders get returned because the address or shipping terms were unclear? We review the full buying journey—product details, cart, payment, delivery and staff notifications. We then scope catalog improvements, reliable order handling and tests for failed payments, missing addresses and returns before you spend more on traffic.",
     },
     suitedFor: {
       ar: ["براندات التجارة الإلكترونية", "المتاجر المحلية", "الأزياء", "منتجات التجميل", "الأغذية", "المنتجات المتخصصة"],
@@ -174,8 +174,8 @@ export const servicePages: ServicePage[] = [
       en: "Social media management that connects content to a clear offer, not just posting designs.",
     },
     body: {
-      ar: "نرتب المحتوى حول النشاط والعروض والأسئلة المتكررة ونقاط القرار عند العميل. الردود والإعلانات لها حدود واضحة حسب الباقة حتى يعرف العميل ما هو شامل وما هو خارج النطاق.",
-      en: "We organize content around the business, offers, repeated questions, and customer decision points. Replies and ads have clear limits by package so the scope stays clear.",
+      ar: "لو صفحتك بتنشر بانتظام ومفيش استفسارات مناسبة، عدد البوستات مش المقياس الوحيد. العميل محتاج يفهم مين أنت، إيه اللي بيميز عرضك، وإزاي يطلب الخدمة من غير ما يدور في عشرات المنشورات. نرتب المحتوى حول الاعتراضات والأسئلة اللي بتسبق الشراء، ونربط كل حملة بمسار طلب واضح وتقارير قابلة للفهم، مع تحديد خدمات الردود والإعلانات بشكل مستقل حسب الباقة.",
+      en: "If your page posts consistently but brings few relevant inquiries, publishing volume alone will not solve the problem. Buyers need to understand the offer, see useful answers to objections and find one clear next action. We structure the content calendar around real purchasing questions and measurable inquiry paths, while defining publishing, replies and campaign management boundaries upfront.",
     },
     suitedFor: {
       ar: ["متاجر", "عيادات", "مطاعم وكافيهات", "خدمات محلية", "براندات ناشئة"],
@@ -198,8 +198,8 @@ export const servicePages: ServicePage[] = [
       en: "Organize WhatsApp conversations instead of losing lead data between messages.",
     },
     body: {
-      ar: "نصمم تدفقًا واضحًا للردود وجمع البيانات والمتابعة وربط واتساب بالنماذج أو صفحات الهبوط حسب حالة العميل. الحل الرسمي أفضل من ناحية الاستقرار والامتثال، ولا نعد بضمان عدم الحظر في الحلول غير الرسمية.",
-      en: "We design a clear flow for replies, data collection, follow-up, and WhatsApp integration with forms or landing pages. Official workflows are better for stability and compliance, and we do not promise ban-proof non-official workflows.",
+      ar: "عميل يسأل عن السعر بالليل، تاني يطلب حجز، وثالث كان مهتم واختفى لأن محدش رجع له. مشكلتك مش نقص رد تلقائي؛ المشكلة إن مفيش حالة ومسؤول وخطوة تالية لكل محادثة. نحدد أسئلة التأهيل ورسائل الخدمة ومسار تحويل الطلب للموظف ثم ربطًا مناسبًا بالـCRM أو النظام الحالي، مع مراعاة موافقات العميل وسياسات واتساب الرسمية وتوثيق الرسائل التي فشلت.",
+      en: "One customer asks for pricing at night, another wants an appointment, and a third disappears because nobody followed up. An automatic greeting is not the missing system: each inquiry needs a stage, owner and next action. We scope qualification questions, approved replies, human handoff and CRM integration, with consent-aware messaging and visible failed-delivery handling.",
     },
     suitedFor: {
       ar: ["فرق مبيعات صغيرة", "متاجر", "خدمات تعتمد على العملاء المحتملين", "حجوزات واستفسارات", "حملات إعلانية"],
