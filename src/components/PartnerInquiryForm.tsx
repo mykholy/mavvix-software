@@ -99,7 +99,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
       "Brief: " + lead.brief,
       "",
       "Source: Mavvix Agency Partners",
-    ].join("\\n");
+    ].join("\n");
     const href = channel === "email"
       ? "mailto:" + siteConfig.email + "?subject=" + encodeURIComponent(t.subject) + "&body=" + encodeURIComponent(body)
       : createWhatsAppHref(body);
