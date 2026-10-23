@@ -13,7 +13,8 @@
     "prebuild": "node scripts/install-mavvix-images.mjs",
     "assets:check": "node scripts/install-mavvix-images.mjs --check",
     "content:check": "node scripts/content-theme-check.mjs",
-    "editorial:check": "node scripts/editorial-integrity.mjs"
+    "editorial:check": "node scripts/editorial-integrity.mjs",
+    "browser:check": "node scripts/browser-theme-audit.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
