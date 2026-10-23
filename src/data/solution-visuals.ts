@@ -2,7 +2,7 @@
  * Stock photos illustrate business sectors only; none shows a Mavvix client project.
  * Source URLs link to the original Unsplash image with photographer/license details.
  */
-export type SolutionVisual = { src: string; source: string; credit: string; alt: { ar: string; en: string } };
+export type SolutionVisual = { src: string; source?: string; credit?: string; fit?: "cover" | "contain"; alt: { ar: string; en: string } };
 const img=(id: string)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
 export const solutionVisuals: Record<string,SolutionVisual> = {
  "maintenance-workshop-management": {
@@ -36,10 +36,9 @@ export const solutionVisuals: Record<string,SolutionVisual> = {
    alt:{ar:"ممر مستودع للبضائع وعمليات التوزيع",en:"Warehouse storage aisles and inventory racks"}
  },
  "ecommerce-order-operations": {
-   src:img("photo-1749244768351-2726dc23d26c"),
-   source:"https://unsplash.com/photos/a-warehouse-is-filled-with-shelves-and-boxes-M7G_m5XJ-go",
-   credit:"Russ Murray",
-   alt:{ar:"مستودع تنفيذ الطلبات للمتاجر الإلكترونية",en:"E-commerce fulfillment and warehouse imagery"}
+   src:"/images/mavvix/06-ecommerce/ecommerce-hero-storefront-cart-checkout.webp",
+   fit:"contain",
+   alt:{ar:"تصور لرحلة متجر إلكتروني من تصفح المنتجات والسلة إلى تأكيد الطلب",en:"Illustrative e-commerce storefront, checkout and order journey"}
  },
  "laravel-agency-backend": {
    src:img("photo-1770425616829-61d6912705ad"),
