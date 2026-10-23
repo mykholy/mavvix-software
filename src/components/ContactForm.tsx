@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { getDictionary } from "@/data/dictionary";
 import { contactLeadSchema, ContactLeadInput } from "@/lib/validation";
 import { createWhatsAppHref } from "@/lib/whatsapp";
@@ -53,9 +53,16 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
   const whatsappHref = createWhatsAppHref(message);
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
-  // Only activate background lead submissions after verifying that the
-  // production webhook is configured and durably receives real enquiries.
-  const leadApiEnabled = process.env.NEXT_PUBLIC_LEADS_API_ENABLED === "true";
+  const [leadApiEnabled, setLeadApiEnabled] = useState(false);
+  // Read actual server configuration; do not rely on a stale public build flag.
+  useEffect(() => {
+    let active = true;
+    fetch("/api/leads", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : { enabled: false })
+      .then((result: { enabled?: boolean }) => { if (active) setLeadApiEnabled(result.enabled === true); })
+      .catch(() => { if (active) setLeadApiEnabled(false); });
+    return () => { active = false; };
+  }, []);
   const prefersWhatsApp = isWhatsAppPreference(lead.preferredContact);
   const prefersEmail = isEmailPreference(lead.preferredContact);
   // Once durable delivery is configured, all preferences use the same lead intake.
