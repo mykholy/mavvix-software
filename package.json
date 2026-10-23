@@ -12,7 +12,8 @@
     "analytics:check": "node scripts/analytics-check.mjs",
     "prebuild": "node scripts/install-mavvix-images.mjs",
     "assets:check": "node scripts/install-mavvix-images.mjs --check",
-    "content:check": "node scripts/content-theme-check.mjs"
+    "content:check": "node scripts/content-theme-check.mjs",
+    "editorial:check": "node scripts/editorial-integrity.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
