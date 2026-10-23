@@ -48,7 +48,9 @@ try{
  await check("/ar/insights/offline-vs-cloud-business-software",['BlogPosting','hreflang','/ar/solutions/field-service-work-orders']);
  await check("/en/solutions/maintenance-workshop-management",['BreadcrumbList','service','/en/contact']);
  await check("/sitemap.xml",["/ar/insights/offline-vs-cloud-business-software","/en/solutions/maintenance-workshop-management","/ar/offers","/en/offers","/ar/demos/lead-flow","/en/demos/lead-flow"]);
- await check("/robots.txt",["sitemap.xml","feed.xml"]);
+ await check("/robots.txt",["sitemap.xml"]);
+ const robotsBody = await fetch(base+"/robots.txt").then(r=>r.text());
+ if (/^Sitemap:.*\/feed\.xml\s*$/mi.test(robotsBody)) throw new Error("RSS feed must not be declared as XML sitemap");
  await check("/feed.xml",["<rss","ecommerce-order-confirmation-reduce-returns","clinic-appointment-no-show-whatsapp-reminders","repair-center-ticket-tracking-whatsapp-customer-updates","pos-inventory-small-retail-business-guide","company-website-no-leads-landing-page-fix"]);
  await check("/ar/insights/ecommerce-order-confirmation-reduce-returns",["BlogPosting","/ar/services/ecommerce-stores"]);
  await check("/en/insights/company-website-no-leads-landing-page-fix",["BlogPosting","/en/services/business-websites"]);
