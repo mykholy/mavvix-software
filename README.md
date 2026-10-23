@@ -7,7 +7,9 @@ Bilingual Next.js company website for Arabic and English: services, sector-speci
 **Runtime: Node.js 22**, npm.
 
 ```bash
-npm ci --no-audit --no-fund
+npm install --no-audit --no-fund
+npm run versions:check
+npm run security:check
 npm run lint
 npx tsc --noEmit
 npm run content:check
@@ -20,6 +22,8 @@ npm run assets:check
 node scripts/smoke.mjs
 node scripts/site-integrity.mjs
 ```
+
+**Security release Oct 24, 2026:** Next.js 15.5.28 and Sharp 0.35.5 are pinned; `npm run build` refuses to publish older installed versions. Regenerate and commit `package-lock.json` from a network-enabled checkout before using `npm ci`; see [security update](docs/SECURITY-UPDATE-2026-10-24.md). Hostinger currently runs `npm install`, which resolves the patched versions during its build.
 
 Always use `npm run build` (not bare `next build`). Its prebuild hook restores 23 SHA-256-verified WebP images from committed archive chunks and writes the non-secret public `/release.json` revision marker.
 
