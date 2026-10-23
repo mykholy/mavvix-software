@@ -16,7 +16,7 @@ export function MetricsSection({ locale }: MetricsSectionProps) {
         <SectionHeader title={dict.home.metricsTitle} text={dict.home.metricsText} align="center" />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {successMetrics.map((metric) => (
-            <div key={metric.en} className="rounded-xl border border-white/10 bg-white/[0.045] p-4 text-center text-sm font-bold text-slate-200">
+            <div key={metric.en} className="brand-card p-4 text-center text-sm font-bold text-[var(--foreground)]">
               {metric[locale]}
             </div>
           ))}
