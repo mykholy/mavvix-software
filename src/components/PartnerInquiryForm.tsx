@@ -142,7 +142,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
       </button>
     </div>
     <p className="mt-5 text-xs leading-6 text-slate-400">{t.note}</p>
-    <p className="mt-2 text-xs leading-6 text-slate-500">{t.privacy}</p>
+    <p className="mt-2 text-xs leading-6 text-slate-400">{t.privacy}</p>
   </form>;
 }
 
