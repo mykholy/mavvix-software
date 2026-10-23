@@ -34,7 +34,8 @@ async function work() {
  const context=await browser.newContext({ignoreHTTPSErrors:false,reducedMotion:"reduce",deviceScaleFactor:1});
  while(next<jobs.length){
   const job=jobs[next++];
-  const page=await context.newPage({viewport:job.view});
+  const page=await context.newPage();
+  await page.setViewportSize({width:job.view.width,height:job.view.height});
   try {
    await page.addInitScript(value=>{
     localStorage.setItem("mavvix-theme",value);
