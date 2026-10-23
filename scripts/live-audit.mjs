@@ -1,9 +1,8 @@
 /**
  * Live-only site audit. Read-only by default:
  *   node scripts/live-audit.mjs
- * Optional deliberately marked QA lead:
- *   node scripts/live-audit.mjs --lead-probe
- *
+ * Non-lead website checks only: no POST requests or contact-form tests.
+ * Expected release: EXPECTED_COMMIT=<full-main-sha> node scripts/live-audit.mjs
  * No GitHub credentials, site passwords or private data are required.
  */
 const origin = process.env.LIVE_SITE_ORIGIN || "https://mavvix.com";
@@ -28,6 +27,7 @@ async function main(){
     const r=await request(origin+"/robots.txt");
     const data=await r.text();
     if(r.status!==200||!data.includes("sitemap.xml")) throw new Error("status="+r.status+" missing sitemap");
+    if(/^Sitemap:.*\/feed\.xml\s*$/mi.test(data))throw new Error("RSS feed incorrectly declared as XML sitemap");
     return "HTTP "+r.status;
   });
   await check("sitemap.xml valid URL inventory",async()=>{
@@ -68,13 +68,17 @@ async function main(){
       return type;
     });
   }
-  await check("production release fingerprint",async()=>{
-    const r=await request(origin+"/api/version");
-    if(r.status!==200)throw new Error("release endpoint HTTP "+r.status);
+  await check("production Git revision marker",async()=>{
+    const r=await request(origin+"/release.json?verify="+Date.now(),{cache:"no-store",headers:{"Accept":"application/json"}});
+    if(r.status!==200)throw new Error("release.json HTTP "+r.status+" — check Hostinger build/deployment");
     const v=await r.json();
-    if(!String(v.release??"").includes("seo-editorial-visuals-2026-10-23"))
-      throw new Error("Live deployment is not the merged October 23 content release: "+JSON.stringify(v));
-    return v.release+" / "+(v.commit??"commit not exposed");
+    if(!/^[a-f0-9]{40}$/i.test(v.commit??""))
+      throw new Error("No verifiable Git commit in release marker: "+JSON.stringify(v)+"; check Hostinger Git checkout/RELEASE_SHA");
+    const expected=process.env.EXPECTED_COMMIT?.trim()?.toLowerCase();
+    if(expected&&!/^[a-f0-9]{40}$/.test(expected))throw new Error("EXPECTED_COMMIT must be a full 40-character SHA");
+    if(expected&&expected!==v.commit.toLowerCase())throw new Error("Old revision: live "+v.commit+" but expected "+expected);
+    if(!v.builtAt||Number.isNaN(Date.parse(v.builtAt)))throw new Error("Invalid build timestamp");
+    return v.commit+" / "+v.builtAt;
   });
   await check("new editorial pages in XML sitemap",async()=>{
     for(const slug of [
@@ -89,6 +93,33 @@ async function main(){
     }
     return "10 localized new articles indexed in sitemap";
   });
+  for(const locale of ["ar","en"]){
+    await check("recent layout and navigation "+locale,async()=>{
+      const r=await request(origin+"/"+locale);
+      if(r.status!==200)throw new Error("HTTP "+r.status);
+      const html=await r.text();
+      if(!html.includes('href="#main-content"'))throw new Error("keyboard skip link missing — old Hostinger build?");
+      for(const path of ["about","process","faq","privacy-policy","terms","refund-policy"])
+        if(!html.includes('href="/'+locale+'/'+path+'"'))throw new Error("Footer link missing "+path);
+      return "skip link and six secondary footer destinations";
+    });
+    await check("article sharing "+locale,async()=>{
+      const r=await request(origin+"/"+locale+"/insights/ecommerce-order-confirmation-reduce-returns");
+      if(r.status!==200)throw new Error("HTTP "+r.status);
+      const html=await r.text();
+      if(!(html.includes(locale==="ar"?"شارك الدليل":"Share this guide")))
+        throw new Error("Article share UI absent — old build?");
+      return "article share controls found";
+    });
+    await check("ecommerce sector artwork "+locale,async()=>{
+      const r=await request(origin+"/"+locale+"/solutions/ecommerce-order-operations");
+      if(r.status!==200)throw new Error("HTTP "+r.status);
+      const html=await r.text();
+      if(!html.includes("ecommerce-hero-storefront-cart-checkout.webp"))
+        throw new Error("Approved dedicated WebP artwork absent — old build?");
+      return "dedicated ecommerce artwork found";
+    });
+  }
   await check("bilingual RSS feed",async()=>{
     const r=await request(origin+"/feed.xml");
     const xml=await r.text();
@@ -124,37 +155,6 @@ async function main(){
       if(!String(r.headers.get("content-type")).startsWith("image/webp"))
         throw new Error("Incorrect image media type: "+r.headers.get("content-type"));
       return "HTTP 200 / image/webp";
-    });
-  }
-  await check("contact API invalid data rejected",async()=>{
-    const r=await request(origin+"/api/leads",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({})});
-    if(r.status!==400)throw new Error("HTTP "+r.status+" expected 400");
-    return "HTTP 400";
-  });
-  if(process.argv.includes("--lead-probe")){
-    await check("contact API explicitly labelled QA lead",async()=>{
-      const r=await request(origin+"/api/leads",{
-        method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({
-          locale:"en",
-          name:"MAVVIX SITE QA TEST",
-          phone:"+201000000000",
-          email:"no-reply@example.invalid",
-          businessType:"Website QA: disregard",
-          requestedService:"QA TEST: not a sales inquiry",
-          currentLink:origin,
-          budget:"QA only",
-          contentReady:"QA only",
-          startTime:"QA only",
-          description:"TEST ONLY: automated site delivery check; please ignore. No customer or purchase request.",
-          preferredContact:"Email",
-        }),
-      });
-      const data=await r.text();
-      // This reports what the public API acknowledges, NOT whether staff have
-      // seen the lead in the CRM or received a notification.
-      if(r.status!==200)throw new Error("HTTP "+r.status+" body="+data.slice(0,200));
-      return "HTTP 200 webhook acknowledgement (inbox delivery not verified)";
     });
   }
   for(const w of warnings)console.warn("WARN "+w);
