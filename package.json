@@ -10,20 +10,23 @@
     "brand:check": "node scripts/brand-check.mjs",
     "seo:check": "node scripts/seo-content-check.mjs",
     "analytics:check": "node scripts/analytics-check.mjs",
-    "prebuild": "node scripts/install-mavvix-images.mjs && node scripts/emit-release.mjs",
+    "prebuild": "node scripts/check-security-versions.mjs && node scripts/install-mavvix-images.mjs && node scripts/emit-release.mjs",
     "assets:check": "node scripts/install-mavvix-images.mjs --check",
     "content:check": "node scripts/content-theme-check.mjs",
     "editorial:check": "node scripts/editorial-integrity.mjs",
     "browser:check": "node scripts/browser-theme-audit.mjs",
     "verify:production": "node scripts/verify-production.mjs",
-    "audit:live": "node scripts/live-audit.mjs"
+    "audit:live": "node scripts/live-audit.mjs",
+    "security:check": "npm audit --audit-level=moderate",
+    "versions:check": "node scripts/check-security-versions.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
-    "next": "^15.5.19",
+    "next": "15.5.28",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -31,8 +34,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.19",
+    "eslint-config-next": "15.5.28",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.31",
+    "nanoid": "3.3.20",
+    "source-map-js": "1.2.2"
   }
 }
