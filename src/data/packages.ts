@@ -357,7 +357,7 @@ export const packageGroups: PackageGroup[] = [
       { label: { ar: "الصفحات / الخصائص", en: "Pages / features" }, values: { "landing-page": { ar: "صفحة واحدة", en: "One page" }, "business-website": { ar: "5-8 صفحات", en: "5-8 pages" }, "custom-system": { ar: "حسب التحليل", en: "Based on analysis" } } },
       { label: { ar: "النماذج وواتساب", en: "Forms and WhatsApp" }, values: { "landing-page": { ar: "شامل", en: "Included" }, "business-website": { ar: "شامل", en: "Included" }, "custom-system": { ar: "حسب الحاجة", en: "As needed" } } },
       { label: { ar: "لوحة التحكم", en: "Admin / dashboard" }, values: { "landing-page": { ar: "غير شامل", en: "Not included" }, "business-website": { ar: "بسيطة عند الحاجة", en: "Simple if needed" }, "custom-system": { ar: "شامل حسب النطاق", en: "Included by scope" } } },
-      { label: { ar: "المدة", en: "Timeline" }, values: { "landing-page": { ar: "3–5 أيام عمل", en: "3–5 business days" }, "business-website": { ar: "2-4 أسابيع", en: "2-4 weeks" }, "custom-system": { ar: "حسب النطاق", en: "Based on scope" } } },
+      { label: { ar: "المدة", en: "Timeline" }, values: { "landing-page": { ar: "2–4 أيام عمل", en: "2–4 business days" }, "business-website": { ar: "2-4 أسابيع", en: "2-4 weeks" }, "custom-system": { ar: "حسب النطاق", en: "Based on scope" } } },
     ],
   },
 ];
