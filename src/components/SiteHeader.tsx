@@ -16,7 +16,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const dict = getDictionary(locale);
   const otherLocale: Locale = locale === "ar" ? "en" : "ar";
-  const navigation = navItems.filter(item=>["/","/services","/solutions","/portfolio","/offers","/insights"].includes(item.href));
+  const navigation = navItems.filter(item=>["/","/services","/solutions","/portfolio","/offers","/insights","/partners"].includes(item.href));
 
   return (
     <header className="brand-header sticky top-0 z-50 border-b backdrop-blur-xl">
