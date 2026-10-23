@@ -1,6 +1,8 @@
 name: Website checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -25,7 +27,7 @@ jobs:
           node-version: "22"
           cache: "npm"
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint
       - name: Type check
@@ -36,8 +38,14 @@ jobs:
         run: npm run analytics:check
       - name: Validate service and article coverage
         run: npm run seo:check
+      - name: Verify editorial integrity
+        run: npm run editorial:check
+      - name: Verify brand assets
+        run: npm run brand:check
       - name: Build
         run: npm run build
+      - name: Verify bundled WebP archive
+        run: npm run assets:check
       - name: Smoke-test localized routes, SEO output, and lead handling
         run: node scripts/smoke.mjs
       - name: Verify every sitemap route and internal link
