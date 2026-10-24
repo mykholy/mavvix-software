@@ -119,7 +119,8 @@ export function AdminDashboard() {
       <Card title="متوسط مدة الجلسة" value={gaReady ? duration(ga?.summary.avgSessionSeconds) : "—"} hint="متوسط الجلسة حسب تعريف GA4" icon={Clock3} accent="amber"/>
     </div>
     <div className="grid gap-4 sm:grid-cols-3">
-      <Card title="مشاهدات الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="المشاهدات المسجلة في GA4" icon={Eye} accent="violet"/>\n      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.statuses.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
+      <Card title="مشاهدات الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="المشاهدات المسجلة في GA4" icon={Eye} accent="violet"/>
+      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.statuses.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
       <Card title="عملاء مؤهلون أو تم الاتفاق" value={leadReady ? fmt(qualified) : "—"} hint="حالة الطلبات خلال الفترة" icon={CheckCircle2} accent="teal"/>
       <Card title="معدل التفاعل (GA4)" value={gaReady ? (ga!.summary.engagementRate * 100).toFixed(1) + "%" : "—"} hint="نسبة الجلسات المتفاعلة إلى الجلسات" icon={BarChart3} accent="blue"/>
     </div>
