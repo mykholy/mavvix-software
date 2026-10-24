@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Activity, ArrowLeft, ArrowUpLeft, BarChart3, CalendarDays, CheckCircle2, Clock3,
-  Download, Eye, Globe2, Inbox, Layers3, MousePointerClick, RefreshCw, Smartphone, Users
+  Activity, ArrowLeft, ArrowUpLeft, BarChart3, CheckCircle2, Clock3,
+  Eye, Globe2, Inbox, MousePointerClick, RefreshCw, Users
 } from "lucide-react";
 
 type Entry = { name: string; count: number };
 type Summary = { activeUsers: number; newUsers: number; sessions: number; views: number; engagementRate: number; avgSessionSeconds: number };
 type Ga = { periodDays: number; summary: Summary; daily: { date: string; users: number; sessions: number; views: number }[];
   pages: { path: string; views: number; users: number; engagementSecondsPerView: number }[];
-  channels: Entry[]; devices: Entry[]; countries: Entry[]; events: Entry[]; sampled: boolean; fetchedAt: string };
+  channels: Entry[]; devices: Entry[]; countries: Entry[]; events: Entry[]; sampled: boolean; realtimeUsers: number | null; fetchedAt: string };
 type Lead = { id: string; name: string; service: string; created_at: string; status: string; lead_type: string };
 type Leads = { count: number; totalLoaded: number; incomplete: boolean; statuses: Record<string, number>;
   daily: { date: string; count: number }[]; sources: Entry[]; services: Entry[]; recent: Lead[] };
@@ -115,11 +115,11 @@ export function AdminDashboard() {
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <Card title="طلبات العملاء" value={leadReady ? fmt(leads?.count) : "—"} hint="طلبات جديدة خلال الفترة المختارة" icon={Inbox}/>
       <Card title="زوار نشطون (GA4)" value={gaReady ? fmt(ga?.summary.activeUsers) : "—"} hint="مستخدمون نشطون وافقوا على القياس" icon={Users} accent="teal"/>
-      <Card title="مرات مشاهدة الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="مشاهدات الصفحات المسجلة في GA4" icon={Eye} accent="violet"/>
+      <Card title="نشطون الآن (30 دقيقة)" value={gaReady && ga?.realtimeUsers != null ? fmt(ga.realtimeUsers) : "—"} hint="GA4 Realtime · آخر 30 دقيقة" icon={Activity} accent="violet"/>
       <Card title="متوسط مدة الجلسة" value={gaReady ? duration(ga?.summary.avgSessionSeconds) : "—"} hint="متوسط الجلسة حسب تعريف GA4" icon={Clock3} accent="amber"/>
     </div>
     <div className="grid gap-4 sm:grid-cols-3">
-      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.statuses.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
+      <Card title="مشاهدات الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="المشاهدات المسجلة في GA4" icon={Eye} accent="violet"/>\n      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.statuses.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
       <Card title="عملاء مؤهلون أو تم الاتفاق" value={leadReady ? fmt(qualified) : "—"} hint="حالة الطلبات خلال الفترة" icon={CheckCircle2} accent="teal"/>
       <Card title="معدل التفاعل (GA4)" value={gaReady ? (ga!.summary.engagementRate * 100).toFixed(1) + "%" : "—"} hint="نسبة الجلسات المتفاعلة إلى الجلسات" icon={BarChart3} accent="blue"/>
     </div>
