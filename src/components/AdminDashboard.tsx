@@ -86,7 +86,7 @@ export function AdminDashboard() {
       if (response.status === 401) { window.location.assign("/admin/login"); return; }
       if (!response.ok) throw new Error("تعذر تحميل التقرير. جرّب تحديث الصفحة.");
       setReport(await response.json());
-    } catch (e) { setError(e instanceof Error ? e.message : "حدث خطأ أثناء التحميل"); }
+    } catch (e) { setReport(null); setError(e instanceof Error ? e.message : "حدث خطأ أثناء التحميل"); }
     finally { setLoading(false); }
   }, [days]);
   useEffect(() => { void reload(); }, [reload]);
@@ -104,7 +104,7 @@ export function AdminDashboard() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1" aria-label="الفترة الزمنية">
-          {([7,30,90] as const).map((n)=><button key={n} onClick={()=>setDays(n)} aria-pressed={days===n} className={"rounded-lg px-3 py-2 text-xs font-bold transition " + (days===n?"bg-[#156cf2] text-white shadow":"text-slate-600 hover:bg-slate-100")}>{n} يوم</button>)}
+          {([7,30,90] as const).map((n)=><button key={n} onClick={()=>{setReport(null);setDays(n);}} aria-pressed={days===n} className={"rounded-lg px-3 py-2 text-xs font-bold transition " + (days===n?"bg-[#156cf2] text-white shadow":"text-slate-600 hover:bg-slate-100")}>{n} يوم</button>)}
         </div>
         <button title="تحديث الإحصائيات" onClick={()=>void reload()} disabled={loading} className="rounded-xl border border-slate-200 bg-white p-2.5 text-[#1b5ab3] disabled:opacity-50"><RefreshCw size={17} className={loading ? "animate-spin" : ""}/><span className="sr-only">تحديث</span></button>
       </div>
