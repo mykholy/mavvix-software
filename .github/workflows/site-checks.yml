@@ -30,6 +30,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Lead storage and authentication tests
         run: npm run leads:test && npm run leads:test:http
+      - name: GA4 reporting adapter tests
+        run: node --test tests/ga4.test.mjs
       - name: Lint
         run: npm run lint
       - name: Type check
