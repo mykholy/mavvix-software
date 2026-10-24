@@ -143,13 +143,13 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={dict.contact.name}>
-          <input className="form-field" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
+          <input className="form-field" name="name" autoComplete="name" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
         </Field>
         <Field label={dict.contact.phone}>
-          <input className="form-field" required value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
+          <input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
         </Field>
         <Field label={dict.contact.email}>
-          <input className="form-field" type="email" value={lead.email} onChange={(event) => updateLead(setLead, "email", event.target.value)} />
+          <input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" value={lead.email} onChange={(event) => updateLead(setLead, "email", event.target.value)} />
         </Field>
         <Field label={dict.contact.businessType}>
           <input className="form-field" required value={lead.businessType} onChange={(event) => updateLead(setLead, "businessType", event.target.value)} />

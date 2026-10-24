@@ -14,7 +14,7 @@ export function Footer({locale}:{locale:Locale}) {
  return <footer className="brand-dark border-t border-white/10 bg-[#061221]">
   <div className="mx-auto grid max-w-7xl gap-9 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:px-8">
    <div>
-    <Link href={localizePath(locale,"/")} className="flex items-center gap-3">
+    <Link href={localizePath(locale,"/")} aria-label={locale === "ar" ? "مافكس للبرمجيات - الرئيسية" : "Mavvix Software - Home"} className="flex items-center gap-3">
       <Image src="/brand/logo-dark.png" alt="" width={260} height={64} className="h-auto w-[210px] sm:w-[235px]"/>
     </Link>
     <p className="mt-5 max-w-xs text-sm leading-8 text-slate-300">{dict.footer.summary}</p>
