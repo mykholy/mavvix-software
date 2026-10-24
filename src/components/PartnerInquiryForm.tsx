@@ -1,4 +1,5 @@
 "use client";
+import { rememberLeadAttribution } from "@/lib/lead-attribution";
 
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
@@ -69,13 +70,17 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
   const [fallbackHref, setFallbackHref] = useState("");
   const [requestId, setRequestId] = useState("");
   const requestIdRef = useRef("");
+  const previousPayloadRef = useRef("");
+  const [checking, setChecking] = useState(true);
+  const [fax, setFax] = useState("");
 
   useEffect(() => {
     let active = true;
     fetch("/api/leads", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : { enabled: false })
       .then((result: { enabled?: boolean }) => { if (active) setLeadApiEnabled(result.enabled === true); })
-      .catch(() => { if (active) setLeadApiEnabled(false); });
+      .catch(() => { if (active) setLeadApiEnabled(false); })
+      .finally(() => { if (active) setChecking(false); });
     return () => { active = false; };
   }, []);
 
@@ -85,7 +90,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
 
   async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending || sent) return;
+    if (checking || sending || sent) return;
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const channel = submitter?.value === "email" ? "email" : "whatsapp";
     const body = [
@@ -104,16 +109,9 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     const href = channel === "email"
       ? "mailto:" + siteConfig.email + "?subject=" + encodeURIComponent(t.subject) + "&body=" + encodeURIComponent(body)
       : createWhatsAppHref(body);
-    const query = new URLSearchParams(window.location.search);
     const payload = partnerLeadSchema.safeParse({
       ...lead, locale, preferredChannel: channel,
-      attribution: {
-        landingPage: (window.location.pathname + window.location.search).slice(0, 200),
-        referrer: document.referrer.slice(0, 500),
-        utmSource: query.get("utm_source")?.slice(0, 120) ?? undefined,
-        utmMedium: query.get("utm_medium")?.slice(0, 120) ?? undefined,
-        utmCampaign: query.get("utm_campaign")?.slice(0, 120) ?? undefined,
-      },
+      attribution: rememberLeadAttribution(),
     });
     setError("");
     setFallbackHref(href);
@@ -129,14 +127,17 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     }
     setSending(true);
     try {
-      if (!requestIdRef.current) requestIdRef.current = crypto.randomUUID();
+      const serialized = JSON.stringify(payload.data);
+      if (!requestIdRef.current || previousPayloadRef.current !== serialized) { requestIdRef.current = crypto.randomUUID(); previousPayloadRef.current = serialized; }
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": requestIdRef.current },
-        body: JSON.stringify(payload.data),
+        body: JSON.stringify({ ...payload.data, fax }),
+        signal: AbortSignal.timeout(15000),
       });
       if (!response.ok) throw new Error("Agency lead intake unavailable");
-      const result: { requestId?: string } = await response.json();
+      const result: { ok?: boolean; requestId?: string } = await response.json();
+      if (!result.ok || !result.requestId) throw new Error("Missing storage receipt");
       setRequestId(result.requestId ?? "");
       setSent(true);
       trackEvent("lead_submit_success", { locale, source: "partners_page" });
@@ -151,6 +152,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
   }
 
   return <form onSubmit={send} className="rounded-2xl border border-white/15 bg-[#111c2c] p-5 shadow-[0_24px_65px_rgba(0,0,0,0.25)] sm:p-8">
+    <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
     <h3 className="text-2xl font-black text-white">{t.title}</h3>
     <p className="mt-3 text-sm leading-7 text-slate-300">{leadApiEnabled ? (locale === "ar" ? "أرسل بيانات وكالتك مباشرة إلى فريقنا، وحدد وسيلة التواصل المفضلة." : "Send your agency enquiry directly to our team and choose how you prefer to be contacted.") : t.subtitle}</p>
     <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -198,10 +200,10 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
       {fallbackHref ? <a href={fallbackHref} className="ms-2 font-bold underline underline-offset-4">{locale === "ar" ? "افتح وسيلة التواصل" : "Open messaging app"}</a> : null}
     </div> : null}
     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-      <button type="submit" value="whatsapp" disabled={sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-200">
+      <button type="submit" value="whatsapp" disabled={checking || sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-200">
         <MessageCircle className="size-4" aria-hidden="true"/>{leadApiEnabled ? (locale === "ar" ? "إرسال الطلب · تواصل واتساب" : "Submit · WhatsApp follow-up") : t.whatsapp}<ArrowUpRight className="size-4" aria-hidden="true"/>
       </button>
-      <button type="submit" value="email" disabled={sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+      <button type="submit" value="email" disabled={checking || sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">
         <Mail className="size-4" aria-hidden="true"/>{leadApiEnabled ? (locale === "ar" ? "إرسال الطلب · تواصل بريد" : "Submit · Email follow-up") : t.email}
       </button>
     </div>

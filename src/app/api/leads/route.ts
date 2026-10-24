@@ -1,79 +1,33 @@
-import { NextResponse } from "next/server";
 import { contactLeadSchema, partnerLeadSchema } from "@/lib/validation";
-
+import { actorHash, adminConfigured, getStore, newRecord, storageConfigured, StoreError } from "@/lib/leads/store.mjs";
+import { json, payloadHash, readJson, sameOrigin } from "@/lib/leads/http.mjs";
 export const dynamic = "force-dynamic";
-
-// Configuration is checked at request time so updating a delivery destination
-// does not require rebuilding client-side assets.
-function getDestination(): URL | null {
-  const configured = process.env.LEADS_WEBHOOK_URL?.trim();
-  if (!configured) return null;
-  try {
-    const destination = new URL(configured);
-    if (destination.protocol !== "https:" && !(process.env.NODE_ENV !== "production" && destination.hostname === "localhost")) return null;
-    return destination;
-  } catch {
-    return null;
-  }
-}
-
+export const runtime = "nodejs";
+function configured() { return process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured(); }
 export async function GET() {
-  return NextResponse.json({ enabled: Boolean(getDestination()) }, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  if (!configured()) return json({ enabled: false });
+  try { return json({ enabled: await (await getStore()).health() }); }
+  catch { return json({ enabled: false }); }
 }
-
 export async function POST(request: Request) {
-  // A bound on request size limits accidental oversized payloads and basic abuse.
-  if (Number(request.headers.get("content-length") || 0) > 16_384) {
-    return NextResponse.json({ ok: false, error: "Request too large" }, { status: 413 });
-  }
-  const destination = getDestination();
-  if (!destination) {
-    return NextResponse.json({ ok: false, error: "Lead collection is not configured" }, { status: 503 });
-  }
-  let body: unknown;
+  if (!sameOrigin(request)) return json({ ok: false, error: "Invalid origin" }, 403);
+  if (!configured()) return json({ ok: false, error: "Lead collection is unavailable" }, 503);
   try {
-    const raw = await request.text();
-    if (raw.length > 16_384) return NextResponse.json({ ok: false, error: "Request too large" }, { status: 413 });
-    body = JSON.parse(raw);
-  } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
-  }
-  const contact = contactLeadSchema.safeParse(body);
-  const partner = contact.success ? null : partnerLeadSchema.safeParse(body);
-  if (!contact.success && !partner?.success) {
-    return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
-  }
-  // Explicit discriminant makes the two payload contracts type-safe.
-  const payload = contact.success
-    ? { leadType: "contact", lead: contact.data }
-    : partner?.success
-      ? { leadType: "partner", lead: partner.data }
-      : null;
-  if (!payload) return NextResponse.json({ ok: false, error: "Invalid lead details" }, { status: 400 });
-  // Reuse a client's UUID for safe retry deduplication at the receiver.
-  const requestedId = request.headers.get("idempotency-key") ?? "";
-  const requestId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestedId)
-    ? requestedId.toLowerCase()
-    : crypto.randomUUID();
-  const token = process.env.LEADS_WEBHOOK_TOKEN?.trim();
-  try {
-    const response = await fetch(destination, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Mavvix-Request-Id": requestId,
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify({ source: "mavvix-website", leadType: payload.leadType, requestId, submittedAt: new Date().toISOString(), lead: payload.lead }),
-      signal: AbortSignal.timeout(9000),
-      cache: "no-store",
-    });
-    // Downstream must return 2xx only AFTER durable storage/acceptance.
-    if (!response.ok) return NextResponse.json({ ok: false, error: "Lead delivery failed" }, { status: 502 });
-    return NextResponse.json({ ok: true, requestId }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return NextResponse.json({ ok: false, error: "Lead delivery unavailable" }, { status: 502 });
+    const body = await readJson(request);
+    if (!body || typeof body !== "object" || Array.isArray(body) || (typeof body.fax === "string" && body.fax.length)) return json({ ok: false, error: "Invalid lead details" }, 400);
+    const contact = contactLeadSchema.safeParse(body);
+    const partner = contact.success ? null : partnerLeadSchema.safeParse(body);
+    const payload = contact.success ? { type: "contact", data: contact.data } : partner?.success ? { type: "partner", data: partner.data } : null;
+    if (!payload) return json({ ok: false, error: "Invalid lead details" }, 400);
+    const requestId = request.headers.get("idempotency-key") || "";
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) return json({ ok: false, error: "A valid request key is required" }, 400);
+    const record = newRecord(payload.type, payload.data, requestId.toLowerCase(), payloadHash(payload.type, payload.data));
+    const saved = await (await getStore()).put(record, actorHash(request.headers));
+    return json({ ok: true, requestId: saved.id }, saved.duplicate ? 200 : 201);
+  } catch (error) {
+    if (error instanceof StoreError && error.code === "conflict") return json({ ok: false, error: "Request key already used for different details" }, 409);
+    if (error instanceof StoreError && error.code === "rate_limit") return json({ ok: false, error: "Too many requests. Try later." }, 429, { "Retry-After": "900" });
+    if (error && typeof error === "object" && "status" in error && [400, 413, 415].includes(Number(error.status))) return json({ ok: false, error: "Invalid request" }, Number(error.status));
+    return json({ ok: false, error: "Could not confirm that your request was saved. Please retry or contact us directly." }, 503);
   }
 }

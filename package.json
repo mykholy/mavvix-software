@@ -18,7 +18,12 @@
     "verify:production": "node scripts/verify-production.mjs",
     "audit:live": "node scripts/live-audit.mjs",
     "security:check": "npm audit --audit-level=moderate",
-    "versions:check": "node scripts/check-security-versions.mjs"
+    "versions:check": "node scripts/check-security-versions.mjs",
+    "leads:test": "node --test tests/leads.test.mjs",
+    "leads:test:sql": "node tests/leads-sql.mjs",
+    "leads:test:http": "node tests/leads-http.mjs",
+    "leads:credentials": "node scripts/lead-credentials.mjs",
+    "leads:check": "node scripts/check-lead-storage.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
@@ -42,5 +47,8 @@
     "postcss": "8.5.31",
     "nanoid": "3.3.20",
     "source-map-js": "1.2.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }
