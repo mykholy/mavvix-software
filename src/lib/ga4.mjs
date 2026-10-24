@@ -12,7 +12,7 @@ const values = (row, type) => (row?.[type] || []).map((v) => v.value ?? "");
 export function ga4Configured() {
   return Boolean(/^\d+$/.test(process.env.GA4_PROPERTY_ID || "") &&
     /^[^\s@]+@[^\s@]+$/.test(process.env.GA4_CLIENT_EMAIL || "") &&
-    process.env.GA4_PRIVATE_KEY?.includes("PRIVATE KEY"));
+    (process.env.GA4_PRIVATE_KEY?.includes("PRIVATE KEY") || Boolean(process.env.GA4_PRIVATE_KEY_BASE64)));
 }
 
 async function accessToken() {
@@ -28,7 +28,9 @@ async function accessToken() {
     exp: now + 3600,
   });
   const assertion = header + "." + payload;
-  const key = (process.env.GA4_PRIVATE_KEY || "").replace(/\\n/g, "\n");
+  const key = process.env.GA4_PRIVATE_KEY_BASE64
+    ? Buffer.from(process.env.GA4_PRIVATE_KEY_BASE64, "base64").toString("utf8")
+    : (process.env.GA4_PRIVATE_KEY || "").replace(/\\n/g, "\n");
   const signature = createSign("RSA-SHA256").update(assertion).end().sign(key, "base64url");
   const body = new URLSearchParams({
     grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
