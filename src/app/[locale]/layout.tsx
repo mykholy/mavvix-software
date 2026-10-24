@@ -4,6 +4,7 @@ import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
+import { LeadAttribution } from "@/components/LeadAttribution";
 import { TrackingBridge } from "@/components/TrackingBridge";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { seoEntries } from "@/data/seo";
@@ -46,6 +47,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <a className="skip-to-content" href="#main-content">{locale === "ar" ? "انتقل إلى المحتوى الرئيسي" : "Skip to main content"}</a>
         <JsonLd id="mavvix-site-schema" data={getSiteSchema(locale)} />
         <TrackingBridge />
+        <LeadAttribution />
         <SiteAnalytics locale={locale} />
         <SiteHeader locale={locale} />
         <main id="main-content" tabIndex={-1}>{children}</main>

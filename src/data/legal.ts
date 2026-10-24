@@ -16,6 +16,13 @@ export const legalContent = {
         },
       },
       {
+        title: { ar: "حفظ الطلبات ومتابعتها", en: "Saving and following up enquiries" },
+        body: {
+          ar: "عندما يؤكد الموقع استلام طلبك ويعرض رقم الطلب، تُحفظ بيانات التواصل ووصف الطلب وتاريخه ومصدر الزيارة المتاح في قاعدة بيانات خاصة لمتابعة الاستفسار. يقتصر الوصول على المسؤولين المصرح لهم ومزودي الاستضافة وقاعدة البيانات اللازمين للتشغيل. يمكنك طلب تصحيح بياناتك أو حذفها بالتواصل مع info@mavvix.com. وقد تبقى سجلات لازمة لالتزام تعاقدي أو قانوني. إذا فتح النموذج تطبيق مراسلة بدل تأكيد الحفظ، فلن يصل الطلب إلا بعد إرساله داخل التطبيق.",
+          en: "When the website confirms receipt and shows a request reference, your contact details, enquiry description, submission time and available visit source are saved in a private database for follow-up. Access is limited to authorized staff and the hosting/database providers needed to operate this service. Contact info@mavvix.com to request correction or deletion; records needed for contractual or legal obligations may be retained. If the form opens a messaging app instead of confirming storage, the enquiry is delivered only after you send it in that app.",
+        },
+      },
+      {
         title: { ar: "مشاركة البيانات", en: "Data sharing" },
         body: {
           ar: "لا نبيع بيانات التواصل ولا نشاركها مع معلنين. قد نستخدم أدوات تشغيل داخلية لاستلام الطلبات ومتابعتها ضمن الغرض نفسه فقط.",

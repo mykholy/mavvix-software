@@ -1,4 +1,5 @@
 "use client";
+import { rememberLeadAttribution } from "@/lib/lead-attribution";
 
 import { ArrowUpRight } from "lucide-react";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -51,6 +52,10 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
   const requestIdRef = useRef("");
+  const previousPayloadRef = useRef("");
+  const [requestId, setRequestId] = useState("");
+  const [checking, setChecking] = useState(true);
+  const [fax, setFax] = useState("");
   const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
   const whatsappHref = createWhatsAppHref(message);
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
@@ -61,7 +66,8 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
     fetch("/api/leads", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : { enabled: false })
       .then((result: { enabled?: boolean }) => { if (active) setLeadApiEnabled(result.enabled === true); })
-      .catch(() => { if (active) setLeadApiEnabled(false); });
+      .catch(() => { if (active) setLeadApiEnabled(false); })
+      .finally(() => { if (active) setChecking(false); });
     return () => { active = false; };
   }, []);
   const prefersWhatsApp = isWhatsAppPreference(lead.preferredContact);
@@ -72,22 +78,13 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (state === "sending" || state === "success") return;
+    if (checking || state === "sending" || state === "success") return;
     setError("");
 
-    const query = new URLSearchParams(window.location.search);
     const payload: ContactLeadInput = {
       ...lead,
       locale,
-      attribution: {
-        landingPage: (window.location.pathname + window.location.search).slice(0, 200),
-        referrer: document.referrer.slice(0, 500),
-        utmSource: query.get("utm_source")?.slice(0, 120) ?? undefined,
-        utmMedium: query.get("utm_medium")?.slice(0, 120) ?? undefined,
-        utmCampaign: query.get("utm_campaign")?.slice(0, 120) ?? undefined,
-        utmContent: query.get("utm_content")?.slice(0, 120) ?? undefined,
-        utmTerm: query.get("utm_term")?.slice(0, 120) ?? undefined,
-      },
+      attribution: rememberLeadAttribution(),
     };
     const parsed = contactLeadSchema.safeParse(payload);
 
@@ -116,17 +113,22 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
     setState("sending");
 
     try {
-      if (!requestIdRef.current) requestIdRef.current = crypto.randomUUID();
+      const serialized = JSON.stringify(parsed.data);
+      if (!requestIdRef.current || previousPayloadRef.current !== serialized) { requestIdRef.current = crypto.randomUUID(); previousPayloadRef.current = serialized; }
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": requestIdRef.current },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, fax }),
+        signal: AbortSignal.timeout(15000),
       });
 
       if (!response.ok) {
         throw new Error("Lead submission failed");
       }
 
+      const receipt: { ok?: boolean; requestId?: string } = await response.json();
+      if (!receipt.ok || !receipt.requestId) throw new Error("Missing storage receipt");
+      setRequestId(receipt.requestId);
       trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
       setState("success");
       // Keep the submitted details available for an optional WhatsApp follow-up.
@@ -141,48 +143,26 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   return (
     <form onSubmit={handleSubmit} className="brand-card p-6 sm:p-8">
       <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
+      <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Field label={dict.contact.name}>
-          <input className="form-field" name="name" autoComplete="name" required value={lead.name} onChange={(event) => updateLead(setLead, "name", event.target.value)} />
-        </Field>
-        <Field label={dict.contact.phone}>
-          <input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={lead.phone} onChange={(event) => updateLead(setLead, "phone", event.target.value)} />
-        </Field>
-        <Field label={dict.contact.email}>
-          <input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" value={lead.email} onChange={(event) => updateLead(setLead, "email", event.target.value)} />
-        </Field>
-        <Field label={dict.contact.businessType}>
-          <input className="form-field" required value={lead.businessType} onChange={(event) => updateLead(setLead, "businessType", event.target.value)} />
-        </Field>
-        <Field label={dict.contact.requestedService}>
-          <Select value={lead.requestedService} options={dict.contact.options.service} onChange={(value) => updateLead(setLead, "requestedService", value)} />
-        </Field>
-        <Field label={dict.contact.budget}>
-          <Select value={lead.budget} options={dict.contact.options.budget} onChange={(value) => updateLead(setLead, "budget", value)} />
-        </Field>
-        <Field label={dict.contact.currentLink}>
-          <input className="form-field" value={lead.currentLink} onChange={(event) => updateLead(setLead, "currentLink", event.target.value)} />
-        </Field>
-        <Field label={dict.contact.contentReady}>
-          <Select value={lead.contentReady} options={dict.contact.options.content} onChange={(value) => updateLead(setLead, "contentReady", value)} />
-        </Field>
-        <Field label={dict.contact.startTime}>
-          <Select value={lead.startTime} options={dict.contact.options.start} onChange={(value) => updateLead(setLead, "startTime", value)} />
-        </Field>
-        <Field label={dict.contact.preferredContact}>
-          <Select value={lead.preferredContact} options={dict.contact.options.contact} onChange={(value) => updateLead(setLead, "preferredContact", value)} />
-        </Field>
-        <div className="md:col-span-2">
-          <Field label={dict.contact.description}>
-            <textarea
-              className="form-field min-h-32 resize-y"
-              required
-              value={lead.description}
-              onChange={(event) => updateLead(setLead, "description", event.target.value)}
-            />
-          </Field>
-        </div>
+        <Field label={dict.contact.name}><input className="form-field" name="name" autoComplete="name" required value={lead.name} onChange={e => updateLead(setLead, "name", e.target.value)} /></Field>
+        <Field label={dict.contact.phone}><input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={lead.phone} onChange={e => updateLead(setLead, "phone", e.target.value)} /></Field>
+        <Field label={dict.contact.requestedService}><Select value={lead.requestedService} options={dict.contact.options.service} onChange={value => updateLead(setLead, "requestedService", value)} /></Field>
+        <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
+        <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
       </div>
+      <details className="mt-5 rounded-xl border border-[var(--card-border)] p-4">
+        <summary className="cursor-pointer font-bold">{locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)"}</summary>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Field label={dict.contact.businessType}><input className="form-field" value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
+          <Field label={dict.contact.budget}><Select required={false} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
+          <Field label={dict.contact.currentLink}><input className="form-field" value={lead.currentLink} onChange={e => updateLead(setLead, "currentLink", e.target.value)} /></Field>
+          <Field label={dict.contact.contentReady}><Select required={false} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
+          <Field label={dict.contact.startTime}><Select required={false} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
+          <Field label={dict.contact.preferredContact}><Select required={false} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
+        </div>
+      </details>
+      <p className="mt-4 text-xs leading-6 text-[var(--ui-muted)]">{locale === "ar" ? "نستخدم بياناتك للرد على طلبك ومتابعته. لا تكتب كلمات مرور أو بيانات حساسة." : "We use your details to respond to and follow up on your enquiry. Do not include passwords or sensitive information."}</p>
 
       {error ? (
         <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm leading-7 text-[var(--foreground)]" role="alert">
@@ -201,6 +181,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       {state === "success" ? (
         <div role="status" className="mt-4 rounded-lg border border-teal-500/20 bg-teal-300/10 p-3 text-sm leading-7 text-[var(--foreground)]">
           <p>{dict.contact.success}</p>
+          {requestId ? <p className="mt-2 break-all" dir="ltr">{requestId}</p> : null}
           {prefersWhatsApp ? (
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-bold underline underline-offset-4">
               {locale === "ar" ? "افتح واتساب لمتابعة طلبك (اختياري)" : "Continue on WhatsApp (optional)"}
@@ -227,10 +208,10 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          disabled={state === "sending" || state === "success"}
+          disabled={checking || state === "sending" || state === "success"}
           className="brand-button disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {state === "sending"
+          {checking ? (locale === "ar" ? "جارٍ التجهيز…" : "Preparing…") : state === "sending"
             ? dict.contact.sending
             : !directHandoff
               ? dict.contact.submit
@@ -273,14 +254,16 @@ function Select({
   value,
   options,
   onChange,
+  required = true,
 }: {
   value: string;
   options: string[];
+  required?: boolean;
   onChange: (value: string) => void;
 }) {
   return (
-    <select className="form-field" required value={value} onChange={(event) => onChange(event.target.value)}>
-      <option value="" disabled>
+    <select className="form-field" required={required} value={value} onChange={(event) => onChange(event.target.value)}>
+      <option value="">
         -
       </option>
       {options.map((option) => (
