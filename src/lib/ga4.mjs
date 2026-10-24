@@ -109,6 +109,13 @@ export async function getGa4Report(days = 30) {
       sampled: Boolean(a.some((r) => r?.metadata?.samplingMetadatas?.length) || b.some((r) => r?.metadata?.samplingMetadatas?.length)),
       fetchedAt: new Date().toISOString(),
     };
+    // Realtime active users (past 30 minutes). Failure does not hide historical reports.
+    try {
+      const live = await report("runRealtimeReport", {
+        metrics: [{ name: "activeUsers" }]
+      }, token);
+      data.realtimeUsers = safeNumber(live?.rows?.[0]?.metricValues?.[0]?.value);
+    } catch { data.realtimeUsers = null; }
     const result = { status: "ready", data };
     cache.set(key, { expires: Date.now() + 5 * 60_000, result });
     return result;
