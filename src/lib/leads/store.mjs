@@ -4,8 +4,18 @@ import { openSqlite, StoreError } from './sqlite.mjs';
 export { StoreError };
 export const statuses = ['new', 'contacted', 'qualified', 'won', 'lost'];
 let cached;
+export function supabaseConfig() {
+  const url = (process.env.LEADS_SUPABASE_URL || process.env.SUPABASE_URL || '').trim();
+  const key = (process.env.LEADS_SUPABASE_SECRET_KEY || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_API_KEY || '').trim();
+  let serverKey = key.startsWith('sb_secret_');
+  if (!serverKey && key.startsWith('eyJ')) {
+    try { serverKey = JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString('utf8')).role === 'service_role'; } catch { /* Invalid key: collection stays disabled. */ }
+  }
+  return { url, key, serverKey };
+}
 export function storageConfigured() {
-  return Boolean((process.env.LEADS_STORAGE === 'supabase' && process.env.LEADS_SUPABASE_URL && process.env.LEADS_SUPABASE_SECRET_KEY) ||
+  const supabase = supabaseConfig();
+  return Boolean((process.env.LEADS_STORAGE === 'supabase' && supabase.url && supabase.serverKey) ||
     (process.env.LEADS_STORAGE === 'sqlite' && process.env.LEADS_SQLITE_PATH && (process.env.NODE_ENV !== 'production' || process.env.LEADS_SQLITE_DURABLE === 'true')));
 }
 export function adminConfigured() {
@@ -25,9 +35,10 @@ export async function getStore() {
   if (process.env.LEADS_STORAGE === 'sqlite') {
     cached = openSqlite(process.env.LEADS_SQLITE_PATH, { production: process.env.NODE_ENV === 'production', durable: process.env.LEADS_SQLITE_DURABLE === 'true' });
   } else {
-    const origin = new URL(process.env.LEADS_SUPABASE_URL);
+    const config = supabaseConfig();
+    const origin = new URL(config.url);
     if (origin.protocol !== 'https:' || origin.pathname !== '/' || origin.username || origin.password || origin.search || origin.hash) throw new Error('Invalid Supabase project URL');
-    const key = process.env.LEADS_SUPABASE_SECRET_KEY;
+    const key = config.key;
     async function call(path, { method = 'GET', body, headers = {} } = {}) {
       const res = await fetch(new URL('/rest/v1/' + path, origin), {
         method, headers: { apikey: key, ...(key.startsWith('eyJ') ? { Authorization: 'Bearer ' + key } : {}), 'Content-Type': 'application/json', ...headers },

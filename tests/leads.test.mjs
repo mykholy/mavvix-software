@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { storageConfigured, supabaseConfig } from '../src/lib/leads/store.mjs';
 import { openSqlite } from '../src/lib/leads/sqlite.mjs';
 import { csvCell, payloadHash, readJson, sameOrigin } from '../src/lib/leads/http.mjs';
 import { hashPassword, verifyPassword, createSession, validSession, sessionSeconds } from '../src/lib/leads/auth.mjs';
@@ -79,4 +80,18 @@ test('password, signature, expiry and credential rotation are enforced', async (
   assert.equal(validSession(token, now + sessionSeconds * 1000 + 1000), false);
   process.env.LEADS_ADMIN_PASSWORD_HASH = await hashPassword('Changed fixture password 12345');
   assert.equal(validSession(token, now), false);
+});
+
+test('Hostinger automatic environment aliases accept server keys and reject anonymous keys', () => {
+  const names = ['LEADS_STORAGE','LEADS_SUPABASE_URL','LEADS_SUPABASE_SECRET_KEY','SUPABASE_URL','SUPABASE_SECRET_KEY','SUPABASE_SERVICE_ROLE_KEY','SUPABASE_API_KEY'];
+  const old = Object.fromEntries(names.map(k => [k,process.env[k]]));
+  try {
+    for (const k of names) delete process.env[k];
+    process.env.LEADS_STORAGE='supabase';process.env.SUPABASE_URL='https://fixture.supabase.co';
+    process.env.SUPABASE_API_KEY='sb_publishable_fixture';assert.equal(storageConfigured(),false);
+    process.env.SUPABASE_API_KEY='eyJ.'+Buffer.from(JSON.stringify({role:'anon'})).toString('base64url')+'.fixture';assert.equal(storageConfigured(),false);
+    process.env.SUPABASE_API_KEY='sb_secret_fixture';assert.equal(storageConfigured(),true);assert.equal(supabaseConfig().url,'https://fixture.supabase.co');
+    process.env.SUPABASE_API_KEY='eyJ.'+Buffer.from(JSON.stringify({role:'service_role'})).toString('base64url')+'.fixture';assert.equal(storageConfigured(),true);
+    process.env.LEADS_SUPABASE_URL='https://explicit.supabase.co';assert.equal(supabaseConfig().url,'https://explicit.supabase.co');
+  } finally { for(const k of names){ if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k]; } }
 });

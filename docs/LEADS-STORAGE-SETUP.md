@@ -71,3 +71,16 @@ The workspace then became unavailable during final verification. This branch was
 The existing main package lock predates its pinned security package versions; no new runtime dependency is introduced here. Regenerate the lock with npm install from a connected checkout before npm ci; Hostinger currently uses npm install.
 
 Database migration is additive. Rollback must preserve stored records. Do not activate intake without tested access, durable storage and a backup/restore procedure.
+
+
+## Hostinger automatic connection variable aliases
+
+The adapter also accepts SUPABASE_URL and the server-only SUPABASE_API_KEY added by Hostinger, plus SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY. Explicit LEADS_SUPABASE_* values take precedence. A publishable/anon key is intentionally rejected: the lead tables must remain inaccessible to anonymous clients. Hostinger's database connection alone does not create the required tables or activate intake. No db.js or Supabase SDK dependency is needed because the existing server adapter uses the REST API directly.
+
+## Verified continuation — 24 October 2026
+
+The exact recovered PR files were re-fetched and checked in the restored workspace. Nine storage/auth/environment-alias tests, development HTTP integration, production-build HTTP integration, lint, TypeScript, PostgreSQL/PGlite tests and the production build passed. package-lock.json was regenerated against the existing pinned packages, and npm ci succeeded. No new runtime SDK dependency was needed.
+
+The migration was applied to the user's Supabase project `mavvix` through its SQL Editor. A follow-up query returned schema_ready=true, stored_leads=0, rls_enabled=true, anonymous_read=false and public_user_read=false. This confirms tables/functions and access restrictions, not application-to-database writes.
+
+Hostinger remained on its login page. Its actual environment-variable values, server key type, admin credentials and production write/read/redeploy acceptance are not verified. Live intake remains unconfirmed until those are completed. This continuation supersedes the earlier interrupted-workspace and stale-lock limitations above; existing unrelated SEO-content/smoke findings remain unchanged.

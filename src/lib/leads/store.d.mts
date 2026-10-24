@@ -8,6 +8,7 @@ export type LeadRecord = { id: string; request_key: string; payload_hash: string
 export type StoredLead = Omit<LeadRecord, "request_key" | "payload_hash"> & { status: string };
 export class StoreError extends Error { code: string; constructor(code: string); }
 export const statuses: string[];
+export function supabaseConfig(): { url: string; key: string; serverKey: boolean };
 export function storageConfigured(): boolean;
 export function adminConfigured(): boolean;
 export function actorHash(headers: Headers): string;
