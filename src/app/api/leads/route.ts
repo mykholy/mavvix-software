@@ -1,13 +1,17 @@
 import { contactLeadSchema, partnerLeadSchema } from "@/lib/validation";
 import { actorHash, adminConfigured, getStore, newRecord, storageConfigured, StoreError } from "@/lib/leads/store.mjs";
 import { json, payloadHash, readJson, sameOrigin } from "@/lib/leads/http.mjs";
+import { ensureVisitorCookie } from "@/lib/leads/visitor.mjs";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 function configured() { return process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured(); }
-export async function GET() {
+export async function GET(request: Request) {
   if (!configured()) return json({ enabled: false });
-  try { return json({ enabled: await (await getStore()).health() }); }
-  catch { return json({ enabled: false }); }
+  try {
+    const healthy = await (await getStore()).health();
+    const visitorCookie = healthy ? ensureVisitorCookie(request.headers) : null;
+    return json({ enabled: healthy }, 200, visitorCookie ? { "Set-Cookie": visitorCookie } : {});
+  } catch { return json({ enabled: false }); }
 }
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ ok: false, error: "Invalid origin" }, 403);
