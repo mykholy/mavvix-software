@@ -181,7 +181,7 @@ export const dictionary = {
       whatsappFallback:
         "يمكنك أيضًا إرسال نفس البيانات مباشرة على واتساب من هنا.",
       options: {
-        service: ["تطوير نظام أو موقع", "متجر إلكتروني", "إدارة سوشيال ميديا", "أتمتة واتساب", "صفحة هبوط", "خدمة أخرى"],
+        service: ["تطوير نظام أو موقع", "متجر إلكتروني", "إدارة سوشيال ميديا", "أتمتة واتساب", "صفحة هبوط", "مساعد AI لخدمة العملاء", "إدارة ومتابعة العملاء CRM", "أتمتة الحجوزات", "خدمة أخرى"],
         budget: ["أقل من 5,000 جنيه", "5,000 - 10,000 جنيه", "10,000 - 20,000 جنيه", "20,000+ جنيه", "حسب العرض"],
         content: ["جاهز", "جزء منه جاهز", "غير جاهز", "أحتاج مساعدة في المحتوى"],
         start: ["فورًا", "خلال أسبوع", "خلال شهر", "أستكشف الخيارات"],
@@ -369,7 +369,7 @@ export const dictionary = {
       whatsappFallback:
         "You can also send the same details directly on WhatsApp here.",
       options: {
-        service: ["Software system or website", "E-commerce store", "Social Media", "WhatsApp Automation", "Landing Page", "Other"],
+        service: ["Software system or website", "E-commerce store", "Social Media", "WhatsApp Automation", "Landing Page", "AI Customer Support Assistant", "CRM & Lead Follow-up", "Booking Automation", "Other"],
         budget: ["Less than 5,000 EGP", "5,000 - 10,000 EGP", "10,000 - 20,000 EGP", "20,000+ EGP", "Based on proposal"],
         content: ["Ready", "Partially ready", "Not ready", "Need content help"],
         start: ["Immediately", "Within a week", "Within a month", "Exploring options"],
