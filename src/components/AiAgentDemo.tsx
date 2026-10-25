@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpLeft, Bot, CheckCircle2, Headset, MessageCircle, RotateCcw, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { localizePath } from "@/lib/i18n";
+import { trackEvent } from "@/lib/tracking";
 
 type Scenario = { question: { ar: string; en: string }; answer: { ar: string; en: string }; handoff?: boolean };
 const scenarios: Scenario[] = [
@@ -35,6 +36,7 @@ export function AiAgentDemo({ locale }: { locale: Locale }) {
   const ask = (idx: number) => {
     if (selected.includes(idx)) return;
     const item = scenarios[idx];
+    trackEvent("ai_demo_question", { locale, intent: item.handoff ? "handoff" : "knowledge" });
     setSelected(s => [...s, idx]);
     setConversation(c => [
       ...c,
@@ -42,7 +44,7 @@ export function AiAgentDemo({ locale }: { locale: Locale }) {
       { id: c.length * 2 + 2, role: "assistant", body: item.answer[locale], handoff: item.handoff },
     ]);
   };
-  const reset = () => { setConversation([]); setSelected([]); };
+  const reset = () => { trackEvent("ai_demo_reset", { locale }); setConversation([]); setSelected([]); };
   return <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
     <section className="overflow-hidden rounded-3xl border border-[#d5e1ee] bg-white shadow-[0_28px_65px_#13294919]" aria-label={ar ? "تجربة محادثة مساعد تجريبية" : "Sample customer assistant conversation"}>
       <header className="flex items-center justify-between gap-4 bg-[#0b1d35] p-5 text-white">
@@ -88,7 +90,7 @@ export function AiAgentDemo({ locale }: { locale: Locale }) {
         <p className="mt-3 text-sm leading-8 text-[#375e7b]">{ar ? "دي محاكاة تفاعلية بسيناريوهات مكتوبة مسبقًا، وليست نموذج AI مباشر أو دليل على تنفيذ عميل حقيقي. لا تحفظ رسائلك ولا تطلب بيانات شخصية." : "This interactive simulation uses predefined scenarios; it is not a live AI model or a claim of an existing client implementation. No personal data is collected."}</p>
       </div>
       <div className="flex flex-col gap-3">
-        <Link href={localizePath(locale,"/contact")+"?service=ai-agent"} className="brand-button justify-center">{ar ? "اطلب تجربة على بيانات شركتك" : "Scope a demo for your business"}<ArrowUpLeft size={17}/></Link>
+        <Link href={localizePath(locale,"/contact")+"?service=ai-agent"} data-track-event="ai_demo_lead_click" data-track-source="ai_demo" data-track-locale={locale} className="brand-button justify-center">{ar ? "اطلب تجربة على بيانات شركتك" : "Scope a demo for your business"}<ArrowUpLeft size={17}/></Link>
         <Link href={localizePath(locale,"/services/ai-agent")} className="brand-button-outline justify-center">{ar ? "تفاصيل الخدمة والمخرجات" : "Explore delivery scope"}<MessageCircle size={17}/></Link>
       </div>
     </aside>
