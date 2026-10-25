@@ -29,7 +29,13 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
      <div className="max-w-3xl"><p className="brand-eyebrow">{brief.eyebrow[locale]}</p>
        <h2 id={"inside-"+kind+"-"+slug} className="brand-heading mt-4">{brief.hook[locale]}</h2>
-       <p className="brand-body mt-4 text-base">{ar?"بنحوّل المشكلة لمسار واضح: إيه اللي بيضيع دلوقتي، وإزاي فريقك هيمسك كل حالة من غير ما يفضل يدور في الشات والجداول.":"Turn the bottleneck into a clear operating flow, with ownership and measurable handover rather than another disconnected tool."}</p>
+       <p className="brand-body mt-4 text-base">{slug==="ai-agent"
+            ? (ar?"المساعد يجاوب من معلومات نشاطك المعتمدة، ويتوقف لما السعر أو المعلومة مش موجودة، ويحوّل الحالات الحساسة لموظف.":"Use approved knowledge for answers, decline unsupported claims, and escalate sensitive requests to people.")
+            : slug==="whatsapp-automation"
+            ? (ar?"من رسالة واتساب للاستفسار المنظم: نجمع البيانات الأساسية بالموافقة، ونحدّد المسؤول والخطوة التالية وتوقيت المتابعة.":"Turn WhatsApp messages into structured, consent-based inquiries with clear ownership and follow-up.")
+            : slug==="lead-management"
+            ? (ar?"بدل سؤال مين رد على العميل؟ تتابع كل فرصة بمصدر واضح وحالة ومسؤول وتاريخ تواصل وخطوة تالية.":"Track each lead by source, stage, owner, last contact, and next action instead of losing it in chat.")
+            : (ar?"بنحوّل المشكلة لمسار واضح: إيه اللي بيضيع دلوقتي، وإزاي فريقك هيمسك كل حالة من غير ما يفضل يدور في الشات والجداول.":"Turn the bottleneck into a clear operating flow, with ownership and measurable handover rather than another disconnected tool.")}</p>
      </div>
      <div className="mt-9 grid gap-8 lg:grid-cols-[1.13fr_.87fr] lg:items-start">
        <figure className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--surface-secondary)]">
@@ -40,6 +46,9 @@ export function ConversionDetail({locale,slug,kind,brief,fallbackSrc}:Props){
          <h3 className="text-xl font-black text-[var(--foreground)]">{ar?"إشارات إن عندك المشكلة دي":"Signs you need this workflow"}</h3>
          {brief.pain[locale].map(p=><div key={p} className="brand-card flex items-start gap-3 p-4 text-sm leading-7 text-[var(--ui-muted)]"><CircleHelp size={19} className="mt-1 shrink-0 text-[var(--ui-link)]"/><p>{p}</p></div>)}
          <Link href={contact} className="brand-button mt-4">{brief.cta[locale]}<ArrowUpRight size={17}/></Link>
+        {slug==="ai-agent" ? <Link href={localizePath(locale,"/demos/ai-agent")} className="brand-button-outline mt-3">
+          {ar?"جرّب سيناريو مساعد AI (محاكاة)":"Try the transparent AI assistant demo"}<ArrowUpRight size={16}/>
+        </Link> : null}
          {(slug==="lead-management"||slug==="training-centers-management")?<Link href={localizePath(locale,"/demos/lead-flow")} className="brand-button-outline mt-3">{ar?"جرّب مسار استفسار تفاعلي":"Try the interactive inquiry flow"}<ArrowUpRight size={16}/></Link>:null}
        </div>
      </div>
