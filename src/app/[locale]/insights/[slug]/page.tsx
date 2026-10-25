@@ -42,7 +42,15 @@ export default async function InsightArticlePage({params}:{params:Params}){
  "landing-page-for-meta-ads-egypt":"landing-pages",
  "crm-lead-follow-up-pipeline-small-team":"lead-management",
  "ai-customer-service-agent-knowledge-handoff":"ai-agent",
- "laravel-api-integration-acceptance-checklist":"laravel-api"
+ "laravel-api-integration-acceptance-checklist":"laravel-api",
+ "company-website-no-leads-landing-page-fix":"landing-pages",
+ "ecommerce-order-confirmation-reduce-returns":"ecommerce-stores",
+ "clinic-appointment-no-show-whatsapp-reminders":"booking-automation",
+ "repair-center-ticket-tracking-whatsapp-customer-updates":"business-automation",
+ "pos-inventory-small-retail-business-guide":"software-development",
+ "clinic-appointments-software-cost-scope":"booking-automation",
+ "repair-center-software-checklist":"software-development",
+ "ecommerce-integration-errors-webhooks":"ecommerce-stores"
  } as Record<string,string>)[article.slug];
  const cover=getArticleVisual(article,locale);
 
