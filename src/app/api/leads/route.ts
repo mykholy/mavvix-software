@@ -1,13 +1,18 @@
 import { contactLeadSchema, partnerLeadSchema } from "@/lib/validation";
 import { actorHash, adminConfigured, getStore, newRecord, storageConfigured, StoreError } from "@/lib/leads/store.mjs";
 import { json, payloadHash, readJson, sameOrigin } from "@/lib/leads/http.mjs";
+import { ensureVisitorCookie } from "@/lib/leads/visitor.mjs";
+import { notifyNewLead } from "@/lib/leads/notifications.mjs";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 function configured() { return process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured(); }
-export async function GET() {
+export async function GET(request: Request) {
   if (!configured()) return json({ enabled: false });
-  try { return json({ enabled: await (await getStore()).health() }); }
-  catch { return json({ enabled: false }); }
+  try {
+    const healthy = await (await getStore()).health();
+    const visitorCookie = healthy ? ensureVisitorCookie(request.headers) : null;
+    return json({ enabled: healthy }, 200, visitorCookie ? { "Set-Cookie": visitorCookie } : {});
+  } catch { return json({ enabled: false }); }
 }
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return json({ ok: false, error: "Invalid origin" }, 403);
@@ -23,6 +28,10 @@ export async function POST(request: Request) {
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) return json({ ok: false, error: "A valid request key is required" }, 400);
     const record = newRecord(payload.type, payload.data, requestId.toLowerCase(), payloadHash(payload.type, payload.data));
     const saved = await (await getStore()).put(record, actorHash(request.headers));
+    if (!saved.duplicate) {
+      // The provider must never change the accepted lead receipt or create duplicate leads.
+      await notifyNewLead(record);
+    }
     return json({ ok: true, requestId: saved.id }, saved.duplicate ? 200 : 201);
   } catch (error) {
     if (error instanceof StoreError && error.code === "conflict") return json({ ok: false, error: "Request key already used for different details" }, 409);

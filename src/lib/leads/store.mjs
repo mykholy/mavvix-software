@@ -1,6 +1,7 @@
 // Server-only module: never import from a client component.
 import { createHmac, randomUUID } from 'node:crypto';
 import { openSqlite, StoreError } from './sqlite.mjs';
+import { visitorTokenFromHeaders } from './visitor.mjs';
 export { StoreError };
 export const statuses = ['new', 'contacted', 'qualified', 'won', 'lost'];
 let cached;
@@ -23,8 +24,13 @@ export function adminConfigured() {
 }
 export function actorHash(headers) {
   const trusted = process.env.LEADS_TRUSTED_IP_HEADER;
-  const ip = trusted ? (headers.get(trusted)?.split(',')[0]?.trim() || 'unknown') : 'unknown';
-  return createHmac('sha256', process.env.LEADS_SESSION_SECRET || '').update(ip).digest('hex');
+  // Only configure this when the reverse proxy overwrites the header (never trusts client values).
+  const ip = trusted ? (headers.get(trusted)?.split(',')[0]?.trim() || '') : '';
+  const signedVisitor = visitorTokenFromHeaders(headers);
+  // Prefer verified proxy IP for rate limiting; otherwise isolate individual browsers by
+  // a signed, HttpOnly functional cookie. Missing/invalid cookies use the conservative pool.
+  const actor = ip ? 'trusted-proxy:' + ip : signedVisitor ? 'signed-visitor:' + signedVisitor : 'unidentified';
+  return createHmac('sha256', process.env.LEADS_SESSION_SECRET || '').update('rate:v2:' + actor).digest('hex');
 }
 export function newRecord(type, data, requestKey, hash) {
   return { id: 'MV-' + randomUUID(), request_key: requestKey, payload_hash: hash, lead_type: type, data, created_at: new Date().toISOString() };

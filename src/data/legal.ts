@@ -37,6 +37,13 @@ export const legalContent = {
         },
       },
       {
+        title: { ar: "منع إساءة استخدام نموذج التواصل", en: "Contact form abuse prevention" },
+        body: {
+          ar: "عندما يكون نموذج استقبال الطلبات متاحًا، قد يستخدم الموقع ملف تعريف ارتباط أمنيًا ضروريًا موقّعًا (HttpOnly) لمدة لا تتجاوز 7 أيام لتنظيم معدل الإرسال لكل متصفح والحد من الرسائل المزعجة. لا يحتوي على اسمك أو بيانات التواصل، ولا يُستخدم للإعلانات أو يُرسل إلى Google Analytics. إذا كانت الاستضافة توفر عنوان IP موثوقًا من الخادم الوسيط، قد يُستخدم بصورة مجزأة لأغراض منع الإساءة فقط.",
+          en: "When the lead form is available, the site may set a signed, strictly necessary HttpOnly security cookie for up to seven days to apply fair per-browser rate limits and reduce form abuse. It contains no contact details, is not used for advertising, and is never sent to Google Analytics. If a trusted server-side proxy IP is available, a keyed hash may be used for abuse prevention only.",
+        },
+      },
+      {
         title: { ar: "التتبع والتحليلات", en: "Tracking and analytics" },
         body: {
           ar: "نستخدم Google Analytics 4 لقياس الزيارات والتفاعل بعد موافقتك على القياس. تقدر ترفض وتكمل تصفح الموقع بشكل طبيعي. بنحتفظ باختيارك في المتصفح، ولا نرسل الاسم أو الهاتف أو البريد أو وصف المشروع إلى Google Analytics. الإعلانات وملفات تعريف الارتباط الخاصة بالإعلانات غير مفعلة عبر هذا الإعداد.",
