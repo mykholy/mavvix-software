@@ -19,7 +19,7 @@
     "audit:live": "node scripts/live-audit.mjs",
     "security:check": "npm audit --audit-level=moderate",
     "versions:check": "node scripts/check-security-versions.mjs",
-    "leads:test": "node --test tests/leads.test.mjs",
+    "leads:test": "node --test tests/leads.test.mjs tests/leads-visitor.test.mjs tests/leads-notifications.test.mjs",
     "leads:test:sql": "node tests/leads-sql.mjs",
     "leads:test:http": "node tests/leads-http.mjs",
     "leads:credentials": "node scripts/lead-credentials.mjs",
