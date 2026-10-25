@@ -13,6 +13,7 @@ This page provides a factual navigation index for AI assistants and search crawl
 ## Services
 - [Web and business system development](https://mavvix.com/en/services/software-development)
 - [WhatsApp lead intake and automation](https://mavvix.com/en/services/whatsapp-automation)
+- [AI customer service assistants and knowledge handoff](https://mavvix.com/en/services/ai-agent)
 - [E-commerce store development](https://mavvix.com/en/services/ecommerce-stores)
 - [Landing pages for paid campaigns](https://mavvix.com/en/services/landing-pages)
 - [Business workflow automation](https://mavvix.com/en/services/business-automation)
@@ -38,6 +39,7 @@ This page provides a factual navigation index for AI assistants and search crawl
 - [Detailed guides and business software articles](https://mavvix.com/en/insights)
 - [Illustrative workflows, not verified customer projects](https://mavvix.com/en/portfolio)
 - [Interactive browser-only inquiry demo](https://mavvix.com/en/demos/lead-flow)
+- [Clearly labeled scripted AI assistant demo (not a live model)](https://mavvix.com/en/demos/ai-agent)
 
 ## Editorial integrity and scope
 Industry examples and interface illustrations explain potential implementation scope; client delivery and results should be verified independently. Scope, provider charges and timelines are agreed case by case.
