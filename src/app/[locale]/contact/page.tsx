@@ -21,8 +21,8 @@ export default async function ContactPage({ params, searchParams }: { params: Lo
   const selectedSlug = (await searchParams)?.service ?? "";
   const serviceGroups: Record<string,string> = {
     "landing-pages":"landing","business-websites":"software","software-development":"software",
-    "laravel-api":"software","ai-agent":"software","lead-management":"software",
-    "booking-automation":"software","business-automation":"software",
+    "laravel-api":"software","ai-agent":"ai","lead-management":"crm",
+    "booking-automation":"booking","business-automation":"software",
     "clinic-appointments-operations":"software","training-centers-management":"software",
     "maintenance-workshop-management":"software","field-service-work-orders":"software",
     "wholesale-distribution-operations":"software","ecommerce-order-operations":"store",
@@ -31,8 +31,8 @@ export default async function ContactPage({ params, searchParams }: { params: Lo
   };
   const choice=serviceGroups[selectedSlug]??"";
   const options:Record<string,string> = locale==="ar"?{
-    landing:"صفحة هبوط",software:"تطوير نظام أو موقع",whatsapp:"أتمتة واتساب",store:"متجر إلكتروني",social:"إدارة سوشيال ميديا"
-  }:{landing:"Landing Page",software:"Software system or website",whatsapp:"WhatsApp Automation",store:"E-commerce store",social:"Social Media"};
+    landing:"صفحة هبوط",software:"تطوير نظام أو موقع",whatsapp:"أتمتة واتساب",store:"متجر إلكتروني",social:"إدارة سوشيال ميديا",ai:"مساعد AI لخدمة العملاء",crm:"إدارة ومتابعة العملاء CRM",booking:"أتمتة الحجوزات"
+  }:{landing:"Landing Page",software:"Software system or website",whatsapp:"WhatsApp Automation",store:"E-commerce store",social:"Social Media",ai:"AI Customer Support Assistant",crm:"CRM & Lead Follow-up",booking:"Booking Automation"};
   const initialService=options[choice]??"";
 
   return (
