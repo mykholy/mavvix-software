@@ -32,6 +32,7 @@ for(const slug of guideSlugs){
  if(!llms.includes(slug))fail.push("LLMS index missing "+slug);
 }
 if(!sitemap.includes("servicePaths")||!sitemap.includes("servicePages"))fail.push("Service detail paths absent in sitemap");
+if(!sitemap.includes('"/demos/ai-agent"') || !existsSync("src/app/[locale]/demos/ai-agent/page.tsx")) fail.push("AI demo missing in localized sitemap or route");
 if(!servicePage.includes("serviceConversionBriefs[slug]"))fail.push("Service content not rendered");
 if(!solutionPage.includes("solutionConversionBriefs[slug]"))fail.push("Solution content not rendered");
 if(!servicePage.includes("serviceSeo[service]?.title"))fail.push("Service-specific SEO metadata missing");
