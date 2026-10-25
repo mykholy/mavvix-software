@@ -21,7 +21,7 @@ export async function generateMetadata({params}:{params:Params}):Promise<Metadat
 export default async function AiAgentDemoPage({params}:{params:Params}) {
  const locale=await resolveLocale(params);
  const ar=locale==="ar";
- return <main className="bg-[#f5f8fc]">
+ return <div className="bg-[#f5f8fc]">
   <header className="bg-[#08172b] px-4 py-16 text-center text-white sm:py-20">
    <div className="mx-auto max-w-3xl">
     <p className="text-xs font-black tracking-wider text-teal-300">{ar?"تجربة المنتج":"SAMPLE EXPERIENCE"}</p>
@@ -30,5 +30,5 @@ export default async function AiAgentDemoPage({params}:{params:Params}) {
    </div>
   </header>
   <div className="px-4 py-12 sm:px-6 sm:py-16"><AiAgentDemo locale={locale}/></div>
- </main>;
+ </div>;
 }
