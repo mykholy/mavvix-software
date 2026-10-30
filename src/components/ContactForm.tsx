@@ -130,6 +130,8 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       if (!receipt.ok || !receipt.requestId) throw new Error("Missing storage receipt");
       setRequestId(receipt.requestId);
       trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
+      // Recommended GA4 lead event only after durable server receipt (not handoff/click).
+      trackEvent("generate_lead", { locale, requestedService: lead.requestedService });
       setState("success");
       // Keep the submitted details available for an optional WhatsApp follow-up.
       // Resetting here would turn the WhatsApp link into an empty draft.
@@ -141,7 +143,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="brand-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} data-clarity-mask="true" className="brand-card p-6 sm:p-8">
       <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
       <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
