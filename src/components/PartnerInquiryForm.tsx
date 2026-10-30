@@ -198,7 +198,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     </p> : null}
     {error ? <div role="alert" className="mt-5 rounded-lg border border-red-300/40 bg-red-500/10 p-4 text-sm leading-7 text-white">
       {error}
-      {fallbackHref ? <a href={fallbackHref} className="ms-2 font-bold underline underline-offset-4">{locale === "ar" ? "افتح وسيلة التواصل" : "Open messaging app"}</a> : null}
+      {fallbackHref ? <button type="button" onClick={() => window.location.assign(fallbackHref)} className="ms-2 font-bold underline underline-offset-4">{locale === "ar" ? "افتح وسيلة التواصل" : "Open messaging app"}</button> : null}
     </div> : null}
     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
       <button type="submit" value="whatsapp" disabled={checking || sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-200">
