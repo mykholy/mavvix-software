@@ -21,6 +21,19 @@ function readPreference(): ConsentChoice | null {
     return saved === "accepted" || saved === "rejected" ? saved : null;
   } catch { return null; }
 }
+// Include only short, well-formed campaign tags. Never forward arbitrary query
+// strings (contact details, free-text search or ?service= params) to analytics.
+function safeCampaignPageLocation(pathname: string): string {
+  const page = new URL(pathname, window.location.origin);
+  const incoming = new URLSearchParams(window.location.search);
+  for (const name of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_id", "gclid", "gbraid", "wbraid", "msclkid"]) {
+    const value = incoming.get(name);
+    if (value && value.length <= 80 && /^[a-z0-9_. +\\-]+$/i.test(value)) {
+      page.searchParams.set(name, value);
+    }
+  }
+  return page.toString();
+}
 function subscribePreference(onChange: () => void) {
   window.addEventListener("storage",onChange);
   window.addEventListener("mavvix-consent-change",onChange);
@@ -37,7 +50,7 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
 
   useEffect(()=>{
     if(!ready || choice!=="accepted" || !pathname) return;
-    const pageLocation = window.location.origin + pathname;
+    const pageLocation = safeCampaignPageLocation(pathname);
     if(lastPage.current===pageLocation) return;
     lastPage.current=pageLocation;
     getGtag()?.("event","page_view",{
