@@ -5,6 +5,11 @@ import Script from "next/script";
 
 const measurementId = "G-XFZZ8J7Q4F";
 const preferenceKey = "mavvix-analytics-consent-v1";
+// Clarity remains disabled unless the site owner configures a real project ID.
+// Both tools are optional and require explicit visitor analytics consent.
+const clarityProjectId = (process.env.NEXT_PUBLIC_MICROSOFT_CLARITY_ID ?? "").trim();
+const clarityConfigured = /^[a-z0-9]{6,32}$/i.test(clarityProjectId);
+
 type ConsentChoice = "accepted" | "rejected";
 type Gtag = (...args: unknown[]) => void;
 const getGtag = (): Gtag | undefined =>
@@ -63,9 +68,16 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
     "window.gtag('config','G-XFZZ8J7Q4F',{send_page_view:false});"
   ].join("\n");
 
+  const clarityInit = [
+    "window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};",
+    "window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});",
+    "(function(d,id){var s=d.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/'+id;d.head.appendChild(s);})(document," + JSON.stringify(clarityProjectId) + ");",
+  ].join("\\n");
+
   return <>
     <Script id="mavvix-ga4-init" strategy="afterInteractive" onReady={()=>setReady(true)}>{init}</Script>
     <Script src={"https://www.googletagmanager.com/gtag/js?id="+measurementId} strategy="afterInteractive"/>
+    {clarityConfigured && choice === "accepted" ? <Script id="mavvix-clarity-init" strategy="afterInteractive">{clarityInit}</Script> : null}
     {!choice ? <aside
       role="region"
       aria-label={locale==="ar"?"خيارات قياس الزيارات":"Analytics preferences"}
@@ -74,8 +86,8 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
       <p className="text-sm font-black">{locale==="ar"?"ساعدنا نحسّن الموقع":"Help us improve the site"}</p>
       <p className="mt-2 text-xs leading-6 text-[var(--ui-muted)]">
         {locale==="ar"
-        ?"بإذنك، بنستخدم Google Analytics لمعرفة الصفحات المفيدة وتحسين تجربتك. تقدر ترفض وتكمل عادي. بيانات نماذج التواصل لا تُرسل للتحليلات."
-        :"With your permission, Google Analytics helps us understand useful pages. You can decline and continue normally. Contact details are never shared with analytics."}
+        ?`بإذنك، بنستخدم Google Analytics${clarityConfigured ? " وMicrosoft Clarity لخرائط التفاعل وتسجيل الجلسات بعد إخفاء حقول التواصل" : ""} لتحسين تجربتك. تقدر ترفض وتكمل عادي. بيانات نماذج التواصل لا تُرسل إلى Google Analytics.`
+        :`With your permission, Google Analytics${clarityConfigured ? " and Microsoft Clarity (masked interaction heatmaps and session recordings)" : ""} help us improve the site. You may decline and continue. Contact details are not sent to Google Analytics.`}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={()=>choose("accepted")} className="brand-button text-xs">{locale==="ar"?"أوافق":"Allow analytics"}</button>
