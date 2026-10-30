@@ -28,7 +28,7 @@ function safeCampaignPageLocation(pathname: string): string {
   const incoming = new URLSearchParams(window.location.search);
   for (const name of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_id", "gclid", "gbraid", "wbraid", "msclkid"]) {
     const value = incoming.get(name);
-    if (value && value.length <= 80 && /^[a-z0-9_. +\\-]+$/i.test(value)) {
+    if (value && value.length <= 80 && /^[a-z0-9_.+ -]+$/i.test(value)) {
       page.searchParams.set(name, value);
     }
   }
