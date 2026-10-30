@@ -10,6 +10,8 @@ export function AnalyticsPreferences({locale}:{locale:Locale}) {
       ad_personalization:"denied"
     });
     window.dispatchEvent(new Event("mavvix-consent-change"));
+    // A full reload unloads consent-gated session-replay scripts after withdrawal.
+    window.location.reload();
   }
   return <button type="button" className="footer-link text-start" onClick={update}>
     {locale==="ar"?"إعدادات الخصوصية والتحليلات":"Privacy & analytics preferences"}
