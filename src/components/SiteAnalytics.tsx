@@ -72,7 +72,7 @@ export function SiteAnalytics({locale}:{locale:"ar"|"en"}) {
     "window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};",
     "window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});",
     "(function(d,id){var s=d.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/'+id;d.head.appendChild(s);})(document," + JSON.stringify(clarityProjectId) + ");",
-  ].join("\\n");
+  ].join("\n");
 
   return <>
     <Script id="mavvix-ga4-init" strategy="afterInteractive" onReady={()=>setReady(true)}>{init}</Script>
