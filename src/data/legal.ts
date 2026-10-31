@@ -44,6 +44,13 @@ export const legalContent = {
         },
       },
       {
+        title: { ar: "Microsoft Clarity وتحليل التفاعل", en: "Microsoft Clarity interaction analytics" },
+        body: {
+          ar: "قد نفعّل Microsoft Clarity لعرض خرائط التفاعل وتسجيلات الجلسات بهدف تحسين تجربة الاستخدام. لا تُحمّل الأداة إلا إذا أعددنا مُعرّف المشروع ووافقت على التحليلات. نُخفي حقول النماذج الحساسة عن التسجيلات، ومع ذلك قد تعالج Microsoft بيانات الاستخدام التقنية مثل الصفحات والتفاعلات وفق شروطها. إذا سحبت الموافقة من إعدادات الخصوصية نعيد تحميل الصفحة لوقف أداة التسجيل. لا تستخدم النماذج لإرسال كلمات مرور أو بيانات سرية.",
+          en: "We may enable Microsoft Clarity for interaction heatmaps and session recordings to improve usability. It loads only when a project ID is configured and you grant analytics consent. Sensitive form fields are masked from recordings; Microsoft may still process technical usage data such as visited pages and interactions under its own terms. Withdrawing consent through privacy preferences reloads the page to stop the recording script. Do not submit passwords or confidential information through forms.",
+        },
+      },
+      {
         title: { ar: "التتبع والتحليلات", en: "Tracking and analytics" },
         body: {
           ar: "نستخدم Google Analytics 4 لقياس الزيارات والتفاعل بعد موافقتك على القياس. تقدر ترفض وتكمل تصفح الموقع بشكل طبيعي. بنحتفظ باختيارك في المتصفح، ولا نرسل الاسم أو الهاتف أو البريد أو وصف المشروع إلى Google Analytics. الإعلانات وملفات تعريف الارتباط الخاصة بالإعلانات غير مفعلة عبر هذا الإعداد.",

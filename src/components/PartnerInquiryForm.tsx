@@ -141,6 +141,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
       setRequestId(result.requestId ?? "");
       setSent(true);
       trackEvent("lead_submit_success", { locale, source: "partners_page" });
+      trackEvent("generate_lead", { locale, source: "partners_page" });
     } catch {
       setError(locale === "ar"
         ? "لم نتمكن من تأكيد استلام الطلب. أرسل التفاصيل بنفسك من الرابط التالي."
@@ -151,7 +152,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     }
   }
 
-  return <form onSubmit={send} className="rounded-2xl border border-white/15 bg-[#111c2c] p-5 shadow-[0_24px_65px_rgba(0,0,0,0.25)] sm:p-8">
+  return <form onSubmit={send} data-clarity-mask="true" className="rounded-2xl border border-white/15 bg-[#111c2c] p-5 shadow-[0_24px_65px_rgba(0,0,0,0.25)] sm:p-8">
     <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
     <h3 className="text-2xl font-black text-white">{t.title}</h3>
     <p className="mt-3 text-sm leading-7 text-slate-300">{leadApiEnabled ? (locale === "ar" ? "أرسل بيانات وكالتك مباشرة إلى فريقنا، وحدد وسيلة التواصل المفضلة." : "Send your agency enquiry directly to our team and choose how you prefer to be contacted.") : t.subtitle}</p>
@@ -197,7 +198,7 @@ export function PartnerInquiryForm({ locale }: { locale: Locale }) {
     </p> : null}
     {error ? <div role="alert" className="mt-5 rounded-lg border border-red-300/40 bg-red-500/10 p-4 text-sm leading-7 text-white">
       {error}
-      {fallbackHref ? <a href={fallbackHref} className="ms-2 font-bold underline underline-offset-4">{locale === "ar" ? "افتح وسيلة التواصل" : "Open messaging app"}</a> : null}
+      {fallbackHref ? <button type="button" onClick={() => window.location.assign(fallbackHref)} className="ms-2 font-bold underline underline-offset-4">{locale === "ar" ? "افتح وسيلة التواصل" : "Open messaging app"}</button> : null}
     </div> : null}
     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
       <button type="submit" value="whatsapp" disabled={checking || sending || sent} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-teal-200">

@@ -130,6 +130,8 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       if (!receipt.ok || !receipt.requestId) throw new Error("Missing storage receipt");
       setRequestId(receipt.requestId);
       trackEvent("lead_submit_success", { locale, requestedService: lead.requestedService });
+      // Recommended GA4 lead event only after durable server receipt (not handoff/click).
+      trackEvent("generate_lead", { locale, requestedService: lead.requestedService });
       setState("success");
       // Keep the submitted details available for an optional WhatsApp follow-up.
       // Resetting here would turn the WhatsApp link into an empty draft.
@@ -141,7 +143,7 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="brand-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} data-clarity-mask="true" className="brand-card p-6 sm:p-8">
       <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
       <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -169,12 +171,12 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
           <p>{error}</p>
           <p className="mt-2 text-[var(--ui-muted)]">{locale === "ar" ? "لم نؤكد استلام الطلب. يمكنك إرسال نفس التفاصيل بنفسك بدل فقدها:" : "We could not confirm that your request was received. Send the same details yourself instead:"}</p>
           <div className="mt-2 flex flex-wrap gap-4">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
+            <button type="button" onClick={() => window.open(whatsappHref, "_blank", "noopener,noreferrer")} className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
               {locale === "ar" ? "أرسل التفاصيل مباشرة عبر واتساب" : "Send details via WhatsApp"}
-            </a>
-            <a href={emailHref} className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
+            </button>
+            <button type="button" onClick={() => window.location.assign(emailHref)} className="font-bold text-[var(--ui-link)] underline underline-offset-4 hover:opacity-80">
               {locale === "ar" ? "أرسل التفاصيل بالبريد" : "Send details by email"}
-            </a>
+            </button>
           </div>
         </div>
       ) : null}
@@ -183,9 +185,9 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
           <p>{dict.contact.success}</p>
           {requestId ? <p className="mt-2 break-all" dir="ltr">{requestId}</p> : null}
           {prefersWhatsApp ? (
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-bold underline underline-offset-4">
+            <button type="button" onClick={() => window.open(whatsappHref, "_blank", "noopener,noreferrer")} className="mt-2 inline-block font-bold underline underline-offset-4">
               {locale === "ar" ? "افتح واتساب لمتابعة طلبك (اختياري)" : "Continue on WhatsApp (optional)"}
-            </a>
+            </button>
           ) : null}
         </div>
       ) : null}
@@ -195,12 +197,12 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
             ? "جهّزنا تفاصيل طلبك في وسيلة التواصل المختارة. اضغط إرسال في واتساب أو تطبيق البريد؛ لم يتم تسجيل الطلب تلقائيًا في الموقع."
             : "Your inquiry is prepared in your messaging app. Press Send in WhatsApp or email; the website has not stored this request automatically."}
         <div className="mt-3 flex flex-wrap gap-4">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--ui-link)] underline underline-offset-4">
+            <button type="button" onClick={() => window.open(whatsappHref, "_blank", "noopener,noreferrer")} className="font-bold text-[var(--ui-link)] underline underline-offset-4">
               {locale === "ar" ? "افتح واتساب وأرسل الطلب" : "Open WhatsApp and send"}
-            </a>
-            <a href={emailHref} className="font-bold text-[var(--ui-link)] underline underline-offset-4">
+            </button>
+            <button type="button" onClick={() => window.location.assign(emailHref)} className="font-bold text-[var(--ui-link)] underline underline-offset-4">
               {locale === "ar" ? "إرسال الطلب بالبريد" : "Send through email"}
-            </a>
+            </button>
           </div>
         </div>
       ) : null}
@@ -220,15 +222,13 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
                 : locale === "ar" ? "افتح واتساب لإرسال الطلب" : "Open WhatsApp to send"}
           <ArrowUpRight aria-hidden="true" className="size-4" />
         </button>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
           className="brand-button-outline"
-          onClick={() => trackEvent("whatsapp_click", { locale, source: "contact_form_fallback", intent: "contact" })}
+          onClick={() => { trackEvent("whatsapp_click", { locale, source: "contact_form_fallback", intent: "contact" }); window.open(whatsappHref, "_blank", "noopener,noreferrer"); }}
         >
           {dict.common.talkWhatsapp}
-        </a>
+        </button>
       </div>
       {directHandoff ? (
         <p className="mt-3 text-xs leading-6 text-[var(--ui-muted)]">
