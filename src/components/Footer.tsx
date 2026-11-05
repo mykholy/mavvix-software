@@ -21,7 +21,7 @@ export function Footer({locale}:{locale:Locale}) {
     <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-cyan-300">SOFTWARE TODAY. A SMARTER TOMORROW.</p>
    </div>
    <Column title={dict.footer.pages}>{footerPageLinks.filter((_,i)=>i<9).map(item=><Link key={item.href} href={localizePath(locale,item.href)} className="footer-link">{text(item.label,locale)}</Link>)}</Column>
-   <Column title={dict.footer.services}>{services.filter(x=>["software-development","ecommerce-stores","whatsapp-automation","business-automation"].includes(x.slug)).map(item=><Link key={item.slug} href={localizePath(locale,item.href)} className="footer-link">{text(item.title,locale)}</Link>)}<Link href={localizePath(locale,"/offers")} className="footer-link">{locale==="ar"?"صفحات هبوط وباقات التنفيذ":"Landing pages & quick-start packages"}</Link></Column>
+   <Column title={dict.footer.services}>{services.filter(x=>["software-development","ecommerce-stores","whatsapp-automation","business-automation"].includes(x.slug)).map(item=><Link key={item.slug} href={localizePath(locale,item.href)} className="footer-link">{text(item.title,locale)}</Link>)}<Link href={localizePath(locale,"/offers")} className="footer-link">{locale==="ar"?"صفحات هبوط وباقات التنفيذ":"Landing pages & quick-start packages"}</Link><Link href={localizePath(locale,"/markets")} className="footer-link">{locale==="ar"?"حلول للشركات في السعودية والإمارات":"Saudi & UAE software services"}</Link></Column>
    <Column title={dict.footer.contact}>
     <a href={"mailto:"+siteConfig.email} className="footer-link">{siteConfig.email}</a>
     <a href={siteConfig.telHref} dir="ltr" className="footer-link">{siteConfig.phoneInternational}</a>
