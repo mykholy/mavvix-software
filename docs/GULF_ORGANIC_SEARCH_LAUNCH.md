@@ -12,7 +12,7 @@
 - Mavvix GA4 measurement ID: G-XFZZ8J7Q4F in src/components/SiteAnalytics.tsx.
 - Consent choice: mavvix-analytics-consent-v1; declined visitors do not load optional analytics.
 - Event: whatsapp_click (click/handoff intent; NOT a confirmed WhatsApp conversation).
-- Dimension: source = gulf_market_saudi-arabia or gulf_market_united-arab-emirates.
+- Dimension: `cta_placement` = gulf_market_saudi-arabia or gulf_market_united-arab-emirates. Legacy source props are normalized to `cta_placement` before they reach gtag; GA4 `source` must remain reserved for actual traffic acquisition.
 - Event: contact_form_submit (form attempt) vs generate_lead (only on stored lead receipt); do not equate either with a paid client.
 - Microsoft Clarity only loads when NEXT_PUBLIC_MICROSOFT_CLARITY_ID is a real ID AND the visitor accepts analytics. Do not manufacture the ID.
 - Do not send names, messages, emails or phone numbers to GA4.
@@ -35,6 +35,11 @@ These actions require account access and cannot be inferred from metadata:
 5. In Performance, segment **country** = Saudi Arabia / United Arab Emirates and track page, query, impressions, clicks, CTR and position.
 6. In GA4, filter new landing paths and compare visits and consented whatsapp_click versus **confirmed qualified leads** from the CRM/leads database. Use a human-reviewed qualification and source record.
 7. Assess after 2–4 weeks, then adapt one real segment/service page at a time, not mass-publish generic location pages.
+
+## Current Search Console/GA4 baseline (22 Oct–3 Nov 2026)
+- GSC: Saudi Arabia 3 impressions / 0 clicks; UAE 3 impressions / 0 clicks. These are tiny samples, not proof of ranked commercial demand.
+- GA4: 13 consented sessions, 10 Unassigned (9 `floating_whatsapp / (not set)` and 1 `contact_form_fallback / (not set)`), 3 Direct. The event field `source` caused attribution pollution and is renamed to `cta_placement`. Historical acquisition reporting is not retroactively repaired.
+- 3 `whatsapp_click` events indicate button clicks only, not conversations; there is no confirmed `generate_lead` receipt in that time period.
 
 ## Attribution caveats
 - Search Console measures search visibility; GA4 measures consented site behavior. Neither alone proves a lead or booking.
