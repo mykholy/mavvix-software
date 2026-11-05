@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const uniquePaths = Array.from(new Set([...staticPaths, "/offers", "/demos/lead-flow", "/demos/ai-agent", ...servicePaths, ...articlePaths,...solutionPaths,...marketPaths]));
   const articleDates = new Map(insights.map((article)=>["/insights/"+article.slug,article.date]));
   // Date reflects the actual first publication of these regional guides.
-  const marketDates = new Map(marketPaths.map((path) => [path, "2026-11-05"]));
+  const marketDates = new Map([...marketPaths.map((path) => [path, "2026-11-05"] as const), ["", "2026-11-05"] as const]);
   return uniquePaths.flatMap(path=>locales.map(locale=>({
     url: siteConfig.url + "/" + locale + path,
     lastModified: new Date((articleDates.get(path) ?? marketDates.get(path) ?? (path === "/demos/ai-agent" ? "2026-10-25" : path === "/about" || path === "/portfolio" || path === "/insights" || path === "/partners" || path === "/solutions" || path === "" || path === "/demos/lead-flow" || solutionPaths.includes(path) || servicePaths.includes(path) ? "2026-10-23" : "2026-10-12")) + "T00:00:00Z"),
