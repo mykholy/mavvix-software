@@ -3,11 +3,13 @@ import { actorHash, adminConfigured, getStore, newRecord, storageConfigured, Sto
 import { json, payloadHash, readJson, sameOrigin } from "@/lib/leads/http.mjs";
 import { ensureVisitorCookie } from "@/lib/leads/visitor.mjs";
 import { notifyNewLead } from "@/lib/leads/notifications.mjs";
+import { controlApiConfigured, controlApiHealth, submitControlLead } from "@/lib/leads/control-api.mjs";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-function configured() { return process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured(); }
+function configured() { return controlApiConfigured() || (process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured()); }
 export async function GET(request: Request) {
   if (!configured()) return json({ enabled: false });
+  if (controlApiConfigured()) return json({ enabled: await controlApiHealth() });
   try {
     const healthy = await (await getStore()).health();
     const visitorCookie = healthy ? ensureVisitorCookie(request.headers) : null;
@@ -27,7 +29,17 @@ export async function POST(request: Request) {
     const requestId = request.headers.get("idempotency-key") || "";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) return json({ ok: false, error: "A valid request key is required" }, 400);
     const record = newRecord(payload.type, payload.data, requestId.toLowerCase(), payloadHash(payload.type, payload.data));
-    const saved = await (await getStore()).put(record, actorHash(request.headers));
+    const actor = actorHash(request.headers);
+    if (controlApiConfigured()) {
+      const remote = await submitControlLead(record, actor);
+      if (!remote.ok) {
+        return json({ ok: false, error: remote.status === 429 ? "Too many requests" : "Request key conflict" }, remote.status,
+          remote.status === 429 ? { "Retry-After": "900" } : {});
+      }
+      if (!remote.duplicate) await notifyNewLead({ ...record, id: remote.id });
+      return json({ ok: true, requestId: remote.id }, remote.duplicate ? 200 : 201);
+    }
+    const saved = await (await getStore()).put(record, actor);
     if (!saved.duplicate) {
       // The provider must never change the accepted lead receipt or create duplicate leads.
       await notifyNewLead(record);
