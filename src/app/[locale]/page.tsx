@@ -37,6 +37,12 @@ export default async function HomePage({params}:{params:LocaleParams}) {
  const homepageOffers=quickOffers.filter(o=>["landing-starter","landing-business","landing-pro","backend-pilot"].includes(o.id));
  return <>
   <Hero locale={locale}/>
+  <section className="brand-surface border-b border-[var(--card-border)]">
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm sm:px-6 lg:px-8">
+      <p className="font-semibold">{ar?"بتدير شركة في السعودية أو الإمارات؟ نقدر نناقش تنفيذ نظام أو أتمتة عن بُعد.":"Running a business in Saudi Arabia or the UAE? Explore remote software delivery."}</p>
+      <Link className="font-bold text-[var(--ui-link)] hover:underline" href={localizePath(locale,"/markets")}>{ar?"شوف حلول الخليج":"Explore Gulf business services"}</Link>
+    </div>
+  </section>
   <section className="brand-surface border-b border-[var(--card-border)] py-6">
    <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:px-8">
     {(ar?[["نطاق محدد","نعرف هنسلّم إيه"],["خطوات عملية","من الاحتياج إلى التنفيذ"],["تكاملات مناسبة","نستخدم الموجود بذكاء"],["تسليم واضح","ومعايير قبول متفق عليها"]]:[["Clear scope","Know what will be delivered"],["Practical approach","From need to execution"],["Smart integrations","Build on what already works"],["Accountable handover","Agreed acceptance criteria"]]).map(([title,desc],i)=><div key={title} className="flex items-center gap-3 sm:justify-center"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-accent)] text-sm font-black text-[var(--accent-label)]">0{i+1}</span><div><p className="text-sm font-black text-[var(--foreground)]">{title}</p><p className="mt-1 text-xs text-[var(--ui-muted)]">{desc}</p></div></div>)}
