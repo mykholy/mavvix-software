@@ -690,6 +690,144 @@ export const serviceConversionBriefs:Record<string,ConversionBrief>={
       "ar": "مخطط بيئة تطوير واجهات البرمجة وتكاملات Laravel",
       "en": "Illustrative Laravel API engineering workspace"
     }
+  },
+  "business-automation": {
+    "eyebrow": {
+      "ar": "تنظيم العمليات والتسليم بين الفرق",
+      "en": "Business workflow reliability"
+    },
+    "hook": {
+      "ar": "الأتمتة مش مجرد رسالة تلقائية؛ هي حالة واضحة ومسؤول وخطوة متابعة.",
+      "en": "Automation matters when every request has a state, an owner and a next step."
+    },
+    "pain": {
+      "ar": [
+        "طلب العميل بيتنسخ بين Excel وواتساب بدون حالة واحدة موثوقة.",
+        "الموافقات والتسليم بتتأخر بسبب نقل البيانات يدويًا.",
+        "الأخطاء بتتكرر لأن مفيش سجل يوضح سبب فشل التكامل."
+      ],
+      "en": [
+        "Customer requests are copied between spreadsheets and chat without a single state.",
+        "Approvals and handoffs stall on manual re-entry.",
+        "Integration failures repeat without a traceable error or retry record."
+      ]
+    },
+    "journey": {
+      "ar": [
+        "نختار عملية واحدة قابلة للقياس ونحدد بدايتها ونهايتها.",
+        "نعرّف الحقول والحالات والصلاحيات واستثناءات التشغيل.",
+        "نربط الأدوات المتاحة أو نضيف Backend صغيرًا عندما يلزم.",
+        "نختبر انقطاع الخدمة وتكرار الطلب قبل التسليم."
+      ],
+      "en": [
+        "Choose one measurable workflow with a clear start and completion state.",
+        "Define fields, roles, transitions and exception paths.",
+        "Integrate current tools or implement a narrow backend where needed.",
+        "Test outages, duplicate requests and manual recovery before handover."
+      ]
+    },
+    "deliver": {
+      "ar": [
+        "خريطة العملية والحالات وشروط التشغيل.",
+        "ربط واحد أو أكثر حسب النطاق وصلاحيات الطرف الثالث.",
+        "اختبارات حالات النجاح والفشل والتكرار.",
+        "دليل متابعة الأخطاء ومسؤوليات التشغيل."
+      ],
+      "en": [
+        "Workflow map, state model and acceptance criteria.",
+        "Documented connector scope and permission requirements.",
+        "Tests for success, failure, retries and duplicates.",
+        "Operational handover with recovery responsibilities."
+      ]
+    },
+    "limits": {
+      "ar": [
+        "قد تكون تهيئة نظام موجود أوفر من بناء تطبيق جديد.",
+        "تراخيص الربط ورسوم مزودي الرسائل والاستضافة خارج السعر ما لم تُذكر."
+      ],
+      "en": [
+        "Configuring an existing tool may be preferable to custom development.",
+        "Third-party subscription, messaging and hosting fees are separate unless included."
+      ]
+    },
+    "cta": {
+      "ar": "اعرض عملية محتاجة أتمتة",
+      "en": "Scope an automation bottleneck"
+    },
+    "image": "/images/mavvix/00-homepage/home-real-product-deliverables-showcase.webp",
+    "alt": {
+      "ar": "واجهة توضيحية لحالات العمليات ومهام الفريق",
+      "en": "Illustrative workflow and team handoff view"
+    }
+  },
+  "store-setup": {
+    "eyebrow": {
+      "ar": "تجهيز المتجر للتشغيل",
+      "en": "Store launch readiness"
+    },
+    "hook": {
+      "ar": "المتجر مش جاهز للبيع لمجرد إن الصور والأسعار ظهرت.",
+      "en": "A published catalog is not the same as an order-ready store."
+    },
+    "pain": {
+      "ar": [
+        "سياسات الشحن والدفع والاستبدال غير واضحة وقت الطلب.",
+        "تغيرات المنتجات والمخزون بتظهر بصورة غير متسقة.",
+        "المالك مش متأكد إن إشعارات الطلبات بتوصل للفريق."
+      ],
+      "en": [
+        "Shipping, payment and returns terms are unclear at checkout.",
+        "Product variants and inventory do not stay consistent.",
+        "The team has not tested its order and notification journey end to end."
+      ]
+    },
+    "journey": {
+      "ar": [
+        "نراجع فئات المنتجات والخيارات وأسعار الشحن والدفع.",
+        "نجهز صفحات المنتج والموبايل والسياسات وفق المعلومات المؤكدة.",
+        "نختبر طلبًا تجريبيًا وإشعار الاستلام وحالات الفشل.",
+        "نسلّم دليل إدارة المنتجات والطلبات والصلاحيات."
+      ],
+      "en": [
+        "Review categories, variants, fulfillment, payment and shipping requirements.",
+        "Configure product pages, mobile usability and verified store policies.",
+        "Run test orders, notification delivery and failure scenarios.",
+        "Hand over admin access, catalog and order management procedures."
+      ]
+    },
+    "deliver": {
+      "ar": [
+        "قائمة تحقق قبل الإطلاق تشمل الشحن والدفع والمرتجعات.",
+        "تهيئة أساسية للمنتجات والأقسام ضمن حجم متفق عليه.",
+        "اختبار إتمام الطلب من الهاتف حتى إشعار المسؤول.",
+        "خطوات تشغيل للتحديث والمتابعة والنسخ الاحتياطي عند توفرها."
+      ],
+      "en": [
+        "Launch checklist for payment, delivery and returns.",
+        "Agreed catalog and category setup scope.",
+        "Mobile end-to-end order and staff notification checks.",
+        "Handover steps for ongoing catalog and order maintenance."
+      ]
+    },
+    "limits": {
+      "ar": [
+        "تصوير المنتجات وكتابة مئات الأوصاف ليست ضمن التهيئة الأساسية تلقائيًا.",
+        "المنصة وبوابة الدفع والشحن ورسوم الاشتراكات تابعة لمزود الخدمة."
+      ],
+      "en": [
+        "Photography and large-scale product copywriting require separate scope.",
+        "Platform, payment, fulfillment and subscription charges are vendor-dependent."
+      ]
+    },
+    "cta": {
+      "ar": "راجع جاهزية متجرك",
+      "en": "Review my store launch"
+    },
+    "image": "/images/mavvix/06-ecommerce/ecommerce-orders-fulfillment-dashboard.webp",
+    "alt": {
+      "ar": "لوحة توضيحية لمتابعة الطلبات وتجهيز المتجر",
+      "en": "Illustrative e-commerce order and fulfillment dashboard"
+    }
   }
 };
 export const solutionConversionBriefs:Record<string,ConversionBrief>={

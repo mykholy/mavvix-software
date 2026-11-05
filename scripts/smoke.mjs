@@ -54,6 +54,11 @@ try{
  await check("/feed.xml",["<rss","ecommerce-order-confirmation-reduce-returns","clinic-appointment-no-show-whatsapp-reminders","repair-center-ticket-tracking-whatsapp-customer-updates","pos-inventory-small-retail-business-guide","company-website-no-leads-landing-page-fix"]);
  await check("/ar/insights/ecommerce-order-confirmation-reduce-returns",["BlogPosting","/ar/services/ecommerce-stores"]);
  await check("/en/insights/company-website-no-leads-landing-page-fix",["BlogPosting","/en/services/business-websites"]);
+ await check("/ar/markets",["تطوير برمجيات وأنظمة أعمال","/ar/markets/saudi-arabia","/ar/markets/united-arab-emirates"]);
+ await check("/en/markets",["Software and automation for Gulf","/en/markets/saudi-arabia","/en/markets/united-arab-emirates"]);
+ await check("/ar/markets/saudi-arabia",["السعودية","/ar/contact","BreadcrumbList","FAQPage"]);
+ await check("/en/markets/united-arab-emirates",["Dubai","/en/markets","FAQPage","cta_placement"]);
+ await check("/sitemap.xml",["/ar/markets/saudi-arabia","/en/markets/saudi-arabia","/ar/markets/united-arab-emirates","/en/markets/united-arab-emirates"]);
  const bad=await fetch(base+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({locale:"en",name:"Test Lead",phone:"+201000000000",businessType:"Test Business",requestedService:"Software development",budget:"Test budget",contentReady:"Ready",startTime:"Soon",description:"Testing absent lead webhook handling",preferredContact:"Email"})});
  if(!process.env.LEADS_WEBHOOK_URL && bad.status!==503)throw new Error("Contact endpoint must not accept leads silently; status "+bad.status);
  const capability=await fetch(base+"/api/leads");

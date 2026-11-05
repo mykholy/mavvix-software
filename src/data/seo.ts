@@ -11,8 +11,8 @@ export const seoEntries: Record<SeoKey, SeoEntry> = {
       en: "Mavvix Software | Websites, Business Systems & Automation",
     },
     description: {
-      ar: "مافكس تطور مواقع وصفحات هبوط ومتاجر وأنظمة أعمال، وتربط الاستفسارات والحجوزات والمتابعة بأتمتة وتكاملات تناسب نشاطك في مصر.",
-      en: "Mavvix builds websites, landing pages, e-commerce stores and business systems with practical automation, Laravel APIs and clear delivery scope.",
+      ar: "مافكس تطور مواقع ومتاجر وأنظمة أعمال وأتمتة للشركات في مصر، مع تنفيذ برمجي عن بُعد للسعودية والإمارات وربط الاستفسارات والعملاء.",
+      en: "Mavvix builds websites, stores, Laravel business systems and automation in Egypt, with scoped remote development for Saudi Arabia and UAE teams.",
     },
     keywords,
   },

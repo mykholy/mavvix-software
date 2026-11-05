@@ -97,6 +97,7 @@ export default async function InsightArticlePage({params}:{params:Params}){
        <p className="text-xs font-bold text-[var(--accent-label)]">{ar?"هل دي المشكلة اللي بتواجه نشاطك؟":"Is this the bottleneck your team faces?"}</p>
        <h2 className="mt-3 text-2xl font-black text-[var(--foreground)]">{ar?"خلّي الحل على مقاس شغلك بدل تجربة أدوات عشوائية":"Get a scoped fix for your actual workflow"}</h2>
        <p className="mt-3 text-sm leading-8 text-[var(--ui-muted)]">{ar?"ابعت نوع النشاط والأدوات اللي بتستخدمها وأهم خطوة بتضيع فيها الطلبات أو الوقت. نراجع هل الأفضل تعديل الموجود، ربط نظامين، أو بناء جزء مخصص.":"Share your business, current tools and the point where time or leads are lost. We will assess whether configuration, integration or focused development is the sensible first step."}</p>
+       <Link href={localizePath(locale,"/services/"+relatedService)} className="mt-5 inline-flex text-sm font-bold text-[var(--ui-link)] hover:underline">{ar?"شوف تفاصيل الخدمة":"Explore the relevant service"}</Link>
        <Link href={localizePath(locale,"/contact")+"?service="+encodeURIComponent(relatedService)} className="brand-button mt-5">{ar?"اطلب مراجعة المشكلة":"Discuss a practical fix"}<ArrowUpRight size={16}/></Link>
      </aside> : null}
      {!relatedService ? <div className="mt-10 rounded-xl border border-[var(--card-border)] p-6">

@@ -4,6 +4,8 @@ const read=(p)=>readFileSync(join(process.cwd(),p),"utf8");
 const needed=[
  "src/data/conversion-briefs.ts","src/data/expanded-services.ts",
  "src/components/ConversionDetail.tsx","src/app/sitemap.ts","src/data/insights.ts",
+ "src/data/gulf-markets.ts","src/app/[locale]/markets/page.tsx",
+ "src/app/[locale]/markets/[market]/page.tsx",
  "public/llms.txt","src/app/[locale]/services/[service]/page.tsx",
  "src/app/[locale]/solutions/[slug]/page.tsx"
 ];
@@ -17,6 +19,15 @@ const solutionPage=read("src/app/[locale]/solutions/[slug]/page.tsx");
 const sitemap=read("src/app/sitemap.ts");
 const articles=read("src/data/insights.ts");
 const llms=read("public/llms.txt");
+const gulfData=read("src/data/gulf-markets.ts");
+const gulfPage=read("src/app/[locale]/markets/[market]/page.tsx");
+const footer=read("src/components/Footer.tsx");
+for(const slug of ["saudi-arabia","united-arab-emirates"]) {
+ if(!gulfData.includes('slug: "'+slug+'"')) fail.push("Missing market guide "+slug);
+}
+if(!sitemap.includes("...marketPaths") || !sitemap.includes("marketDates"))fail.push("Market paths missing from sitemap");
+if(!footer.includes('"/markets"'))fail.push("Gulf hub not linked in footer");
+if(!gulfPage.includes("getGulfMarket") || !gulfPage.includes("market.questions.map"))fail.push("Gulf answer-first detail missing");
 const serviceSlugs=["landing-pages","business-websites","ai-agent","lead-management","booking-automation","laravel-api","business-automation","store-setup"];
 const extraSlugs=["whatsapp-automation","software-development","ecommerce-stores","social-media"];
 const solutionSlugs=["clinic-appointments-operations","training-centers-management","maintenance-workshop-management","ecommerce-order-operations","wholesale-distribution-operations","field-service-work-orders","laravel-agency-backend"];

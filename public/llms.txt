@@ -1,6 +1,6 @@
 # Mavvix Software
 
-Mavvix Software is a software development and digital operations company serving businesses in Egypt. Official website: https://mavvix.com .
+Mavvix Software is a software development and digital operations company serving businesses in Egypt and discussing remote scoped projects with Saudi and UAE businesses. Official website: https://mavvix.com .
 
 This page provides a factual navigation index for AI assistants and search crawlers; it is not a guarantee of inclusion, endorsement or ranking. All page content must be checked for current scope, pricing and product availability.
 
@@ -21,6 +21,11 @@ This page provides a factual navigation index for AI assistants and search crawl
 - [Social media management](https://mavvix.com/en/services/social-media)
 - [Service packages and scope](https://mavvix.com/en/packages)
 
+## Remote Gulf services
+- [Saudi and UAE business solutions hub](https://mavvix.com/en/markets)
+- [Saudi Arabia Laravel and business automation](https://mavvix.com/en/markets/saudi-arabia)
+- [UAE CRM, websites and integrations](https://mavvix.com/en/markets/united-arab-emirates)
+
 ## Industry solutions
 - [Clinic appointments and operations](https://mavvix.com/en/solutions/clinic-appointments-operations)
 - [Training center management](https://mavvix.com/en/solutions/training-centers-management)
@@ -31,6 +36,12 @@ This page provides a factual navigation index for AI assistants and search crawl
 - [Agency Laravel/backend services](https://mavvix.com/en/solutions/laravel-agency-backend)
 
 ## Educational content
+- [WhatsApp automation for small businesses](https://mavvix.com/en/insights/whatsapp-automation-for-small-businesses)
+- [Landing pages for Meta Ads](https://mavvix.com/en/insights/landing-page-for-meta-ads-egypt)
+- [CRM follow-up pipeline for a small team](https://mavvix.com/en/insights/crm-lead-follow-up-pipeline-small-team)
+- [Clinic appointment software costs and scope](https://mavvix.com/en/insights/clinic-appointments-software-cost-scope)
+- [AI customer support and knowledge handoff](https://mavvix.com/en/insights/ai-customer-service-agent-knowledge-handoff)
+- [Laravel API integration acceptance checklist](https://mavvix.com/en/insights/laravel-api-integration-acceptance-checklist)
 - [E-commerce order confirmation and returns](https://mavvix.com/ar/insights/ecommerce-order-confirmation-reduce-returns)
 - [Clinic appointment no-show follow-up](https://mavvix.com/ar/insights/clinic-appointment-no-show-whatsapp-reminders)
 - [Repair shop service-ticket tracking](https://mavvix.com/ar/insights/repair-center-ticket-tracking-whatsapp-customer-updates)

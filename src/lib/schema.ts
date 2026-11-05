@@ -70,10 +70,12 @@ export function getSiteSchema(locale: Locale) {
           addressRegion: "Cairo",
           addressCountry: "EG",
         },
-        areaServed: {
-          "@type": "Country",
-          name: "Egypt",
-        },
+        // Egypt is the operating location; Saudi/UAE projects are delivered remotely.
+        areaServed: [
+          { "@type": "Country", name: "Egypt" },
+          { "@type": "Country", name: "Saudi Arabia" },
+          { "@type": "Country", name: "United Arab Emirates" },
+        ],
       },
       {
         "@type": "WebSite",
