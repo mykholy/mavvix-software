@@ -33,6 +33,10 @@ assert.match(ga,/page_location:pageLocation/);
 assert.match(layout,/SiteAnalytics locale=\{locale\}/);
 assert.match(bridge,/window.gtag\("event", action/);
 assert.match(tracking,/allowedDimensions/);
+assert.match(tracking,/key === "source" \? "cta_placement" : key/);
+assert.match(bridge,/cta_placement: element.getAttribute/);
+assert.match(bridge,/cta_placement:props.cta_placement/);
+assert.doesNotMatch(bridge,/source:props\.source/);
 for (const forbidden of ["phone","email","description","name","referrer","utmTerm"]) {
   assert.ok(!tracking.includes('allowedDimensions.add("'+forbidden+'")'),"Unsafe dimension");
 }
