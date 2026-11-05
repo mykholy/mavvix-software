@@ -94,7 +94,7 @@ export default async function MarketDetail({ params }: { params: MarketParams })
             <TrackedWhatsAppLink
               locale={locale}
               intent="software"
-              source={"organic_market_" + slug}
+              source={"gulf_market_" + slug}
               message={whatsappMessage}
               className="inline-flex min-h-12 items-center rounded-xl bg-teal-300 px-6 py-3 font-bold text-slate-950 hover:bg-teal-200"
             >
