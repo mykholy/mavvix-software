@@ -15,14 +15,14 @@ const trackingBridgeScript = `
     var props = {
       event: action,
       locale: element.getAttribute("data-track-locale") || undefined,
-      source: element.getAttribute("data-track-source") || undefined,
+      cta_placement: element.getAttribute("data-track-source") || undefined,
       intent: element.getAttribute("data-track-intent") || undefined
     };
     window.dataLayer.push(props);
     var consented = false;
     try {consented = localStorage.getItem("mavvix-analytics-consent-v1") === "accepted";} catch(e) {}
     if (consented && typeof window.gtag === "function") {
-      window.gtag("event", action, {locale:props.locale,source:props.source,intent:props.intent});
+      window.gtag("event", action, {locale:props.locale,cta_placement:props.cta_placement,intent:props.intent});
     }
   }, true);
 })();
