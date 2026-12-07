@@ -56,6 +56,7 @@ export function AdminLogin() {
 export function AdminLeads() {
   const [rows, setRows] = useState<Lead[]>([]);
   const [status, setStatus] = useState("");
+  const [kind, setKind] = useState("");
   const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(false);
@@ -65,13 +66,13 @@ export function AdminLeads() {
   const load = useCallback(async () => {
     setBusy(true); setError("");
     try {
-      const res = await fetch("/api/admin/leads?status=" + encodeURIComponent(status) + "&offset=" + offset, { cache: "no-store" });
+      const res = await fetch("/api/admin/leads?status=" + encodeURIComponent(status) + "&kind=" + encodeURIComponent(kind) + "&offset=" + offset, { cache: "no-store" });
       if (res.status === 401) { window.location.assign("/admin/login"); return; }
       if (!res.ok) throw new Error("تعذر تحميل طلبات العملاء. حاول مرة أخرى.");
       const result = await res.json(); setRows(result.data); setHasMore(result.hasMore);
     } catch (e) { setRows([]); setHasMore(false); setError(e instanceof Error ? e.message : "تعذر الاتصال"); }
     finally { setBusy(false); }
-  }, [status, offset]);
+  }, [status, kind, offset]);
   useEffect(() => { void load(); }, [load]);
   const visible = useMemo(() => {
     const q = search.trim().toLocaleLowerCase();
@@ -98,13 +99,18 @@ export function AdminLeads() {
       </div>
       <Link href="/admin/dashboard" className="inline-flex items-center gap-2 rounded-xl border border-[#cbdcf2] bg-white px-4 py-3 text-sm font-bold text-[#1765cc] hover:bg-blue-50">العودة للإحصائيات <ArrowLeft size={16}/></Link>
     </div>
-    <div className="grid gap-3 rounded-[22px] border border-[#e3eaf3] bg-white p-5 shadow-sm lg:grid-cols-[1fr_auto_auto]">
+    <div className="grid gap-3 rounded-[22px] border border-[#e3eaf3] bg-white p-5 shadow-sm lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
       <label className="relative block">
         <span className="sr-only">ابحث في الطلبات المعروضة</span>
         <Search size={17} className="pointer-events-none absolute right-3 top-3.5 text-slate-400"/>
         <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ابحث في الطلبات المعروضة بالاسم أو الهاتف أو الخدمة…"
           className="w-full rounded-xl border border-slate-200 bg-[#f8fafc] py-3 pr-10 pl-4 text-sm text-[#132b4b]"/>
         <small className="mt-1 block text-[11px] text-slate-400">البحث داخل الصفحة الحالية (50 طلبًا كحد أقصى).</small>
+      </label>
+      <label className="text-xs font-bold text-slate-600">نوع الطلب
+        <select value={kind} onChange={e=>{setKind(e.target.value);setOffset(0);setSearch("");}} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#132b4b]">
+          <option value="">جميع الطلبات</option><option value="customer">عملاء الخدمات</option><option value="referral">مسوقون بالعمولة</option><option value="agency">شركاء الوكالات</option>
+        </select>
       </label>
       <label className="text-xs font-bold text-slate-600">الحالة
         <select value={status} onChange={e=>{setStatus(e.target.value);setOffset(0);setSearch("");}}
@@ -114,7 +120,7 @@ export function AdminLeads() {
       </label>
       <div className="flex flex-wrap items-end gap-2">
         <button onClick={()=>void load()} disabled={busy} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-[#1765cc] disabled:opacity-50"><RefreshCw size={16}/> تحديث</button>
-        <a href={"/api/admin/leads?format=csv&status="+encodeURIComponent(status)+"&offset="+offset} className="inline-flex items-center gap-2 rounded-xl bg-[#1769ed] px-4 py-3 text-sm font-bold text-white hover:bg-[#095bd2]"><Download size={16}/> تصدير CSV</a>
+        <a href={"/api/admin/leads?format=csv&status="+encodeURIComponent(status)+"&kind="+encodeURIComponent(kind)+"&offset="+offset} className="inline-flex items-center gap-2 rounded-xl bg-[#1769ed] px-4 py-3 text-sm font-bold text-white hover:bg-[#095bd2]"><Download size={16}/> تصدير CSV</a>
       </div>
     </div>
     {error ? <p role="alert" className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">{error}</p> : null}
@@ -126,7 +132,7 @@ export function AdminLeads() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#e9f2ff] text-[#1a6ae2]"><UserRound size={22}/></span>
-          <div className="min-w-0"><h2 className="truncate text-lg font-black text-[#183456]">{row.data.name}</h2><p className="mt-1 text-xs text-slate-500">{dt(row.created_at)} · {row.lead_type==="partner"?"شراكة":"طلب خدمة"}</p></div>
+          <div className="min-w-0"><h2 className="truncate text-lg font-black text-[#183456]">{row.data.name}</h2><p className="mt-1 text-xs text-slate-500">{dt(row.created_at)} · {row.lead_type==="partner"?"شريك وكالة":row.data.requestedService==="Referral partner application"?"مسوق بالعمولة":"طلب خدمة"}</p></div>
         </div>
         <label className="text-xs font-bold text-slate-500">الحالة
           <select value={row.status} aria-label={"حالة طلب "+row.data.name} disabled={busy||saving===row.id}
