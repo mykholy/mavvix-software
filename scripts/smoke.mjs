@@ -40,6 +40,15 @@ try{
  await check("/ar/offers",["3,900","5,900","8,900","7,900","5,000","/ar/contact"]);
  await check("/en/offers",["landing page","Lead intake","5,000"]);
  await check("/ar/portfolio",["Unsplash","حلول حسب القطاع"]);
+ for (const locale of ["ar","en"]) {
+  for (const sector of ["home-care","travel","construction"]) {
+   await check("/"+locale+"/campaigns/"+sector,['lang="'+locale+'"','dir="'+(locale==="ar"?"rtl":"ltr")+'"','noindex','id="request"',"/"+locale+"/demos/lead-flow","/"+locale+"/offers",locale==="ar"?"اسم الشركة":"Company name"]);
+  }
+  await check("/"+locale+"/referral-partners",['noindex','id="apply"',locale==="ar"?"إرسال طلب الانضمام":"Submit application"]);
+ }
+ const unknownSector=await fetch(base+"/en/campaigns/not-a-sector",{redirect:"manual"});
+ if(unknownSector.status!==404)throw new Error("Unknown campaign sector should be 404");
+
  await check("/ar/solutions/maintenance-workshop-management",["Unsplash","نطاق الحل اللي يستحق التقييم"]);
  await check("/en/solutions/training-centers-management",["Unsplash","What a useful scope should include"]);
  await check("/en/portfolio",["Unsplash","Industry solutions"]);
