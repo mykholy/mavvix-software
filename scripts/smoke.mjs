@@ -42,7 +42,7 @@ try{
  await check("/ar/portfolio",["Unsplash","حلول حسب القطاع"]);
  for (const locale of ["ar","en"]) {
   for (const sector of ["home-care","travel","construction"]) {
-   await check("/"+locale+"/campaigns/"+sector,['lang="'+locale+'"','dir="'+(locale==="ar"?"rtl":"ltr")+'"','noindex','id="request"',"/"+locale+"/demos/lead-flow","/"+locale+"/offers",locale==="ar"?"اسم الشركة":"Company name"]);
+   await check("/"+locale+"/campaigns/"+sector,['lang="'+locale+'"','dir="'+(locale==="ar"?"rtl":"ltr")+'"','noindex','id="request"','data-campaign-preview','MAVVIX / PRODUCT WALKTHROUGH',"/"+locale+"/demos/lead-flow","/"+locale+"/offers",locale==="ar"?"اسم الشركة":"Company name"]);
   }
   await check("/"+locale+"/referral-partners",['noindex','id="apply"',locale==="ar"?"إرسال طلب الانضمام":"Submit application"]);
  }
