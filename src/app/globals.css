@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --font-ui: var(--font-mavvix-english, "Manrope"), var(--font-mavvix-arabic, "Tajawal"), system-ui, sans-serif;
   --brand-blue: #1667f5;
   --brand-cyan: #0bbfc7;
   --brand-ink: #0b1220;
@@ -39,12 +40,18 @@ html[data-theme="dark"] {
   --color-surface-primary: var(--surface-primary);
   --color-surface-secondary: var(--surface-secondary);
   --color-surface-deep: var(--surface-deep);
-  --font-sans: "Inter", "IBM Plex Sans Arabic", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ui);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: "Inter", "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif; font-feature-settings: "kern"; text-rendering: optimizeLegibility; }
-html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, system-ui, sans-serif; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-ui); font-feature-settings: "kern"; text-rendering: optimizeLegibility; }
+html[lang="ar"] { --font-ui: var(--font-mavvix-arabic, "Tajawal"), var(--font-mavvix-english, "Manrope"), Tahoma, system-ui, sans-serif; }
+html[lang="ar"] body { line-height: 1.7; }
+body { font-synthesis-weight: none; }
+button, input, select, textarea { font-family: inherit; }
+html[lang="ar"] :is(h1,h2,h3,h4,p,button,a,label,summary) { letter-spacing: normal; }
+html[lang="en"] :is(h1,h2,h3,h4) { font-weight: 800; }
+html[lang="en"] .font-black { font-weight: 800; }
 ::selection { background: #1c7cf04a; color: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
@@ -58,7 +65,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .brand-eyebrow { display: inline-flex; gap:.65rem; align-items:center; color:var(--ui-link); font-size:.72rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
 .brand-eyebrow::before { content:""; display:block; width:24px; height:2px; background: #16bfd4; }
 .brand-heading { color:var(--foreground); font-size: clamp(2rem,3.7vw,3.2rem); line-height:1.23; letter-spacing:-.035em; font-weight:900; }
-html[lang="ar"] .brand-heading { letter-spacing: -.02em; line-height:1.45; }
+html[lang="ar"] .brand-heading { letter-spacing: normal; line-height:1.4; }
 .brand-body { color: var(--ui-muted); line-height:1.85; }
 .brand-card { background:var(--card); color:var(--foreground); border: 1px solid var(--card-border); border-radius:1.35rem; box-shadow:0 6px 27px #071d3b07; }
 .brand-card:hover { border-color:#82b2f0; }
