@@ -52,6 +52,12 @@ try {
   result=await r.json();assert.equal(result.data.length,3);
   assert.ok(result.data.some(x=>x.data.description.includes('CAMPAIGN: home-care')&&x.data.description.includes('Company: Fixture Business')));
   assert.ok(result.data.some(x=>x.data.requestedService==='Referral partner application'&&x.data.description.startsWith('REFERRAL_PARTNER_APPLICATION')));
+  r=await fetch(base+'/api/admin/leads?kind=referral',{headers:{Cookie:cookie}});assert.equal(r.status,200);
+  result=await r.json();assert.equal(result.data.length,1);assert.equal(result.data[0].data.requestedService,'Referral partner application');
+  r=await fetch(base+'/api/admin/leads?kind=customer',{headers:{Cookie:cookie}});assert.equal(r.status,200);assert.equal((await r.json()).data.length,2);
+  r=await fetch(base+'/api/admin/leads?kind=agency',{headers:{Cookie:cookie}});assert.equal(r.status,200);assert.equal((await r.json()).data.length,0);
+  r=await fetch(base+'/api/admin/leads?kind=invalid',{headers:{Cookie:cookie}});assert.equal(r.status,400);
+  r=await fetch(base+'/api/admin/leads?kind=referral&format=csv',{headers:{Cookie:cookie}});assert.equal(r.status,200);assert.ok((await r.text()).includes('REFERRAL_PARTNER_APPLICATION'));
   for(let i=0;i<2;i++){r=await post({...payload,name:'Another '+i});assert.equal(r.status,201);}
   r=await post({...payload,name:'Blocked'});assert.equal(r.status,429);
   r=await fetch(base+'/api/admin/leads?status=invalid',{headers:{Cookie:cookie}});assert.equal(r.status,400);
