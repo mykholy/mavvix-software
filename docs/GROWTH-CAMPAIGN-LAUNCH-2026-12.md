@@ -22,3 +22,9 @@
 - Added a campaign-only qualification flag to ContactForm: business type, budget and timing visible and required on campaign pages; original contact behavior unchanged. This is client-side qualification; server-side validation for campaign context and company/decision-maker fields remain a launch gate.
 - No public rates advertised until partner terms are approved. No campaign spend or production deployment authorized.
 - Before merge: verify backend remote intake compatibility, test validation, failure/retry/idempotency and event separation, mobile/desktop RTL/LTR, and actual form receipts on staging. Add authorized screenshots and approved price, then confirm real conversion flow. No full partner ledger, accounts or payout automation in this PR.
+
+## Latest UI and QA pass
+- Website Checks #110 passed before this UI revision. Growth context server validation and company/decision-role fields are now implemented; HTTP regression tests were added and passed in prior CI.
+- Sector hero now renders a real interactive local simulation of website, service selection, request and dashboard using sector-specific content and colors. Clearly labeled synthetic data; no lead submission or customer branding. Referral hero includes service tiles and stronger application CTA.
+- Added campaign-browser-audit.mjs and a dedicated pull-request workflow: 8 routes × 4 widths (320/390/768/1440) × 2 themes = 64 scenarios. Checks RTL/LTR, theme, form presence, horizontal overflow, browser errors and the three interactive demo steps. Screenshots for 390/1440 uploaded as CI artifacts. The test blocks lead POSTs; no real records created. Browser checks are not a substitute for visual human review.
+- Before publishing: inspect screenshots, confirm latest CI, secure rights to actual project captures, approve pricing/commission, verify real staging CRM receipt and source routing. No paid ads or deployment.
