@@ -21,9 +21,11 @@ try {
   await page.route("**/api/leads",async r=>{if(r.request().method()!=="GET")await r.abort();else await r.fulfill({json:{enabled:true}});});
   const label=[locale,route.replaceAll("/","-"),width,theme].join("-");
   try {
-   const response=await page.goto(origin+"/"+locale+"/"+route,{waitUntil:"networkidle",timeout:30000});
+   const response=await page.goto(origin+"/"+locale+"/"+route,{waitUntil:"domcontentloaded",timeout:30000});
    assert.equal(response?.status(),200);
    assert.equal(await page.locator("html").getAttribute("dir"),locale==="ar"?"rtl":"ltr");
+   await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme);
+   await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
    assert.equal(await page.locator("h1").count(),1);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
@@ -34,12 +36,19 @@ try {
    if(route.startsWith("campaigns")){
     const demo=page.locator("[data-campaign-preview]");
     assert.equal(await demo.count(),1);
+    const qualification=target.locator("details").first();
+    assert.equal(await qualification.getAttribute("open"),"","Required qualification must be visible");
+    await qualification.locator("summary").click();
+    assert.equal(await qualification.evaluate(el=>el.open),true,"Required fields must not collapse");
+    assert.equal(await target.locator('input[autocomplete="organization"]').count(),1);
+
     await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).click();
     await demo.getByRole("button",{name:locale==="ar"?"محاكاة إرسال الطلب":"Simulate submission",exact:true}).click();
     await demo.getByRole("button",{name:locale==="ar"?"إعادة التجربة":"Restart demo",exact:true}).click();
     assert.ok(await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).isVisible());
    }
    assert.deepEqual(errors,[],"Uncaught browser errors");
+   await page.evaluate(()=>window.scrollTo(0,0));
    if(width===390||width===1440)await page.screenshot({path:folder+"/"+label+".png",fullPage:true,animations:"disabled"});
    passes++;console.log("PASS "+label);
   }catch(e){failures.push({label,error:String(e)});console.error("FAIL "+label+" "+e);}
