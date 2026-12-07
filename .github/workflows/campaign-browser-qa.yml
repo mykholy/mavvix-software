@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   campaign-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +20,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mavvix-browser-qa" --no-save --package-lock=false playwright@1.56.1
+          mkdir -p node_modules
+          test ! -e node_modules/playwright
+          ln -s "$RUNNER_TEMP/mavvix-browser-qa/node_modules/playwright" node_modules/playwright
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
       - name: Run local browser QA
         shell: bash
         run: |
