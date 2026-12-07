@@ -52,10 +52,12 @@ try {
     await form.locator('input[name="phone"]').fill("0000000000");
     await form.locator("textarea").fill("Disposable test request for a business website.");
     await form.locator('input[autocomplete="organization"]').fill("Fixture Company");
-    await form.getByLabel(ar?"دورك في اتخاذ القرار":"Decision-making role",{exact:true}).selectOption("owner");
-    await form.getByLabel(ar?"نوع النشاط":"Business type",{exact:true}).fill("Fixture business");
-    await form.getByLabel(ar?"الميزانية التقريبية":"Approximate budget",{exact:true}).selectOption({index:2});
-    await form.getByLabel(ar?"متى تريد البدء؟":"When do you want to start?",{exact:true}).selectOption({index:2});
+    const role=form.getByRole("combobox",{name:ar?"دورك في اتخاذ القرار":"Decision-making role",exact:true});
+    assert.equal(await role.getAttribute("name"),"role");
+    await role.selectOption("owner");
+    await form.locator('input[name="businessType"]').fill("Fixture business");
+    await form.locator('select[name="budget"]').selectOption({index:2});
+    await form.locator('select[name="startTime"]').selectOption({index:2});
    }else{
     await form.locator('input[name="name"]').fill("Fixture Partner");
     await form.locator('input[name="phone"]').fill("0000000000");
