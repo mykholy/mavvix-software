@@ -45,12 +45,12 @@ export default async function CampaignPage({params}:Props) {
  return <>
  <section className="relative overflow-hidden bg-[#08132D] text-[#F8FAFC]">
    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#1667f550,transparent_65%),radial-gradient(ellipse_at_bottom_left,#0bbfc725,transparent_60%)]"/>
-   <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+   <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-5 py-8 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
     <div><p className="text-sm font-bold tracking-wide text-[#67E8F9]">{data.tag}</p>
-    <h1 className="mt-5 max-w-3xl text-[clamp(2rem,4.5vw,3.75rem)] font-black leading-[1.25]">{data.title}</h1>
-    <p className="mt-6 max-w-xl text-lg leading-9 text-slate-300">{data.intro}</p>
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><a href="#request" className="rounded-xl bg-[#0954D5] px-6 py-4 text-center font-bold text-white">{ar?"اطلب عرض تنفيذ":"Request a proposal"}</a><Link href={"/"+locale+"/portfolio"} className="rounded-xl border border-white/30 px-6 py-4 text-center font-bold">{ar?"استكشف الحلول":"Explore solutions"}</Link></div>
-    <p className="mt-5 text-sm text-slate-300">{ar?"نتفق على نطاق العمل والسعر قبل بدء التنفيذ.":"Scope and pricing agreed before work begins."}</p></div>
+    <h1 className="mt-3 max-w-3xl sm:mt-3 sm:mt-5 text-[clamp(2rem,4.5vw,3.75rem)] font-black leading-[1.25]">{data.title}</h1>
+    <p className="mt-4 max-w-xl text-base leading-7 sm:text-lg sm:leading-9 text-slate-300">{data.intro}</p>
+    <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap"><a href="#request" className="rounded-xl bg-[#0954D5] px-6 py-4 text-center font-bold text-white">{ar?"اطلب عرض تنفيذ":"Request a proposal"}</a><Link href={"/"+locale+"/portfolio"} className="rounded-xl border border-white/30 px-6 py-4 text-center font-bold">{ar?"استكشف الحلول":"Explore solutions"}</Link></div>
+    <p className="mt-3 text-sm text-slate-300">{ar?"نتفق على نطاق العمل والسعر قبل بدء التنفيذ.":"Scope and pricing agreed before work begins."}</p></div>
     <CampaignProductPreview sector={getSector(sector)} locale={locale}/>
    </div>
  </section>
