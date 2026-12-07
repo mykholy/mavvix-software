@@ -7,6 +7,9 @@ on:
       - 'scripts/campaign-browser-audit.mjs'
       - 'scripts/campaign-browser-intake.mjs'
       - 'src/lib/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/check-security-versions.mjs'
       - '.github/workflows/campaign-browser-qa.yml'
 permissions:
   contents: read
@@ -63,5 +66,36 @@ jobs:
         with:
           name: campaign-browser-screenshots
           path: artifacts/campaign-qa/
+          if-no-files-found: warn
+          retention-days: 7
+
+  dependency-patch-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate reviewed patch candidate without modifying repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mavvix-patch" artifacts/dependency-patch
+          cp package.json package-lock.json "$RUNNER_TEMP/mavvix-patch/"
+          cd "$RUNNER_TEMP/mavvix-patch"
+          npm pkg set dependencies.next=15.5.29 dependencies.zod=4.6.6 devDependencies.eslint-config-next=15.5.29
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          npm audit --json > "$GITHUB_WORKSPACE/artifacts/dependency-patch/all.json" || true
+          npm audit --omit=dev --json > "$GITHUB_WORKSPACE/artifacts/dependency-patch/production.json" || true
+          cp package.json package-lock.json "$GITHUB_WORKSPACE/artifacts/dependency-patch/"
+          node -e 'const a=require(process.env.GITHUB_WORKSPACE+"/artifacts/dependency-patch/production.json"); if(!a.metadata || a.metadata.vulnerabilities.total!==0) process.exit(1)'
+      - name: Upload candidate for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-patch-candidate
+          path: artifacts/dependency-patch/
           if-no-files-found: warn
           retention-days: 7
