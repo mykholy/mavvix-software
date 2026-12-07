@@ -52,8 +52,8 @@ export const growthContextSchema = z.discriminatedUnion("kind", [
 ]);
 export type GrowthContext = z.infer<typeof growthContextSchema>;
 export function prepareGrowthContact(input: ContactLeadInput, raw:unknown, refererPath = ""): ContactLeadInput | null {
-  const attributionPath=input.attribution?.landingPage??"";
-  const page=[refererPath,attributionPath].find(p=>/^\/(ar|en)\/(campaigns\/|referral-partners(?:\/|$))/.test(p))??"";
+  // First-touch attribution can belong to an earlier page; use the current referer only.
+  const page=refererPath;
   const referral=input.requestedService==="Referral partner application"||input.businessType==="Referral partner"||/\/referral-partners(?:\/|$)/.test(page);
   const campaign=/\/campaigns\//.test(page);
   if(raw===undefined&&!referral&&!campaign)return input;
