@@ -16,6 +16,6 @@ export function newRecord(type: string, data: LeadData, requestKey: string, hash
 export function getStore(): Promise<{
   health(): Promise<boolean>; limit(key: string, maximum: number, window: number): Promise<boolean>;
   put(record: LeadRecord, actor: string): Promise<{ id: string; duplicate: boolean }>;
-  list(options?: { status?: string; offset?: number; limit?: number }): Promise<StoredLead[]>;
+  list(options?: { status?: string; kind?: string; offset?: number; limit?: number }): Promise<StoredLead[]>;
   update(id: string, status: string): Promise<boolean>;
 }>;
