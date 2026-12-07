@@ -8,9 +8,11 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const status = url.searchParams.get("status") || "";
+    const kind = url.searchParams.get("kind") || "";
+    if (kind && !["customer","agency","referral"].includes(kind)) return json({ok:false},400);
     const offset = Number(url.searchParams.get("offset") || 0);
     if ((status && !statuses.includes(status)) || !Number.isSafeInteger(offset) || offset < 0 || offset > 1_000_000) return json({ ok: false }, 400);
-    const rows = await (await getStore()).list({ status, offset, limit: 51 });
+    const rows = await (await getStore()).list({ status, kind, offset, limit: 51 });
     const data = rows.slice(0, 50);
     if (url.searchParams.get("format") === "csv") {
       const headers = ["id", "created_at", "status", "type", "name", "phone", "email", "service", "description", "campaign", "source"];
