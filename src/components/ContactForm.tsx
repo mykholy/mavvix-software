@@ -54,6 +54,7 @@ export function ContactForm({ locale, initialService = "", requireQualification 
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
   const requestIdRef = useRef("");
+  const submittingRef = useRef(false);
   const previousPayloadRef = useRef("");
   const [requestId, setRequestId] = useState("");
   const [checking, setChecking] = useState(true);
@@ -82,7 +83,7 @@ export function ContactForm({ locale, initialService = "", requireQualification 
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (checking || state === "sending" || state === "success") return;
+    if (checking || submittingRef.current || state === "sending" || state === "success") return;
     setError("");
     if (requireQualification && (!lead.businessType.trim() || !lead.budget || !lead.startTime || company.trim().length < 2 || !role || !campaignSector)) {
       setState("error");
@@ -119,6 +120,7 @@ export function ContactForm({ locale, initialService = "", requireQualification 
       return;
     }
 
+    submittingRef.current = true;
     setState("sending");
 
     try {
@@ -149,6 +151,8 @@ export function ContactForm({ locale, initialService = "", requireQualification 
       trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
       setState("error");
       setError(dict.common.submissionError);
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -160,20 +164,20 @@ export function ContactForm({ locale, initialService = "", requireQualification 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <Field label={dict.contact.name}><input className="form-field" name="name" autoComplete="name" required minLength={2} maxLength={100} value={lead.name} onChange={e => updateLead(setLead, "name", e.target.value)} /></Field>
         <Field label={dict.contact.phone}><input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required minLength={6} maxLength={32} value={lead.phone} onChange={e => updateLead(setLead, "phone", e.target.value)} /></Field>
-        <Field label={dict.contact.requestedService}><Select value={lead.requestedService} options={dict.contact.options.service} onChange={value => updateLead(setLead, "requestedService", value)} /></Field>
+        <Field label={dict.contact.requestedService}><Select name="requestedService" label={dict.contact.requestedService} value={lead.requestedService} options={dict.contact.options.service} onChange={value => updateLead(setLead, "requestedService", value)} /></Field>
         <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" maxLength={150} required={prefersEmail} value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
         <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={requireQualification ? 2700 : 3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
       </div>
       <details open={requireQualification || undefined} className="mt-5 rounded-xl border border-[var(--card-border)] p-4" onToggle={event=>{if(requireQualification&&!event.currentTarget.open)event.currentTarget.open=true;}}>
         <summary className={requireQualification?"font-bold cursor-default":"cursor-pointer font-bold"} onClick={event=>{if(requireQualification)event.preventDefault();}}>{requireQualification ? (locale === "ar" ? "بيانات تأهيل المشروع (مطلوبة)" : "Project qualification (required)") : (locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)")}</summary>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {requireQualification ? <><Field label={locale === "ar" ? "اسم الشركة" : "Company name"}><input className="form-field" autoComplete="organization" required minLength={2} maxLength={120} value={company} onChange={e=>setCompany(e.target.value)} /></Field><Field label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"}><select className="form-field" required value={role} onChange={e=>setRole(e.target.value)}><option value="">{locale==="ar"?"اختر":"Choose"}</option><option value="owner">{locale==="ar"?"صاحب الشركة":"Owner"}</option><option value="decision-maker">{locale==="ar"?"مسؤول عن القرار":"Decision-maker"}</option><option value="researcher">{locale==="ar"?"أجمع معلومات":"Researching options"}</option></select></Field></> : null}
-          <Field label={dict.contact.businessType}><input className="form-field" required={requireQualification} maxLength={140} value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
-          <Field label={dict.contact.budget}><Select required={requireQualification} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
+          {requireQualification ? <><Field label={locale === "ar" ? "اسم الشركة" : "Company name"}><input className="form-field" autoComplete="organization" required minLength={2} maxLength={120} value={company} onChange={e=>setCompany(e.target.value)} /></Field><Field label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"}><select className="form-field" name="role" aria-label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"} required value={role} onChange={e=>setRole(e.target.value)}><option value="">{locale==="ar"?"اختر":"Choose"}</option><option value="owner">{locale==="ar"?"صاحب الشركة":"Owner"}</option><option value="decision-maker">{locale==="ar"?"مسؤول عن القرار":"Decision-maker"}</option><option value="researcher">{locale==="ar"?"أجمع معلومات":"Researching options"}</option></select></Field></> : null}
+          <Field label={dict.contact.businessType}><input className="form-field" name="businessType" aria-label={dict.contact.businessType} required={requireQualification} maxLength={140} value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
+          <Field label={dict.contact.budget}><Select required={requireQualification} name="budget" label={dict.contact.budget} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
           <Field label={dict.contact.currentLink}><input className="form-field" maxLength={300} value={lead.currentLink} onChange={e => updateLead(setLead, "currentLink", e.target.value)} /></Field>
-          <Field label={dict.contact.contentReady}><Select required={false} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
-          <Field label={dict.contact.startTime}><Select required={requireQualification} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
-          <Field label={dict.contact.preferredContact}><Select required={false} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
+          <Field label={dict.contact.contentReady}><Select required={false} name="contentReady" label={dict.contact.contentReady} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
+          <Field label={dict.contact.startTime}><Select required={requireQualification} name="startTime" label={dict.contact.startTime} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
+          <Field label={dict.contact.preferredContact}><Select required={false} name="preferredContact" label={dict.contact.preferredContact} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
         </div>
       </details>
       <p className="mt-4 text-xs leading-6 text-[var(--ui-muted)]">{locale === "ar" ? "نستخدم بياناتك للرد على طلبك ومتابعته. لا تكتب كلمات مرور أو بيانات حساسة." : "We use your details to respond to and follow up on your enquiry. Do not include passwords or sensitive information."}</p>
@@ -267,14 +271,18 @@ function Select({
   options,
   onChange,
   required = true,
+  name,
+  label,
 }: {
+  name: string;
+  label: string;
   value: string;
   options: string[];
   required?: boolean;
   onChange: (value: string) => void;
 }) {
   return (
-    <select className="form-field" required={required} value={value} onChange={(event) => onChange(event.target.value)}>
+    <select className="form-field" name={name} aria-label={label} required={required} value={value} onChange={(event) => onChange(event.target.value)}>
       <option value="">
         -
       </option>
