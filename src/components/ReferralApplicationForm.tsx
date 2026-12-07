@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
-import { contactLeadSchema } from "@/lib/validation";
+import { contactLeadSchema, growthContextSchema } from "@/lib/validation";
 import { rememberLeadAttribution } from "@/lib/lead-attribution";
 import { createWhatsAppHref } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/tracking";
@@ -18,12 +18,15 @@ export function ReferralApplicationForm({locale}:{locale:Locale}) {
   const f=new FormData(event.currentTarget);
   const get=(k:string)=>String(f.get(k)??"").trim();
   if(get("fax")||get("consent")!=="yes") return;
+  setFallback("");
+  const context=growthContextSchema.safeParse({kind:"referral",region:get("region"),experience:get("experience"),role:get("role"),network:get("network"),consent:get("consent")==="yes"});
+  if(!context.success){setState("error");return;}
   const description=[ "REFERRAL_PARTNER_APPLICATION", "Region: "+get("region"), "Experience: "+get("experience"), "Role: "+get("role"), "Network: "+get("network"), "Commission-only cooperation acknowledged."].join("\n");
   const input={locale,name:get("name"),phone:get("phone"),email:get("email"),businessType:"Referral partner",requestedService:"Referral partner application",description,preferredContact:ar?"واتساب":"WhatsApp",attribution:rememberLeadAttribution()};
   const parsed=contactLeadSchema.safeParse(input);
   if(!parsed.success){setState("error");return;}
   setFallback(createWhatsAppHref([ar?"طلب الانضمام لبرنامج شركاء Mavvix":"Mavvix referral partner application",get("name"),get("phone"),description].join("\n")));
-  const body=JSON.stringify({...parsed.data,fax:""});
+  const body=JSON.stringify({...parsed.data,growthContext:context.data,fax:""});
   if(key.current.body!==body) key.current={body,id:crypto.randomUUID()};
   lock.current=true;setState("sending");
   try {
