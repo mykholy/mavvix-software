@@ -1,4 +1,4 @@
-import { contactLeadSchema, partnerLeadSchema } from "@/lib/validation";
+import { contactLeadSchema, partnerLeadSchema, prepareGrowthContact } from "@/lib/validation";
 import { actorHash, adminConfigured, getStore, newRecord, storageConfigured, StoreError } from "@/lib/leads/store.mjs";
 import { json, payloadHash, readJson, sameOrigin } from "@/lib/leads/http.mjs";
 import { ensureVisitorCookie } from "@/lib/leads/visitor.mjs";
@@ -23,8 +23,14 @@ export async function POST(request: Request) {
     const body = await readJson(request);
     if (!body || typeof body !== "object" || Array.isArray(body) || (typeof body.fax === "string" && body.fax.length)) return json({ ok: false, error: "Invalid lead details" }, 400);
     const contact = contactLeadSchema.safeParse(body);
-    const partner = contact.success ? null : partnerLeadSchema.safeParse(body);
-    const payload = contact.success ? { type: "contact", data: contact.data } : partner?.success ? { type: "partner", data: partner.data } : null;
+    let refererPath = "";
+    try {
+      const referer = new URL(request.headers.get("referer") || "");
+      if (referer.origin === new URL(process.env.NEXT_PUBLIC_SITE_URL || request.url).origin) refererPath = referer.pathname;
+    } catch { /* Referrer is optional and never trusted as authorization. */ }
+    const prepared = contact.success ? prepareGrowthContact(contact.data, body.growthContext, refererPath) : null;
+    const partner = contact.success || body.growthContext !== undefined ? null : partnerLeadSchema.safeParse(body);
+    const payload = prepared ? { type: "contact", data: prepared } : partner?.success ? { type: "partner", data: partner.data } : null;
     if (!payload) return json({ ok: false, error: "Invalid lead details" }, 400);
     const requestId = request.headers.get("idempotency-key") || "";
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) return json({ ok: false, error: "A valid request key is required" }, 400);
