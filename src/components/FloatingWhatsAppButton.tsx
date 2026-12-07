@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { getDictionary } from "@/data/dictionary";
 import { Locale } from "@/lib/types";
@@ -9,6 +12,9 @@ type FloatingWhatsAppButtonProps = {
 
 export function FloatingWhatsAppButton({ locale }: FloatingWhatsAppButtonProps) {
   const dict = getDictionary(locale);
+  const pathname = usePathname();
+  // Campaign pages prioritize their dedicated conversion forms, not a floating chat overlay.
+  if (/^\/(ar|en)\/(campaigns\/[^/]+|referral-partners)\/?$/.test(pathname ?? "")) return null;
 
   return (
     <TrackedWhatsAppLink
