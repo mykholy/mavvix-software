@@ -25,7 +25,15 @@ try {
    assert.equal(response?.status(),200);
    assert.equal(await page.locator("html").getAttribute("dir"),locale==="ar"?"rtl":"ltr");
    await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme);
-   await page.evaluate(()=>document.fonts.ready);
+   const fontResult=await page.evaluate(async locale=>{
+    await document.fonts.ready;
+    const family=getComputedStyle(document.body).fontFamily.split(",")[0].trim();
+    const expected=locale==="ar"?"tajawal":"manrope";
+    const faces=await document.fonts.load("700 18px "+family,locale==="ar"?"مافكس للبرمجيات":"Mavvix Software");
+    return {family,expected,loaded:faces.filter(f=>f.status==="loaded").length};
+   },locale);
+   assert.ok(fontResult.family.toLowerCase().includes(fontResult.expected),"Unexpected typeface: "+fontResult.family);
+   assert.ok(fontResult.loaded>0,"Typeface must actually load");
    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
    assert.equal(await page.locator("h1").count(),1);
    assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover campaign controls");
