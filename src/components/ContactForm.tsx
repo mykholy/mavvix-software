@@ -13,6 +13,7 @@ import { siteConfig } from "@/lib/site";
 type ContactFormProps = {
   locale: Locale;
   initialService?: string;
+  requireQualification?: boolean;
 };
 
 type FormState = "idle" | "sending" | "success" | "error" | "handoff";
@@ -46,7 +47,7 @@ function createInitialLead(locale: Locale, initialService = ""): LeadState {
   };
 }
 
-export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
+export function ContactForm({ locale, initialService = "", requireQualification = false }: ContactFormProps) {
   const dict = getDictionary(locale);
   const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale, initialService));
   const [state, setState] = useState<FormState>("idle");
@@ -80,6 +81,11 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
     event.preventDefault();
     if (checking || state === "sending" || state === "success") return;
     setError("");
+    if (requireQualification && (!lead.businessType.trim() || !lead.budget || !lead.startTime)) {
+      setState("error");
+      setError(locale === "ar" ? "حدد نشاط الشركة والميزانية وموعد التنفيذ." : "Please specify your business, budget and timeline.");
+      return;
+    }
 
     const payload: ContactLeadInput = {
       ...lead,
@@ -153,14 +159,14 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
         <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
         <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
       </div>
-      <details className="mt-5 rounded-xl border border-[var(--card-border)] p-4">
-        <summary className="cursor-pointer font-bold">{locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)"}</summary>
+      <details open={requireQualification || undefined} className="mt-5 rounded-xl border border-[var(--card-border)] p-4">
+        <summary className="cursor-pointer font-bold">{requireQualification ? (locale === "ar" ? "بيانات تأهيل المشروع (مطلوبة)" : "Project qualification (required)") : (locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)")}</summary>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <Field label={dict.contact.businessType}><input className="form-field" value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
-          <Field label={dict.contact.budget}><Select required={false} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
+          <Field label={dict.contact.businessType}><input className="form-field" required={requireQualification} value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
+          <Field label={dict.contact.budget}><Select required={requireQualification} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
           <Field label={dict.contact.currentLink}><input className="form-field" value={lead.currentLink} onChange={e => updateLead(setLead, "currentLink", e.target.value)} /></Field>
           <Field label={dict.contact.contentReady}><Select required={false} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
-          <Field label={dict.contact.startTime}><Select required={false} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
+          <Field label={dict.contact.startTime}><Select required={requireQualification} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
           <Field label={dict.contact.preferredContact}><Select required={false} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
         </div>
       </details>
