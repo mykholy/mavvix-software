@@ -5,6 +5,8 @@ on:
       - 'src/app/**'
       - 'src/components/**'
       - 'scripts/campaign-browser-audit.mjs'
+      - 'scripts/campaign-browser-intake.mjs'
+      - 'src/lib/**'
       - '.github/workflows/campaign-browser-qa.yml'
 permissions:
   contents: read
@@ -40,6 +42,8 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:4178/robots.txt >/dev/null
           SITE_AUDIT_ORIGIN=http://127.0.0.1:4178 node scripts/campaign-browser-audit.mjs
+      - name: Verify real local form intake and retry
+        run: node scripts/campaign-browser-intake.mjs
       - name: Upload campaign screenshots
         if: always()
         uses: actions/upload-artifact@v4
