@@ -28,6 +28,7 @@ try {
    await page.evaluate(()=>document.fonts.ready);
    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
    assert.equal(await page.locator("h1").count(),1);
+   assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover campaign controls");
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,"Horizontal overflow");
    const target=page.locator(route.startsWith("campaigns")?"#request":"#apply");
