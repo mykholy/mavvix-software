@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity, ArrowLeft, ArrowUpLeft, BarChart3, CheckCircle2, Clock3,
@@ -13,7 +13,7 @@ type Ga = { periodDays: number; summary: Summary; daily: { date: string; users: 
   pages: { path: string; views: number; users: number; engagementSecondsPerView: number }[];
   channels: Entry[]; devices: Entry[]; countries: Entry[]; events: Entry[]; sampled: boolean; realtimeUsers: number | null; fetchedAt: string };
 type Lead = { id: string; name: string; service: string; created_at: string; status: string; lead_type: string };
-type Leads = { count: number; totalLoaded: number; incomplete: boolean; statuses: Record<string, number>;
+type Leads = { count: number; totalLoaded: number; incomplete: boolean; statuses: Record<string, number>; kindCounts: {customer:number;referral:number;agency:number}; customerStatuses: Record<string,number>; customerSources:Entry[];customerServices:Entry[];
   daily: { date: string; count: number }[]; sources: Entry[]; services: Entry[]; recent: Lead[] };
 type Report = { ok: boolean; days: number; generatedAt: string; leads: { status: string; data: Leads | null };
   ga4: { status: string; data: Ga | null } };
@@ -79,22 +79,25 @@ export function AdminDashboard() {
   const [report, setReport] = useState<Report | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const requestVersion=useRef(0);
   const reload = useCallback(async () => {
+    const version=++requestVersion.current;
     setLoading(true); setError("");
     try {
       const response = await fetch("/api/admin/insights?days=" + days, { cache: "no-store" });
+      if(version!==requestVersion.current)return;
       if (response.status === 401) { window.location.assign("/admin/login"); return; }
       if (!response.ok) throw new Error("تعذر تحميل التقرير. جرّب تحديث الصفحة.");
-      setReport(await response.json());
-    } catch (e) { setReport(null); setError(e instanceof Error ? e.message : "حدث خطأ أثناء التحميل"); }
-    finally { setLoading(false); }
+      const data=await response.json();if(version===requestVersion.current)setReport(data);
+    } catch (e) { if(version===requestVersion.current){setReport(null); setError(e instanceof Error ? e.message : "حدث خطأ أثناء التحميل");} }
+    finally { if(version===requestVersion.current)setLoading(false); }
   }, [days]);
   useEffect(() => { void reload(); }, [reload]);
   const leads = report?.leads.data, ga = report?.ga4.data;
   const gaReady = report?.ga4.status === "ready";
   const leadReady = report?.leads.status === "ready";
   const eventsFound = ga?.events.filter((event) => event.name in events && event.count > 0) || [];
-  const qualified = (leads?.statuses.qualified || 0) + (leads?.statuses.won || 0);
+  const qualified = (leads?.customerStatuses?.qualified || 0) + (leads?.customerStatuses?.won || 0);
   return <div className="space-y-7">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div>
@@ -113,14 +116,15 @@ export function AdminDashboard() {
     {loading ? <div role="status" className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-800">جارٍ تحديث البيانات الفعلية…</div> : null}
     {report ? <p className="text-xs text-slate-500">الفترة: آخر {days} يوم • آخر تحديث للعرض: {dateTime(report.generatedAt)} • الأوقات المعروضة للطلبات بتوقيت القاهرة</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <Card title="طلبات العملاء" value={leadReady ? fmt(leads?.count) : "—"} hint="طلبات جديدة خلال الفترة المختارة" icon={Inbox}/>
+      <Card title="عملاء الخدمات" value={leadReady ? fmt(leads?.kindCounts?.customer) : "—"} hint="استفسارات الخدمات خلال الفترة المختارة" icon={Inbox}/>
       <Card title="زوار نشطون (GA4)" value={gaReady ? fmt(ga?.summary.activeUsers) : "—"} hint="مستخدمون نشطون وافقوا على القياس" icon={Users} accent="teal"/>
       <Card title="نشطون الآن (30 دقيقة)" value={gaReady && ga?.realtimeUsers != null ? fmt(ga.realtimeUsers) : "—"} hint="GA4 Realtime · آخر 30 دقيقة" icon={Activity} accent="violet"/>
       <Card title="متوسط مدة الجلسة" value={gaReady ? duration(ga?.summary.avgSessionSeconds) : "—"} hint="متوسط الجلسة حسب تعريف GA4" icon={Clock3} accent="amber"/>
     </div>
+    <section aria-label="أنواع الطلبات" className="rounded-[24px] bg-[#08132D] p-5 text-white sm:p-7"><p className="text-xs font-bold tracking-wide text-cyan-200">MAVVIX / ACQUISITION</p><h2 className="mt-2 text-xl font-black">مصادر الفرص التجارية</h2><p className="mt-1 text-sm leading-7 text-slate-300">طلبات العملاء منفصلة عن طلبات التعاون؛ لا تُحتسب طلبات المسوقين كعملاء خدمات.</p><div className="mt-5 grid gap-3 sm:grid-cols-3">{([{kind:"customer",title:"عملاء الخدمات"},{kind:"referral",title:"مسوقون بالعمولة"},{kind:"agency",title:"شركاء الوكالات"}] as const).map(k=><div key={k.kind} className="min-w-0 rounded-xl border border-white/15 bg-white/10 p-4"><p className="text-sm text-slate-200">{k.title}</p><p className="mt-2 text-3xl font-black tabular-nums">{leadReady?fmt(leads?.kindCounts?.[k.kind]):"—"}</p></div>)}</div></section>
     <div className="grid gap-4 sm:grid-cols-3">
       <Card title="مشاهدات الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="المشاهدات المسجلة في GA4" icon={Eye} accent="violet"/>
-      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.statuses.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
+      <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.customerStatuses?.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
       <Card title="عملاء مؤهلون أو تم الاتفاق" value={leadReady ? fmt(qualified) : "—"} hint="حالة الطلبات خلال الفترة" icon={CheckCircle2} accent="teal"/>
       <Card title="معدل التفاعل (GA4)" value={gaReady ? (ga!.summary.engagementRate * 100).toFixed(1) + "%" : "—"} hint="نسبة الجلسات المتفاعلة إلى الجلسات" icon={BarChart3} accent="blue"/>
     </div>
@@ -135,10 +139,10 @@ export function AdminDashboard() {
           <div><strong className="block text-lg text-[#143867]">{fmt(ga?.summary.views)}</strong><small className="text-xs text-slate-500">مشاهدة</small></div>
         </div> : null}
       </Panel>
-      <Panel title="حالة الطلبات" desc="توزيع الطلبات خلال الفترة الحالية">
-        {leadReady && leads && leads.count > 0 ? <div className="space-y-5">
-          <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">{Object.entries(leads.statuses).map(([key,count],i)=><div key={key} style={{width:(count/leads.count*100)+"%",background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/>)}</div>
-          <div className="grid grid-cols-2 gap-3">{Object.entries(leads.statuses).map(([key,value],i)=><div key={key} className="flex items-center gap-2 text-sm"><span className="size-2.5 rounded-full" style={{background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/><span className="text-slate-600">{statusLabels[key]}</span><strong className="mr-auto text-slate-900">{fmt(value)}</strong></div>)}</div>
+      <Panel title="حالة فرص العملاء" desc="عملاء الخدمات فقط خلال الفترة الحالية">
+        {leadReady && leads && (leads.kindCounts?.customer??0) > 0 ? <div className="space-y-5">
+          <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">{Object.entries(leads.customerStatuses??{}).map(([key,count],i)=><div key={key} style={{width:(count/leads.kindCounts.customer*100)+"%",background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/>)}</div>
+          <div className="grid grid-cols-2 gap-3">{Object.entries(leads.customerStatuses??{}).map(([key,value],i)=><div key={key} className="flex items-center gap-2 text-sm"><span className="size-2.5 rounded-full" style={{background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/><span className="text-slate-600">{statusLabels[key]}</span><strong className="mr-auto text-slate-900">{fmt(value)}</strong></div>)}</div>
           <Link href="/admin/leads" className="inline-flex items-center gap-2 text-sm font-bold text-[#1767dd]">إدارة جميع الطلبات <ArrowLeft size={16}/></Link>
         </div> : <Empty message={leadReady ? "لا توجد طلبات في الفترة المختارة." : "تعذر تحميل الطلبات من قاعدة البيانات."}/>}
       </Panel>
@@ -171,10 +175,10 @@ export function AdminDashboard() {
       </Panel>
     </div>
     <div className="grid gap-5 lg:grid-cols-2">
-      <Panel title="الخدمات الأكثر طلبًا" desc="مصدر البيانات: نماذج العملاء المحفوظة في Supabase"><Bars items={leadReady ? leads?.services || [] : []}/></Panel>
-      <Panel title="مصادر طلبات العملاء" desc="من وسوم UTM عند الإرسال، وقد تختلف عن قنوات GA4"><Bars items={leadReady ? leads?.sources || [] : []}/></Panel>
+      <Panel title="الخدمات الأكثر طلبًا" desc="طلبات الخدمات المحفوظة في نظام التخزين المفعّل"><Bars items={leadReady ? leads?.customerServices || [] : []}/></Panel>
+      <Panel title="مصادر طلبات العملاء" desc="من وسوم UTM عند الإرسال، وقد تختلف عن قنوات GA4"><Bars items={leadReady ? leads?.customerSources || [] : []}/></Panel>
     </div>
-    <Panel title="أحدث العملاء المحتملين" desc="طلبات فعلية من قاعدة البيانات — الاسم والحالة فقط هنا"
+    <Panel title="أحدث الطلبات" desc="الطلبات الفعلية خلال الفترة المختارة"
       extra={<Link href="/admin/leads" className="inline-flex items-center gap-2 rounded-xl bg-[#eaf2ff] px-3 py-2 text-xs font-bold text-[#1d66cd]">عرض كافة الطلبات <ArrowLeft size={14}/></Link>}>
       {leadReady && leads?.recent.length ? <div className="divide-y divide-[#edf1f6]">{leads.recent.map((l)=><div key={l.id} className="flex flex-wrap items-center justify-between gap-3 py-4 first:pt-0 last:pb-0">
         <div className="flex min-w-0 items-center gap-3"><div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf2ff] font-black text-[#2672de]">{l.name.charAt(0)}</div>
@@ -184,7 +188,7 @@ export function AdminDashboard() {
     </Panel>
     <div className="rounded-[22px] border border-[#dbe8fa] bg-[#edf5ff] p-5 text-sm leading-7 text-[#416186]">
       <p className="font-black text-[#163f79]">عن دقة البيانات والخصوصية</p>
-      <p className="mt-1">الزيارات والأجهزة والدول ومعدل التفاعل مصدرها GA4 وتمثل الزوار الذين سمحوا بالقياس وفق إعدادات الموقع. لا نعرض أسماء الزوار أو عنوان IP أو تتبع حركة شخص بعينه. متوسط التفاعل لكل مشاهدة تقدير من مجموع زمن التفاعل ÷ مشاهدات الصفحة، وليس مدة الوجود الدقيقة لكل زيارة. بيانات العملاء مستقلة ومصدرها Supabase. {ga?.sampled ? "بعض تقارير GA4 تستخدم بيانات أخذ عينات." : ""}</p>
+      <p className="mt-1">الزيارات والأجهزة والدول ومعدل التفاعل مصدرها GA4 وتمثل الزوار الذين سمحوا بالقياس وفق إعدادات الموقع. لا نعرض أسماء الزوار أو عنوان IP أو تتبع حركة شخص بعينه. متوسط التفاعل لكل مشاهدة تقدير من مجموع زمن التفاعل ÷ مشاهدات الصفحة، وليس مدة الوجود الدقيقة لكل زيارة. بيانات العملاء مستقلة ومصدرها نظام التخزين المفعّل. {ga?.sampled ? "بعض تقارير GA4 تستخدم بيانات أخذ عينات." : ""}</p>
     </div>
   </div>;
 }
