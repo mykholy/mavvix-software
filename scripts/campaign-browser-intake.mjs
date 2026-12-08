@@ -68,6 +68,9 @@ try {
     await form.locator('select[name="experience"]').selectOption({index:1});
     await form.locator('select[name="role"]').selectOption({index:1});
     await form.locator('textarea[name="network"]').fill("Fixture professional business network");
+    assert.equal(await form.locator('input[name="consent"]').evaluate(el=>el.checkValidity()),false,"Consent is required before referral submission");
+    await form.locator('button[type="submit"]').click();
+    assert.equal(keys.length,0,"No submission before consent");
     await form.locator('input[name="consent"]').check();
    }
    const submit=form.locator('button[type="submit"]');
