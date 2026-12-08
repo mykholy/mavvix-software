@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true});
 const failures=[];
 let passes=0;
 try {
- for(const locale of ["ar","en"]) for(const route of ["campaigns/home-care","campaigns/travel","campaigns/construction","referral-partners"]) for(const width of [320,390,768,1440]) for(const theme of ["light","dark"]){
+ for(const locale of ["ar","en"]) for(const route of ["campaigns/home-care","campaigns/travel","campaigns/construction","referral-partners","portfolio"]) for(const width of [320,390,768,1440]) for(const theme of ["light","dark"]){
   const ctx=await browser.newContext({viewport:{width,height:width<768?844:900},reducedMotion:"reduce",colorScheme:theme});
   const page=await ctx.newPage();
   const errors=[];
@@ -36,9 +36,17 @@ try {
    assert.ok(fontResult.loaded>0,"Typeface must actually load");
    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
    assert.equal(await page.locator("h1").count(),1);
-   assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover campaign controls");
+   assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover conversion or portfolio controls");
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,"Horizontal overflow");
+   if(route==="portfolio"){
+    const gallery=page.locator("#project-experiences");
+    assert.equal(await gallery.locator("[data-project-experience]").count(),3);
+    for(const sector of ["home-care","travel","construction"]){
+     assert.equal(await gallery.locator(`[data-project-experience="${sector}"] a`).getAttribute("href"),"/"+locale+"/campaigns/"+sector);
+    }
+    assert.equal(await page.locator("#industry-solutions-title").count(),1);
+   }else{
    const target=page.locator(route.startsWith("campaigns")?"#request":"#apply");
    assert.equal(await target.count(),1);
    assert.ok(await target.locator("form").count(),"Missing form");
@@ -55,6 +63,7 @@ try {
     await demo.getByRole("button",{name:locale==="ar"?"محاكاة إرسال الطلب":"Simulate submission",exact:true}).click();
     await demo.getByRole("button",{name:locale==="ar"?"إعادة التجربة":"Restart demo",exact:true}).click();
     assert.ok(await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).isVisible());
+   }
    }
    assert.deepEqual(errors,[],"Uncaught browser errors");
    await page.evaluate(()=>window.scrollTo(0,0));

@@ -13,8 +13,8 @@ type FloatingWhatsAppButtonProps = {
 export function FloatingWhatsAppButton({ locale }: FloatingWhatsAppButtonProps) {
   const dict = getDictionary(locale);
   const pathname = usePathname();
-  // Campaign pages prioritize their dedicated conversion forms, not a floating chat overlay.
-  if (/^\/(ar|en)\/(campaigns\/[^/]+|referral-partners)\/?$/.test(pathname ?? "")) return null;
+  // Conversion pages and portfolio previews prioritize their dedicated inline CTAs.
+  if (/^\/(ar|en)\/(campaigns\/[^/]+|referral-partners|portfolio)\/?$/.test(pathname ?? "")) return null;
 
   return (
     <TrackedWhatsAppLink

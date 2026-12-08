@@ -1,0 +1,34 @@
+name: Internal project evidence
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/capture-project-evidence.mjs'
+      - '.github/workflows/project-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    # External availability is separate from local code correctness; the job still reports failure.
+    # Never treat this artifact as approved media without review.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/mavvix-evidence" --no-save --package-lock=false playwright@1.56.1
+      - run: |
+          mkdir -p node_modules
+          ln -s "$RUNNER_TEMP/mavvix-evidence/node_modules/playwright" node_modules/playwright
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - run: node scripts/capture-project-evidence.mjs
+      - name: Save private review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-evidence-internal-review
+          path: artifacts/project-evidence/
+          retention-days: 7
+          if-no-files-found: warn

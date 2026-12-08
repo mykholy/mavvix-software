@@ -39,7 +39,7 @@ try{
  await check("/en/demos/lead-flow",["Explore how an inquiry","INTERACTIVE","A new inquiry"]);
  await check("/ar/offers",["3,900","5,900","8,900","7,900","5,000","/ar/contact"]);
  await check("/en/offers",["landing page","Lead intake","5,000"]);
- await check("/ar/portfolio",["Unsplash","حلول حسب القطاع"]);
+ await check("/ar/portfolio",["Unsplash","حلول حسب القطاع","id=\"project-experiences\"","/ar/campaigns/home-care","/ar/campaigns/travel","/ar/campaigns/construction"]);
  for (const locale of ["ar","en"]) {
   for (const sector of ["home-care","travel","construction"]) {
    await check("/"+locale+"/campaigns/"+sector,['lang="'+locale+'"','dir="'+(locale==="ar"?"rtl":"ltr")+'"','noindex','id="request"','data-campaign-preview','MAVVIX / PRODUCT WALKTHROUGH',"/"+locale+"/demos/lead-flow","/"+locale+"/offers",locale==="ar"?"اسم الشركة":"Company name"]);
@@ -51,7 +51,7 @@ try{
 
  await check("/ar/solutions/maintenance-workshop-management",["Unsplash","نطاق الحل اللي يستحق التقييم"]);
  await check("/en/solutions/training-centers-management",["Unsplash","What a useful scope should include"]);
- await check("/en/portfolio",["Unsplash","Industry solutions"]);
+ await check("/en/portfolio",["Unsplash","Industry solutions","id=\"project-experiences\"","/en/campaigns/home-care","/en/campaigns/travel","/en/campaigns/construction"]);
  await check("/en",['lang="en"','dir="ltr"','/en/insights']);
  await check("/en/insights",["software","/en/insights/offline-vs-cloud-business-software"]);
  await check("/ar/insights/offline-vs-cloud-business-software",['BlogPosting','hreflang','/ar/solutions/field-service-work-orders']);
