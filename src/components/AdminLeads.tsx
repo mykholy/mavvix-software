@@ -1,8 +1,8 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Mail, Phone, RefreshCw, Search, ShieldCheck, UserRound, Inbox } from "lucide-react";
+import { ArrowLeft, Download, Mail, Phone, RefreshCw, Search, ShieldCheck, UserRound, Inbox, LayoutGrid, Columns3, CheckCircle2, Clock, Filter, X } from "lucide-react";
 
 const states = { new: "جديد", contacted: "تم التواصل", qualified: "مؤهل", won: "تم الاتفاق", lost: "مغلق دون اتفاق" };
 type Status = keyof typeof states;
@@ -63,15 +63,21 @@ export function AdminLeads() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState("");
+  const [view, setView] = useState<"cards"|"pipeline">("cards");
+  const [notice,setNotice]=useState("");
+  const requestVersion=useRef(0);
+  const savingRef=useRef(false);
   const load = useCallback(async () => {
+    const version=++requestVersion.current;
     setBusy(true); setError("");
     try {
       const res = await fetch("/api/admin/leads?status=" + encodeURIComponent(status) + "&kind=" + encodeURIComponent(kind) + "&offset=" + offset, { cache: "no-store" });
+      if(version!==requestVersion.current)return;
       if (res.status === 401) { window.location.assign("/admin/login"); return; }
       if (!res.ok) throw new Error("تعذر تحميل طلبات العملاء. حاول مرة أخرى.");
-      const result = await res.json(); setRows(result.data); setHasMore(result.hasMore);
-    } catch (e) { setRows([]); setHasMore(false); setError(e instanceof Error ? e.message : "تعذر الاتصال"); }
-    finally { setBusy(false); }
+      const result = await res.json(); if(version!==requestVersion.current)return; setRows(result.data); setHasMore(result.hasMore);
+    } catch (e) { if(version===requestVersion.current){setRows([]); setHasMore(false); setError(e instanceof Error ? e.message : "تعذر الاتصال");} }
+    finally { if(version===requestVersion.current)setBusy(false); }
   }, [status, kind, offset]);
   useEffect(() => { void load(); }, [load]);
   const visible = useMemo(() => {
@@ -82,15 +88,17 @@ export function AdminLeads() {
   }, [rows,search]);
 
   async function change(id: string, next: Status) {
-    setSaving(id); setError("");
+    if(savingRef.current)return; savingRef.current=true;
+    setSaving(id); setError("");setNotice("");
     try {
       const res = await fetch("/api/admin/leads", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status: next }) });
       if (res.status === 401) { window.location.assign("/admin/login"); return; }
       if (!res.ok) throw new Error("لم يتم حفظ الحالة. حاول مرة أخرى.");
-      await load();
+      await load();setNotice("تم تحديث حالة الطلب.");
     } catch (e) { setError(e instanceof Error ? e.message : "تعذر الاتصال"); }
-    finally { setSaving(""); }
+    finally { setSaving("");savingRef.current=false; }
   }
+  const counters=Object.entries(states).map(([key,label])=>({key,label,count:rows.filter(r=>r.status===key).length}));
   return <div className="space-y-7">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#eaf2ff] px-3 py-1.5 text-xs font-bold text-[#165fbd]"><Inbox size={14}/> CRM · العملاء المحتملون</div>
@@ -99,6 +107,10 @@ export function AdminLeads() {
       </div>
       <Link href="/admin/dashboard" className="inline-flex items-center gap-2 rounded-xl border border-[#cbdcf2] bg-white px-4 py-3 text-sm font-bold text-[#1765cc] hover:bg-blue-50">العودة للإحصائيات <ArrowLeft size={16}/></Link>
     </div>
+    <section aria-label="ملخص الصفحة الحالية" className="rounded-[24px] bg-[#08132D] p-5 text-white sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold tracking-wide text-cyan-200">MAVVIX / SALES WORKSPACE</p><h2 className="mt-2 text-xl font-black">مسار الفرص البيعية</h2><p className="mt-1 text-xs leading-6 text-slate-300">ملخص الطلبات في الصفحة الحالية فقط، وليس إجمالي قاعدة البيانات.</p></div><Clock size={24} className="text-cyan-200" aria-hidden="true"/></div>
+      <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">{counters.map(s=><div key={s.key} className="min-w-0 rounded-xl border border-white/10 bg-white/10 p-3"><p className="text-xs leading-5 text-slate-200">{s.label}</p><p className="mt-2 text-2xl font-black tabular-nums">{busy?"—":s.count}</p></div>)}</div>
+    </section>
     <div className="grid gap-3 rounded-[22px] border border-[#e3eaf3] bg-white p-5 shadow-sm lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
       <label className="relative block">
         <span className="sr-only">ابحث في الطلبات المعروضة</span>
@@ -124,18 +136,28 @@ export function AdminLeads() {
       </div>
     </div>
     {error ? <p role="alert" className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">{error}</p> : null}
+    {notice?<p role="status" className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800"><CheckCircle2 size={17}/>{notice}</p>:null}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div role="group" aria-label="طريقة العرض" className="inline-flex gap-1 rounded-xl border border-slate-200 bg-white p-1">
+        <button type="button" aria-pressed={view==="cards"} onClick={()=>setView("cards")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold "+(view==="cards"?"bg-[#08132D] text-white":"text-[#334155]")}><LayoutGrid size={16}/> بطاقات</button>
+        <button type="button" aria-pressed={view==="pipeline"} onClick={()=>setView("pipeline")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold "+(view==="pipeline"?"bg-[#08132D] text-white":"text-[#334155]")}><Columns3 size={16}/> مسار الفرص</button>
+      </div>
+      {(status||kind||search)&&<button type="button" onClick={()=>{setStatus("");setKind("");setSearch("");setOffset(0);}} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#1765cc]"><X size={16}/> مسح الفلاتر</button>}
+      <span className="flex items-center gap-2 text-xs font-semibold text-slate-600"><Filter size={14}/>{visible.length} طلبًا ظاهرًا</span>
+    </div>
     {busy ? <p role="status" className="rounded-xl bg-blue-50 p-4 text-sm text-blue-800">جارٍ تحميل الطلبات…</p> : null}
     {!busy && !error && !visible.length ? <div className="rounded-[22px] border border-dashed border-[#c9d8e9] bg-white p-12 text-center">
       <Inbox size={35} className="mx-auto text-[#9baecc]"/><p className="mt-4 font-bold text-[#224465]">{search ? "لا توجد نتائج مطابقة في هذه الصفحة." : "لا توجد طلبات بهذه الحالة حاليًا."}</p>
     </div> : null}
-    <div className="grid gap-4 xl:grid-cols-2">{visible.map(row=><article key={row.id} className="min-w-0 rounded-[22px] border border-[#e2e9f3] bg-white p-5 shadow-[0_7px_22px_#122a4e08] sm:p-6">
+    {view==="pipeline"&&!busy?<div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-5" aria-label="مسار الفرص">{counters.map(s=><section key={s.key} className="min-w-0 rounded-2xl border border-slate-200 bg-[#eef3fa] p-3"><h2 className="mb-3 flex items-center justify-between gap-2 text-sm font-black text-[#183456]">{s.label}<span className="rounded-lg bg-white px-2 py-1">{visible.filter(r=>r.status===s.key).length}</span></h2>{visible.filter(r=>r.status===s.key).map(row=><article key={row.id} className="mb-2 min-w-0 rounded-xl border border-slate-200 bg-white p-3"><p className="break-words font-black text-[#183456]">{row.data.name}</p><p className="mt-1 break-words text-xs text-slate-600">{row.data.requestedService||row.data.need||"—"}</p><select aria-label={"حالة طلب "+row.data.name} value={row.status} disabled={!!saving||busy} onChange={e=>void change(row.id,e.target.value as Status)} className="mt-3 w-full rounded-lg border border-slate-200 bg-white p-2 text-xs font-bold text-[#183456]">{Object.entries(states).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></article>)}{!visible.some(r=>r.status===s.key)&&<p className="py-4 text-center text-xs text-slate-500">لا توجد فرص ظاهرة</p>}</section>)}</div>:null}
+    {view==="cards"?<div className="grid gap-4 xl:grid-cols-2">{visible.map(row=><article key={row.id} className="min-w-0 rounded-[22px] border border-[#e2e9f3] bg-white p-5 shadow-[0_7px_22px_#122a4e08] sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#e9f2ff] text-[#1a6ae2]"><UserRound size={22}/></span>
-          <div className="min-w-0"><h2 className="truncate text-lg font-black text-[#183456]">{row.data.name}</h2><p className="mt-1 text-xs text-slate-500">{dt(row.created_at)} · {row.lead_type==="partner"?"شريك وكالة":row.data.requestedService==="Referral partner application"?"مسوق بالعمولة":"طلب خدمة"}</p></div>
+          <div className="min-w-0"><h2 className="break-words text-lg font-black text-[#183456]">{row.data.name}</h2><p className="mt-1 text-xs text-slate-500">{dt(row.created_at)} · {row.lead_type==="partner"?"شريك وكالة":row.data.requestedService==="Referral partner application"?"مسوق بالعمولة":"طلب خدمة"}</p></div>
         </div>
         <label className="text-xs font-bold text-slate-500">الحالة
-          <select value={row.status} aria-label={"حالة طلب "+row.data.name} disabled={busy||saving===row.id}
+          <select value={row.status} aria-label={"حالة طلب "+row.data.name} disabled={busy||!!saving}
             onChange={e=>void change(row.id,e.target.value as Status)}
             className="mt-1 block rounded-xl border border-[#d8e3f2] bg-[#f4f8fe] px-3 py-2 text-sm font-semibold text-[#1a559f] disabled:opacity-50">
             {Object.entries(states).map(([key,title])=><option key={key} value={key}>{title}</option>)}
@@ -152,7 +174,7 @@ export function AdminLeads() {
       </dl>
       <div className="mt-4"><p className="mb-2 text-xs font-bold text-[#183a65]">تفاصيل الطلب</p><p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">{row.data.description||row.data.brief||"لم يُقدَّم وصف."}</p></div>
       <p dir="ltr" className="mt-5 truncate border-t border-slate-100 pt-3 text-[11px] text-slate-400" title={row.id}>{row.id}</p>
-    </article>)}</div>
+    </article>)}</div>:null}
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#e4eaf2] bg-white px-5 py-4">
       <p className="text-sm text-slate-500">الصفحة {offset/50+1} · عرض {visible.length} من {rows.length} طلبًا بهذه الصفحة</p>
       <nav aria-label="صفحات الطلبات" className="flex items-center gap-2">
