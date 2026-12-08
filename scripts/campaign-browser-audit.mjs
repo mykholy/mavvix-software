@@ -36,7 +36,7 @@ try {
    assert.ok(fontResult.loaded>0,"Typeface must actually load");
    assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
    assert.equal(await page.locator("h1").count(),1);
-   if(route!=="portfolio")assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover campaign controls");
+   assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover conversion or portfolio controls");
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
    assert.equal(overflow,false,"Horizontal overflow");
    if(route==="portfolio"){
