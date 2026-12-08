@@ -32,7 +32,14 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Dashboard horizontal overflow");
    await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:"artifacts/crm-qa/dashboard-"+width+".png",fullPage:true,animations:"disabled"});
    console.log("PASS dashboard customer/referral/agency mix "+width);
-   await page.goto(base+"/admin/leads");await page.getByText("Fixture Customer",{exact:true}).waitFor();
+   await acquisition.locator('a[href="/admin/leads?kind=referral"]').click();
+   await page.waitForURL("**/admin/leads?kind=referral");
+   await page.getByText("Fixture Referral",{exact:true}).waitFor();
+   assert.equal(await page.getByRole("combobox",{name:"نوع الطلب",exact:true}).inputValue(),"referral");
+   assert.equal(await page.getByText("Fixture Customer",{exact:true}).count(),0);
+   await page.getByRole("button",{name:"مسح الفلاتر",exact:true}).click();
+   await page.getByText("Fixture Customer",{exact:true}).waitFor();
+   console.log("PASS dashboard to filtered CRM queue "+width);
    await page.getByRole("button",{name:"مسار الفرص",exact:true}).click();
    const pipeline=page.locator('[aria-label="مسار الفرص"]');
    assert.equal(await pipeline.locator("section").count(),5);

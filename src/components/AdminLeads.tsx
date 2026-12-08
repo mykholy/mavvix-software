@@ -53,10 +53,10 @@ export function AdminLogin() {
   </div>;
 }
 
-export function AdminLeads() {
+export function AdminLeads({initialKind="",initialStatus=""}:{initialKind?:string;initialStatus?:string}) {
   const [rows, setRows] = useState<Lead[]>([]);
-  const [status, setStatus] = useState("");
-  const [kind, setKind] = useState("");
+  const [status, setStatus] = useState(initialStatus);
+  const [kind, setKind] = useState(initialKind);
   const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState("");
   const [hasMore, setHasMore] = useState(false);
@@ -120,12 +120,12 @@ export function AdminLeads() {
         <small className="mt-1 block text-[11px] text-slate-400">البحث داخل الصفحة الحالية (50 طلبًا كحد أقصى).</small>
       </label>
       <label className="text-xs font-bold text-slate-600">نوع الطلب
-        <select value={kind} onChange={e=>{setKind(e.target.value);setOffset(0);setSearch("");}} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#132b4b]">
+        <select aria-label="نوع الطلب" value={kind} disabled={!!saving} onChange={e=>{setKind(e.target.value);setOffset(0);setSearch("");}} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#132b4b]">
           <option value="">جميع الطلبات</option><option value="customer">عملاء الخدمات</option><option value="referral">مسوقون بالعمولة</option><option value="agency">شركاء الوكالات</option>
         </select>
       </label>
       <label className="text-xs font-bold text-slate-600">الحالة
-        <select value={status} onChange={e=>{setStatus(e.target.value);setOffset(0);setSearch("");}}
+        <select aria-label="الحالة" value={status} disabled={!!saving} onChange={e=>{setStatus(e.target.value);setOffset(0);setSearch("");}}
           className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#132b4b]">
           <option value="">كل الحالات</option>{Object.entries(states).map(([key,title])=><option key={key} value={key}>{title}</option>)}
         </select>
@@ -142,7 +142,7 @@ export function AdminLeads() {
         <button type="button" aria-pressed={view==="cards"} onClick={()=>setView("cards")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold "+(view==="cards"?"bg-[#08132D] text-white":"text-[#334155]")}><LayoutGrid size={16}/> بطاقات</button>
         <button type="button" aria-pressed={view==="pipeline"} onClick={()=>setView("pipeline")} className={"inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold "+(view==="pipeline"?"bg-[#08132D] text-white":"text-[#334155]")}><Columns3 size={16}/> مسار الفرص</button>
       </div>
-      {(status||kind||search)&&<button type="button" onClick={()=>{setStatus("");setKind("");setSearch("");setOffset(0);}} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#1765cc]"><X size={16}/> مسح الفلاتر</button>}
+      {(status||kind||search)&&<button type="button" disabled={!!saving} onClick={()=>{setStatus("");setKind("");setSearch("");setOffset(0);}} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#1765cc]"><X size={16}/> مسح الفلاتر</button>}
       <span className="flex items-center gap-2 text-xs font-semibold text-slate-600"><Filter size={14}/>{visible.length} طلبًا ظاهرًا</span>
     </div>
     {busy ? <p role="status" className="rounded-xl bg-blue-50 p-4 text-sm text-blue-800">جارٍ تحميل الطلبات…</p> : null}
@@ -178,8 +178,8 @@ export function AdminLeads() {
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#e4eaf2] bg-white px-5 py-4">
       <p className="text-sm text-slate-500">الصفحة {offset/50+1} · عرض {visible.length} من {rows.length} طلبًا بهذه الصفحة</p>
       <nav aria-label="صفحات الطلبات" className="flex items-center gap-2">
-        <button disabled={offset===0||busy} onClick={()=>{setOffset(x=>Math.max(0,x-50));setSearch("");}} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold disabled:opacity-40">السابق</button>
-        <button disabled={!hasMore||busy} onClick={()=>{setOffset(x=>x+50);setSearch("");}} className="rounded-lg bg-[#1769ed] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">التالي</button>
+        <button disabled={offset===0||busy||!!saving} onClick={()=>{setOffset(x=>Math.max(0,x-50));setSearch("");}} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold disabled:opacity-40">السابق</button>
+        <button disabled={!hasMore||busy||!!saving} onClick={()=>{setOffset(x=>x+50);setSearch("");}} className="rounded-lg bg-[#1769ed] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">التالي</button>
       </nav>
     </div>
   </div>;

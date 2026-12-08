@@ -35,10 +35,10 @@ const dateTime = (date: string) => new Date(date).toLocaleString("ar-EG", { time
 
 function Card({ title, value, hint, icon: Icon, accent = "blue" }: { title: string; value: string; hint: string; icon: typeof Users; accent?: "blue" | "teal" | "violet" | "amber" }) {
   const theme = { blue: "bg-[#eaf2ff] text-[#2169e9]", teal: "bg-[#e7f9f5] text-[#0e9b91]", violet: "bg-[#f0edff] text-[#7958cf]", amber: "bg-[#fff6e6] text-[#bd8527]" }[accent];
-  return <section className="min-w-0 rounded-[22px] border border-[#e5ebf4] bg-white p-5 shadow-[0_7px_30px_#142d5308]">
-    <div className="flex items-start justify-between gap-3"><p className="text-sm font-semibold text-slate-500">{title}</p><span className={"flex size-11 shrink-0 items-center justify-center rounded-2xl " + theme}><Icon size={21}/></span></div>
-    <p className="mt-5 text-3xl font-black tabular-nums tracking-tight text-[#112845]" dir="auto">{value}</p>
-    <p className="mt-3 text-xs leading-5 text-slate-500">{hint}</p>
+  return <section className="min-w-0 rounded-[22px] border border-[#e5ebf4] bg-white p-3 shadow-[0_7px_30px_#142d5308] sm:p-5">
+    <div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold leading-5 text-slate-600 sm:text-sm">{title}</p><span className={"flex size-8 shrink-0 items-center justify-center rounded-xl sm:size-11 " + theme}><Icon size={21}/></span></div>
+    <p className="mt-3 text-2xl font-black tabular-nums tracking-tight sm:mt-5 sm:text-3xl text-[#112845]" dir="auto">{value}</p>
+    <p className="mt-2 text-xs leading-5 text-slate-600 sm:mt-3">{hint}</p>
   </section>;
 }
 function Panel({ title, desc, children, extra }: { title: string; desc?: string; children: React.ReactNode; extra?: React.ReactNode }) {
@@ -115,14 +115,14 @@ export function AdminDashboard() {
     {error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p> : null}
     {loading ? <div role="status" className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-800">جارٍ تحديث البيانات الفعلية…</div> : null}
     {report ? <p className="text-xs text-slate-500">الفترة: آخر {days} يوم • آخر تحديث للعرض: {dateTime(report.generatedAt)} • الأوقات المعروضة للطلبات بتوقيت القاهرة</p> : null}
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-3 min-[380px]:grid-cols-2 xl:grid-cols-4">
       <Card title="عملاء الخدمات" value={leadReady ? fmt(leads?.kindCounts?.customer) : "—"} hint="استفسارات الخدمات خلال الفترة المختارة" icon={Inbox}/>
       <Card title="زوار نشطون (GA4)" value={gaReady ? fmt(ga?.summary.activeUsers) : "—"} hint="مستخدمون نشطون وافقوا على القياس" icon={Users} accent="teal"/>
       <Card title="نشطون الآن (30 دقيقة)" value={gaReady && ga?.realtimeUsers != null ? fmt(ga.realtimeUsers) : "—"} hint="GA4 Realtime · آخر 30 دقيقة" icon={Activity} accent="violet"/>
       <Card title="متوسط مدة الجلسة" value={gaReady ? duration(ga?.summary.avgSessionSeconds) : "—"} hint="متوسط الجلسة حسب تعريف GA4" icon={Clock3} accent="amber"/>
     </div>
-    <section aria-label="أنواع الطلبات" className="rounded-[24px] bg-[#08132D] p-5 text-white sm:p-7"><p className="text-xs font-bold tracking-wide text-cyan-200">MAVVIX / ACQUISITION</p><h2 className="mt-2 text-xl font-black">مصادر الفرص التجارية</h2><p className="mt-1 text-sm leading-7 text-slate-300">طلبات العملاء منفصلة عن طلبات التعاون؛ لا تُحتسب طلبات المسوقين كعملاء خدمات.</p><div className="mt-5 grid gap-3 sm:grid-cols-3">{([{kind:"customer",title:"عملاء الخدمات"},{kind:"referral",title:"مسوقون بالعمولة"},{kind:"agency",title:"شركاء الوكالات"}] as const).map(k=><div key={k.kind} className="min-w-0 rounded-xl border border-white/15 bg-white/10 p-4"><p className="text-sm text-slate-200">{k.title}</p><p className="mt-2 text-3xl font-black tabular-nums">{leadReady?fmt(leads?.kindCounts?.[k.kind]):"—"}</p></div>)}</div></section>
-    <div className="grid gap-4 sm:grid-cols-3">
+    <section aria-label="أنواع الطلبات" className="rounded-[24px] bg-[#08132D] p-5 text-white sm:p-7"><p className="text-xs font-bold tracking-wide text-cyan-200">MAVVIX / ACQUISITION</p><h2 className="mt-2 text-xl font-black">مصادر الفرص التجارية</h2><p className="mt-1 text-sm leading-7 text-slate-300">طلبات العملاء منفصلة عن طلبات التعاون؛ لا تُحتسب طلبات المسوقين كعملاء خدمات.</p><div className="mt-5 grid gap-3 sm:grid-cols-3">{([{kind:"customer",title:"عملاء الخدمات"},{kind:"referral",title:"مسوقون بالعمولة"},{kind:"agency",title:"شركاء الوكالات"}] as const).map(k=><Link key={k.kind} href={"/admin/leads?kind="+k.kind} className="min-w-0 rounded-xl border border-white/15 bg-white/10 p-4 transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"><p className="text-sm text-slate-200">{k.title}</p><p className="mt-2 text-3xl font-black tabular-nums">{leadReady?fmt(leads?.kindCounts?.[k.kind]):"—"}</p><span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-cyan-200">عرض كل الطلبات <ArrowLeft size={14} aria-hidden="true"/></span></Link>)}</div></section>
+    <div className="grid gap-3 min-[380px]:grid-cols-2 xl:grid-cols-4">
       <Card title="مشاهدات الصفحات" value={gaReady ? fmt(ga?.summary.views) : "—"} hint="المشاهدات المسجلة في GA4" icon={Eye} accent="violet"/>
       <Card title="طلبات بانتظار التواصل" value={leadReady ? fmt(leads?.customerStatuses?.new) : "—"} hint="ابدأ التواصل معهم قبل أن يفقدوا الاهتمام" icon={MousePointerClick} accent="amber"/>
       <Card title="عملاء مؤهلون أو تم الاتفاق" value={leadReady ? fmt(qualified) : "—"} hint="حالة الطلبات خلال الفترة" icon={CheckCircle2} accent="teal"/>
@@ -143,7 +143,7 @@ export function AdminDashboard() {
         {leadReady && leads && (leads.kindCounts?.customer??0) > 0 ? <div className="space-y-5">
           <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">{Object.entries(leads.customerStatuses??{}).map(([key,count],i)=><div key={key} style={{width:(count/leads.kindCounts.customer*100)+"%",background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/>)}</div>
           <div className="grid grid-cols-2 gap-3">{Object.entries(leads.customerStatuses??{}).map(([key,value],i)=><div key={key} className="flex items-center gap-2 text-sm"><span className="size-2.5 rounded-full" style={{background:["#f2aa48","#508af0","#735fd9","#12b8a7","#98a5b9"][i]}}/><span className="text-slate-600">{statusLabels[key]}</span><strong className="mr-auto text-slate-900">{fmt(value)}</strong></div>)}</div>
-          <Link href="/admin/leads" className="inline-flex items-center gap-2 text-sm font-bold text-[#1767dd]">إدارة جميع الطلبات <ArrowLeft size={16}/></Link>
+          <Link href="/admin/leads?kind=customer" className="inline-flex items-center gap-2 text-sm font-bold text-[#1767dd]">إدارة طلبات الخدمات <ArrowLeft size={16}/></Link>
         </div> : <Empty message={leadReady ? "لا توجد طلبات في الفترة المختارة." : "تعذر تحميل الطلبات من قاعدة البيانات."}/>}
       </Panel>
     </div>
