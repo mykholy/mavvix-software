@@ -19,7 +19,7 @@ export default async function PortfolioPage({ params }: { params: LocaleParams }
 
   return (
     <>
-      <PageIntro title={locale === "ar" ? "حلول رقمية تناسب نشاطك" : "Digital solutions for your industry"} text={locale === "ar" ? "اكتشف طرق تنظيم المبيعات والحجوزات والمتابعة وإدارة التشغيل في قطاعات مختلفة، واختر نقطة البداية الأنسب لشركتك." : "Explore practical workflows for bookings, sales, follow-up and operations across industries, then choose the right starting point for your business."} eyebrow={dict.pages.eyebrows.portfolio} locale={locale} />
+      <PageIntro compact title={locale === "ar" ? "حلول رقمية تناسب نشاطك" : "Digital solutions for your industry"} text={locale === "ar" ? "اكتشف طرق تنظيم المبيعات والحجوزات والمتابعة وإدارة التشغيل في قطاعات مختلفة، واختر نقطة البداية الأنسب لشركتك." : "Explore practical workflows for bookings, sales, follow-up and operations across industries, then choose the right starting point for your business."} eyebrow={dict.pages.eyebrows.portfolio} locale={locale} />
       <ProjectExperienceGallery locale={locale} />
       <section className="section-pad bg-surface-secondary" aria-labelledby="industry-solutions-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
