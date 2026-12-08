@@ -3,7 +3,7 @@ import {spawn} from "node:child_process";
 import {once} from "node:events";
 import {mkdir,mkdtemp,rm} from "node:fs/promises";
 import {dirname,join} from "node:path";
-import {randomBytes,randomUUID} from "node:crypto";
+import {randomBytes} from "node:crypto";
 import {setTimeout as sleep} from "node:timers/promises";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
@@ -24,7 +24,7 @@ try{
    await page.goto(base+"/admin/leads");await page.waitForURL("**/admin/login");
    await page.locator("#admin-password").fill(password);await page.getByRole("button",{name:"دخول لوحة التحكم"}).click();await page.waitForURL("**/admin/dashboard");
    const mobile=width<1024;
-   const toggle=page.getByRole("button",{name:"فتح القائمة",exact:true});
+   const toggle=page.locator('button[aria-controls="admin-navigation"]');
    const navigation=page.locator("#admin-navigation");
    if(mobile){
     assert.equal(await toggle.getAttribute("aria-expanded"),"false");
@@ -33,7 +33,7 @@ try{
     await navigation.waitFor({state:"visible"});
     assert.equal(await toggle.getAttribute("aria-expanded"),"true");
     const close=navigation.getByRole("button",{name:"إغلاق القائمة",exact:true});
-    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="إغلاق القائمة");
+    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="إغلاق القائمة",null,{timeout:10000});
     await navigation.getByRole("button",{name:"تسجيل الخروج",exact:true}).focus();
     await page.keyboard.press("Tab");
     assert.equal(await navigation.locator("a").first().evaluate(el=>el===document.activeElement),true);
@@ -41,7 +41,7 @@ try{
     await page.keyboard.press("Escape");
     await navigation.waitFor({state:"hidden"});
     assert.equal(await toggle.getAttribute("aria-expanded"),"false");
-    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="فتح القائمة");
+    await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="فتح القائمة",null,{timeout:10000});
     await toggle.click();await close.click();await navigation.waitFor({state:"hidden"});
    }else{
     assert.equal(await navigation.isVisible(),true);
