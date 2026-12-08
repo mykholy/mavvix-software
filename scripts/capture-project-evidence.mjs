@@ -17,8 +17,15 @@ try{
   const page=await ctx.newPage();
   try{
    await ctx.route("**/*",r=>["GET","HEAD","OPTIONS"].includes(r.request().method())?r.continue():r.abort());
+   page.on("requestfailed",req=>{if(req.isNavigationRequest())console.warn(id,"Navigation failed:",req.failure()?.errorText);});
    const res=await page.goto(url,{waitUntil:"domcontentloaded",timeout:30000});
-   if(res?.status()!==200||new URL(page.url()).origin!==new URL(url).origin)throw Error("Unexpected response or redirect");
+   const final=new URL(page.url());
+   if(res?.status()!==200||final.origin!==new URL(url).origin){
+    throw Error("Unexpected navigation: HTTP "+(res?.status()??"none")+"; final origin "+final.origin+"; path "+final.pathname);
+   }
+   if(/(?:login|sign-in|password|admin|auth|challenge)(?:\/|$)/i.test(final.pathname))throw Error("Private or protected route; capture blocked");
+   const heading=await page.locator("h1").first().textContent({timeout:10000});
+   if(!heading?.trim()||/access denied|forbidden|sign in|verify you are human|not found|coming soon|دخول|غير متاح/i.test(heading))throw Error("Unverified public project content; capture blocked");
    await page.evaluate(()=>document.fonts.ready);
    if(!(await page.locator("h1").count()))throw Error("Missing primary heading; manual verification needed");
    await page.screenshot({path:out+"/"+id+"-"+width+".png",animations:"disabled"});
