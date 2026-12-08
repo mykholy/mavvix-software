@@ -15,36 +15,39 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
   const [error, setError] = useState("");
-  const drawerRef=useRef<HTMLElement>(null);
+  const dialogRef=useRef<HTMLDialogElement>(null);
   const menuButtonRef=useRef<HTMLButtonElement>(null);
   const closeRef=useRef<HTMLButtonElement>(null);
-  const wasOpen=useRef(false);
   useEffect(()=>{
+    const dialog=dialogRef.current;
+    if(!dialog)return;
     if(!menu){
-      if(!wasOpen.current)return;
-      wasOpen.current=false;
-      const frame=requestAnimationFrame(()=>{if(!window.matchMedia("(min-width:1024px)").matches)menuButtonRef.current?.focus({preventScroll:true});});
-      return()=>cancelAnimationFrame(frame);
+      if(dialog.open)dialog.close();
+      return;
     }
-    wasOpen.current=true;
     const desktop=window.matchMedia("(min-width:1024px)");
     if(desktop.matches){setMenu(false);return;}
+    if(!dialog.open)dialog.showModal();
+    closeRef.current?.focus({preventScroll:true});
     const previousOverflow=document.body.style.overflow;
     document.body.style.overflow="hidden";
-    const frame=requestAnimationFrame(()=>closeRef.current?.focus({preventScroll:true}));
-    function onKey(event:KeyboardEvent){
-      if(event.key==="Escape"){event.preventDefault();setMenu(false);return;}
-      if(event.key!=="Tab")return;
-      const items=Array.from(drawerRef.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")??[]).filter(el=>el.getClientRects().length>0);
-      const first=items[0],last=items.at(-1);
-      if(!first||!last)return;
-      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
-      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
-    }
     const onResize=()=>{if(desktop.matches)setMenu(false);};
-    desktop.addEventListener("change",onResize);document.addEventListener("keydown",onKey);
-    return()=>{cancelAnimationFrame(frame);desktop.removeEventListener("change",onResize);document.removeEventListener("keydown",onKey);document.body.style.overflow=previousOverflow;};
+    desktop.addEventListener("change",onResize);
+    return()=>{
+      desktop.removeEventListener("change",onResize);
+      document.body.style.overflow=previousOverflow;
+      if(dialog.open)dialog.close();
+      if(!desktop.matches)menuButtonRef.current?.focus({preventScroll:true});
+    };
   },[menu]);
+  function keepDialogFocus(event:React.KeyboardEvent<HTMLDialogElement>){
+    if(event.key!=="Tab")return;
+    const items=Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")).filter(el=>el.getClientRects().length>0);
+    const first=items[0],last=items.at(-1);
+    if(!first||!last)return;
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
   async function signOut() {
     try {
       const res = await fetch("/api/admin/session", { method: "DELETE" });
@@ -52,15 +55,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       window.location.assign("/admin/login");
     } catch { setError("تعذر تسجيل الخروج، حاول مرة أخرى."); }
   }
-  return <div className="min-h-dvh bg-[#f4f7fb] text-[#11213a]">
-    <aside ref={drawerRef} id="admin-navigation" role={menu?"dialog":undefined} aria-modal={menu||undefined} aria-label={menu?"قائمة الإدارة":undefined} className={"fixed inset-y-0 right-0 z-50 w-[min(280px,calc(100vw-32px))] lg:w-[264px] border-l border-white/10 bg-[#091a34] text-white transition-transform duration-200 motion-reduce:transition-none lg:translate-x-0 " + (menu ? "visible translate-x-0" : "invisible translate-x-full lg:visible")}>
+  function navigation(mobile:boolean){
+    return (
       <div className="flex h-full min-h-0 flex-col overflow-y-auto p-5">
         <div className="flex items-center justify-between border-b border-white/10 px-2 pb-7 pt-3">
           <Link href="/admin/dashboard" onClick={()=>setMenu(false)} className="min-w-0">
             <Image src="/brand/logo-dark.png" alt="Mavvix Software" width={260} height={64} className="h-auto w-[160px]" priority/>
             <small className="mt-2 block text-[11px] text-slate-300">Business Command Center</small>
           </Link>
-          <button ref={closeRef} className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-white/10 lg:hidden" aria-label="إغلاق القائمة" onClick={()=>setMenu(false)}><X size={22}/></button>
+          {mobile && <button ref={closeRef} autoFocus className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-white/10 lg:hidden" aria-label="إغلاق القائمة" onClick={()=>setMenu(false)}><X size={22}/></button>}
         </div>
         <div className="px-3 pb-3 pt-8 text-[11px] font-bold tracking-wide text-[#8da7cc]">إدارة الشركة</div>
         <nav className="space-y-2" aria-label="التنقل في لوحة الإدارة">
@@ -79,9 +82,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
         <button onClick={signOut} className="mt-5 flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-white/10 hover:text-white"><LogOut size={17}/> تسجيل الخروج</button>
       </div>
+
+    );
+  }
+  return <div className="min-h-dvh bg-[#f4f7fb] text-[#11213a]">
+    <aside id="admin-desktop-navigation" className="fixed inset-y-0 right-0 z-40 hidden w-[264px] border-l border-white/10 bg-[#091a34] text-white lg:block" aria-label="قائمة الإدارة">
+      {navigation(false)}
     </aside>
-    {menu ? <button tabIndex={-1} aria-label="إغلاق القائمة من الخارج" className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={()=>setMenu(false)}/> : null}
-    <div className="lg:mr-[264px]" inert={menu||undefined}>
+    <dialog ref={dialogRef} id="admin-navigation" aria-label="قائمة الإدارة" onCancel={event=>{event.preventDefault();setMenu(false);}} onClose={()=>setMenu(false)} onKeyDown={keepDialogFocus} onClick={event=>{if(event.target===event.currentTarget){const rect=event.currentTarget.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)setMenu(false);}}} className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(280px,calc(100vw-32px))] max-w-none overflow-hidden border-0 border-l border-white/10 bg-[#091a34] p-0 text-white backdrop:bg-black/50">
+      {navigation(true)}
+    </dialog>
+    <div className="lg:mr-[264px]">
       <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-3 border-b border-[#e6eaf2] bg-white/95 px-4 backdrop-blur sm:px-8">
         <div className="flex items-center gap-3">
           <button ref={menuButtonRef} className="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-200 lg:hidden" aria-controls="admin-navigation" aria-expanded={menu} aria-label="فتح القائمة" onClick={()=>setMenu(true)}><Menu size={21}/></button>
