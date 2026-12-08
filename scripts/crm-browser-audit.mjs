@@ -17,6 +17,7 @@ try{
  assert.ok(ready,"Fixture not ready: "+logs.slice(-1000));
  const body={locale:"ar",name:"Fixture Customer",phone:"0000000000",requestedService:"صفحة هبوط",description:"Disposable local CRM fixture"};
  for(const name of ["Fixture Customer","Fixture Second"]){const r=await fetch(base+"/api/leads",{method:"POST",headers:{Origin:base,"Content-Type":"application/json","Idempotency-Key":randomUUID()},body:JSON.stringify({...body,name})});assert.equal(r.status,201);}
+ const referral=await fetch(base+"/api/leads",{method:"POST",headers:{Origin:base,"Content-Type":"application/json","Idempotency-Key":randomUUID()},body:JSON.stringify({...body,name:"Fixture Referral",requestedService:"Referral partner application",growthContext:{kind:"referral",region:"Fixture Region",experience:"Sales",role:"Referral only",network:"Local fixture business network",consent:true}})});assert.equal(referral.status,201);
  browser=await chromium.launch({headless:true});await mkdir("artifacts/crm-qa",{recursive:true});
  for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
@@ -25,6 +26,12 @@ try{
    const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(base+"/admin/leads");await page.waitForURL("**/admin/login");
    await page.locator("#admin-password").fill(password);await page.getByRole("button",{name:"دخول لوحة التحكم"}).click();await page.waitForURL("**/admin/dashboard");
+   const acquisition=page.getByRole("region",{name:"أنواع الطلبات",exact:true});
+   await acquisition.waitFor();
+   await page.waitForFunction(()=>{const el=document.querySelector('[aria-label="أنواع الطلبات"]');return el&&Array.from(el.querySelectorAll(".tabular-nums")).map(x=>Number(x.textContent.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))).join(",")==="2,1,0";});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Dashboard horizontal overflow");
+   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:"artifacts/crm-qa/dashboard-"+width+".png",fullPage:true,animations:"disabled"});
+   console.log("PASS dashboard customer/referral/agency mix "+width);
    await page.goto(base+"/admin/leads");await page.getByText("Fixture Customer",{exact:true}).waitFor();
    await page.getByRole("button",{name:"مسار الفرص",exact:true}).click();
    const pipeline=page.locator('[aria-label="مسار الفرص"]');
@@ -38,6 +45,7 @@ try{
    await page.getByRole("button",{name:"مسار الفرص",exact:true}).click();
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"CRM horizontal overflow");
    assert.deepEqual(errors,[]);
+   await page.evaluate(()=>scrollTo(0,0));
    await page.screenshot({path:"artifacts/crm-qa/pipeline-"+width+".png",fullPage:true,animations:"disabled"});
    console.log("PASS authenticated CRM pipeline and status persistence "+width);
   }finally{await ctx.close();}
