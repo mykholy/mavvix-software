@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'src/components/AdminLeads.tsx'
+      - 'src/components/AdminDashboard.tsx'
+      - 'src/components/AdminShell.tsx'
+      - 'scripts/admin-shell-browser-audit.mjs'
       - 'src/app/admin/**'
       - 'src/app/api/admin/**'
       - 'src/lib/leads/**'
@@ -27,10 +30,13 @@ jobs:
           ln -s "$RUNNER_TEMP/mavvix-crm-qa/node_modules/playwright" node_modules/playwright
           node node_modules/playwright/cli.js install --with-deps chromium
       - run: node scripts/crm-browser-audit.mjs
+      - run: node scripts/admin-shell-browser-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: crm-browser-fixture-screenshots
-          path: artifacts/crm-qa/
+          path: |
+            artifacts/crm-qa/
+            artifacts/admin-shell-qa/
           if-no-files-found: warn
           retention-days: 7
