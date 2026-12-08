@@ -11,6 +11,8 @@ jobs:
   capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    # External availability is separate from local code correctness; the job still reports failure.
+    # Never treat this artifact as approved media without review.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
