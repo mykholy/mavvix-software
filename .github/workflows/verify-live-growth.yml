@@ -1,0 +1,35 @@
+name: Verify live growth release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/verify-production.mjs'
+      - '.github/workflows/verify-live-growth.yml'
+      - 'package-lock.json'
+permissions:
+  contents: read
+concurrency:
+  group: mavvix-live-growth-verification
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify deployed revision and public routes without writing leads
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 8); do
+            if node scripts/verify-production.mjs; then exit 0; fi
+            if [ "$attempt" -lt 8 ]; then sleep 45; fi
+          done
+          exit 1
