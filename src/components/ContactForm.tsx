@@ -168,8 +168,8 @@ export function ContactForm({ locale, initialService = "", requireQualification 
         <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" maxLength={150} required={prefersEmail} value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
         <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={requireQualification ? 2700 : 3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
       </div>
-      <details open={requireQualification || undefined} className="mt-5 rounded-xl border border-[var(--card-border)] p-4" onToggle={event=>{if(requireQualification&&!event.currentTarget.open)event.currentTarget.open=true;}}>
-        <summary className={requireQualification?"font-bold cursor-default":"cursor-pointer font-bold"} onClick={event=>{if(requireQualification)event.preventDefault();}}>{requireQualification ? (locale === "ar" ? "بيانات تأهيل المشروع (مطلوبة)" : "Project qualification (required)") : (locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)")}</summary>
+      {(() => {
+        const qualificationFields = (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {requireQualification ? <><Field label={locale === "ar" ? "اسم الشركة" : "Company name"}><input className="form-field" autoComplete="organization" required minLength={2} maxLength={120} value={company} onChange={e=>setCompany(e.target.value)} /></Field><Field label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"}><select className="form-field" name="role" aria-label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"} required value={role} onChange={e=>setRole(e.target.value)}><option value="">{locale==="ar"?"اختر":"Choose"}</option><option value="owner">{locale==="ar"?"صاحب الشركة":"Owner"}</option><option value="decision-maker">{locale==="ar"?"مسؤول عن القرار":"Decision-maker"}</option><option value="researcher">{locale==="ar"?"أجمع معلومات":"Researching options"}</option></select></Field></> : null}
           <Field label={dict.contact.businessType}><input className="form-field" name="businessType" aria-label={dict.contact.businessType} required={requireQualification} maxLength={140} value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
@@ -179,7 +179,19 @@ export function ContactForm({ locale, initialService = "", requireQualification 
           <Field label={dict.contact.startTime}><Select required={requireQualification} name="startTime" label={dict.contact.startTime} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
           <Field label={dict.contact.preferredContact}><Select required={false} name="preferredContact" label={dict.contact.preferredContact} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
         </div>
-      </details>
+        );
+        return requireQualification ? (
+          <fieldset data-required-qualification className="mt-5 min-w-0 rounded-xl border border-[var(--card-border)] p-4">
+            <legend className="px-2 font-bold">{locale === "ar" ? "بيانات تأهيل المشروع (مطلوبة)" : "Project qualification (required)"}</legend>
+            {qualificationFields}
+          </fieldset>
+        ) : (
+          <details className="mt-5 rounded-xl border border-[var(--card-border)] p-4">
+            <summary className="cursor-pointer font-bold">{locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)"}</summary>
+            {qualificationFields}
+          </details>
+        );
+      })()}
       <p className="mt-4 text-xs leading-6 text-[var(--ui-muted)]">{locale === "ar" ? "نستخدم بياناتك للرد على طلبك ومتابعته. لا تكتب كلمات مرور أو بيانات حساسة." : "We use your details to respond to and follow up on your enquiry. Do not include passwords or sensitive information."}</p>
 
       {error ? (
