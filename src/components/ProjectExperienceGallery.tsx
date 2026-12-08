@@ -10,11 +10,11 @@ const projects=[
 
 export function ProjectExperienceGallery({locale}:{locale:Locale}){
  const ar=locale==="ar";
- return <section id="project-experiences" className="section-pad" aria-labelledby="project-experiences-title">
+ return <section id="project-experiences" className="py-10 sm:py-14 lg:py-16" aria-labelledby="project-experiences-title">
   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
    <div className="mb-8 grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
     <div><p className="text-xs font-bold tracking-widest text-[var(--ui-link)]">MAVVIX / PRODUCT EXPERIENCES</p><h2 id="project-experiences-title" className="mt-3 text-3xl font-black leading-snug sm:text-5xl">{ar?"شوف تجربة المنتج قبل ما تبدأ":"Experience the product before you start"}</h2></div>
-    <p className="brand-body text-base leading-8">{ar?"استكشف مسارات تفاعلية مستوحاة من حلول بنيناها لقطاعات مختلفة. العروض التالية توضيحية، وليست صورًا من مواقع العملاء أو نتائج مبيعات موثقة.":"Explore interactive workflows inspired by solutions built for different industries. These are illustrative experiences, not client screenshots or verified business results."}</p>
+    <p className="brand-body text-base leading-8">{ar?"استكشف مسارات تفاعلية مستوحاة من حلول بنيناها لقطاعات مختلفة. العروض التالية توضيحية وليست صورًا فعلية من مواقع العملاء.":"Explore interactive workflows inspired by solutions built for different industries. These are illustrative experiences, not actual client screenshots."}</p>
    </div>
    <div className="grid gap-5 lg:grid-cols-3">
    {projects.map(p=>{const d=p[locale],Icon=p.Icon;return <article key={p.id} data-project-experience={p.id} className="brand-card flex min-w-0 flex-col overflow-hidden rounded-[1.5rem]">
