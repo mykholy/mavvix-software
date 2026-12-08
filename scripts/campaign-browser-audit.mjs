@@ -53,10 +53,11 @@ try {
    if(route.startsWith("campaigns")){
     const demo=page.locator("[data-campaign-preview]");
     assert.equal(await demo.count(),1);
-    const qualification=target.locator("details").first();
-    assert.equal(await qualification.getAttribute("open"),"","Required qualification must be visible");
-    await qualification.locator("summary").click();
-    assert.equal(await qualification.evaluate(el=>el.open),true,"Required fields must not collapse");
+    const qualification=target.locator("fieldset[data-required-qualification]");
+    assert.equal(await qualification.count(),1);
+    assert.ok(await qualification.isVisible(),"Required qualification must be visible");
+    assert.equal(await qualification.locator("details,summary").count(),0,"Mandatory fields must never collapse");
+    for(const name of ["role","businessType","budget","startTime"]){const field=qualification.locator(`[name="${name}"]`);assert.equal(await field.count(),1);assert.ok(await field.isVisible());assert.equal(await field.getAttribute("required"),"");}
     assert.equal(await target.locator('input[autocomplete="organization"]').count(),1);
 
     await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).click();
