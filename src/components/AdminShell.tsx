@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Activity, ArrowUpLeft, BarChart3, Inbox, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from "lucide-react";
@@ -14,6 +15,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
   const [error, setError] = useState("");
+  const drawerRef=useRef<HTMLElement>(null);
+  const menuButtonRef=useRef<HTMLButtonElement>(null);
+  const closeRef=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(!menu)return;
+    const desktop=window.matchMedia("(min-width:1024px)");
+    if(desktop.matches){setMenu(false);return;}
+    const previousOverflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    closeRef.current?.focus();
+    function onKey(event:KeyboardEvent){
+      if(event.key==="Escape"){event.preventDefault();setMenu(false);return;}
+      if(event.key!=="Tab")return;
+      const items=Array.from(drawerRef.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")??[]).filter(el=>el.getClientRects().length>0);
+      const first=items[0],last=items.at(-1);
+      if(!first||!last)return;
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
+    const onResize=()=>{if(desktop.matches)setMenu(false);};
+    desktop.addEventListener("change",onResize);document.addEventListener("keydown",onKey);
+    return()=>{desktop.removeEventListener("change",onResize);document.removeEventListener("keydown",onKey);document.body.style.overflow=previousOverflow;if(!desktop.matches)menuButtonRef.current?.focus();};
+  },[menu]);
   async function signOut() {
     try {
       const res = await fetch("/api/admin/session", { method: "DELETE" });
@@ -22,14 +46,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     } catch { setError("تعذر تسجيل الخروج، حاول مرة أخرى."); }
   }
   return <div className="min-h-dvh bg-[#f4f7fb] text-[#11213a]">
-    <aside className={"fixed inset-y-0 right-0 z-50 w-[264px] border-l border-white/10 bg-[#091a34] text-white transition-transform duration-200 lg:translate-x-0 " + (menu ? "translate-x-0" : "translate-x-full")}>
-      <div className="flex h-full flex-col p-5">
+    <aside ref={drawerRef} id="admin-navigation" role={menu?"dialog":undefined} aria-modal={menu||undefined} aria-label={menu?"قائمة الإدارة":undefined} className={"fixed inset-y-0 right-0 z-50 w-[min(280px,calc(100vw-32px))] lg:w-[264px] border-l border-white/10 bg-[#091a34] text-white transition-transform duration-200 lg:translate-x-0 " + (menu ? "visible translate-x-0" : "invisible translate-x-full lg:visible")}>
+      <div className="flex h-full min-h-0 flex-col overflow-y-auto p-5">
         <div className="flex items-center justify-between border-b border-white/10 px-2 pb-7 pt-3">
-          <Link href="/admin/dashboard" onClick={()=>setMenu(false)} className="flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#227cff] to-[#0fd6c5] text-xl font-black shadow-lg shadow-blue-950/50">M</span>
-            <span><strong className="block text-lg tracking-wide">MAVVIX</strong><small className="block text-[11px] text-slate-300">Business Command Center</small></span>
+          <Link href="/admin/dashboard" onClick={()=>setMenu(false)} className="min-w-0">
+            <Image src="/brand/logo-dark.png" alt="Mavvix Software" width={260} height={64} className="h-auto w-[160px]" priority/>
+            <small className="mt-2 block text-[11px] text-slate-300">Business Command Center</small>
           </Link>
-          <button className="rounded-lg p-1 lg:hidden" aria-label="إغلاق القائمة" onClick={()=>setMenu(false)}><X size={22}/></button>
+          <button ref={closeRef} className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-white/10 lg:hidden" aria-label="إغلاق القائمة" onClick={()=>setMenu(false)}><X size={22}/></button>
         </div>
         <div className="px-3 pb-3 pt-8 text-[11px] font-bold tracking-wide text-[#8da7cc]">إدارة الشركة</div>
         <nav className="space-y-2" aria-label="التنقل في لوحة الإدارة">
@@ -49,20 +73,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <button onClick={signOut} className="mt-5 flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-white/10 hover:text-white"><LogOut size={17}/> تسجيل الخروج</button>
       </div>
     </aside>
-    {menu ? <button aria-label="إغلاق القائمة" className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={()=>setMenu(false)}/> : null}
-    <div className="lg:mr-[264px]">
+    {menu ? <button tabIndex={-1} aria-label="إغلاق القائمة من الخارج" className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={()=>setMenu(false)}/> : null}
+    <div className="lg:mr-[264px]" inert={menu||undefined}>
       <header className="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-3 border-b border-[#e6eaf2] bg-white/95 px-4 backdrop-blur sm:px-8">
         <div className="flex items-center gap-3">
-          <button className="rounded-xl border border-slate-200 p-2 lg:hidden" aria-label="فتح القائمة" onClick={()=>setMenu(true)}><Menu size={21}/></button>
+          <button ref={menuButtonRef} className="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-200 lg:hidden" aria-controls="admin-navigation" aria-expanded={menu} aria-label="فتح القائمة" onClick={()=>setMenu(true)}><Menu size={21}/></button>
           <div><p className="text-sm font-black text-[#0d294f]">لوحة إدارة Mavvix</p><p className="mt-0.5 text-xs text-slate-500">متابعة الأداء والعملاء</p></div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 sm:inline-flex"><Activity size={13}/> لوحة مباشرة</span>
+          <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 sm:inline-flex"><Activity size={13}/> لوحة الإدارة</span>
           <a href="/ar" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-[#1354a5] hover:bg-slate-50"><ArrowUpLeft size={14}/> الموقع</a>
         </div>
       </header>
       {error ? <p role="alert" className="mx-5 mt-4 rounded-lg bg-red-50 p-3 text-red-700">{error}</p> : null}
-      <main id="admin-main" className="mx-auto max-w-[1520px] px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+      <main tabIndex={-1} id="admin-main" className="mx-auto max-w-[1520px] px-4 py-6 sm:px-8 sm:py-8">{children}</main>
       <footer className="border-t border-slate-200 px-8 py-5 text-xs text-slate-400">© Mavvix Software · لوحة الإدارة الداخلية</footer>
     </div>
   </div>;
