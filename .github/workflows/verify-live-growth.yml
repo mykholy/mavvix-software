@@ -29,7 +29,11 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 8); do
-            if node scripts/verify-production.mjs; then exit 0; fi
+            if node scripts/verify-production.mjs; then exit 0; else rc=$?; fi
+            if [ "$rc" -eq 3 ]; then
+              echo "::error::Public verification denied; inspect hosting/CDN logs from an authorized network."
+              exit 3
+            fi
             if [ "$attempt" -lt 8 ]; then sleep 45; fi
           done
           exit 1
