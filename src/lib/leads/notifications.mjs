@@ -23,7 +23,7 @@ export async function notifyNewLead(record) {
     "الاسم: " + name,
     "الخدمة: " + service,
     "رقم الطلب: " + clean(record.id, 70),
-    "افتح لوحة الإدارة لمراجعة بيانات التواصل: https://mavvix.com/admin/leads",
+    "افتح لوحة الإدارة لمراجعة بيانات التواصل: " + (process.env.LEADS_STORAGE === "remote_api" ? "https://dash.mavvix.com/admin" : "https://mavvix.com/admin/leads"),
     "لا ترد على هذه الرسالة الآلية؛ استخدم بيانات التواصل في لوحة العملاء."
   ].join("\n");
 

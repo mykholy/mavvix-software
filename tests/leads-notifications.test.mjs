@@ -36,3 +36,19 @@ test("new lead notifies a verified destination, does not leak project descriptio
   for (const k of keys) { if (prev[k]===undefined) delete process.env[k]; else process.env[k]=prev[k]; }
  }
 });
+
+test("remote notification links to central CRM, never local admin", async () => {
+ const keys=["LEADS_STORAGE","LEADS_NOTIFY_RESEND_KEY","LEADS_NOTIFY_TO","LEADS_NOTIFY_FROM"];
+ const prev=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+ const oldFetch=global.fetch;
+ try {
+  Object.assign(process.env,{LEADS_STORAGE:"remote_api",LEADS_NOTIFY_RESEND_KEY:"re_fixture",LEADS_NOTIFY_TO:"sales@example.test",LEADS_NOTIFY_FROM:"alerts@example.test"});
+  global.fetch=async (_url,opts)=>{
+   const body=JSON.parse(opts.body);
+   assert.match(body.text,/https:\/\/dash\.mavvix\.com\/admin/);
+   assert.doesNotMatch(body.text,/https:\/\/mavvix\.com\/admin\/leads/);
+   return Response.json({id:"fixture"});
+  };
+  assert.deepEqual(await notifyNewLead({id:"MV-fixture",data:{name:"Fixture"}}),{status:"sent"});
+ }finally{global.fetch=oldFetch;for(const k of keys){if(prev[k]===undefined)delete process.env[k];else process.env[k]=prev[k];}}
+});

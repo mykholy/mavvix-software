@@ -5,6 +5,7 @@ import { AdminLeads } from "@/components/AdminLeads";
 import { AdminShell } from "@/components/AdminShell";
 export const dynamic = "force-dynamic";
 export default async function LeadsPage({searchParams}:{searchParams:Promise<{kind?:string|string[];status?:string|string[]}>}) {
+  if (process.env.LEADS_STORAGE === "remote_api") redirect("/admin/login");
   if (!validSession((await cookies()).get(cookieName)?.value)) redirect("/admin/login");
   const params=await searchParams;
   const kind=typeof params.kind==='string'&&['customer','agency','referral'].includes(params.kind)?params.kind:'';

@@ -1,0 +1,26 @@
+name: CRM provider readiness
+on:
+  pull_request:
+    paths:
+      - 'src/app/admin/**'
+      - 'src/lib/leads/**'
+      - 'scripts/check-lead-storage.mjs'
+      - 'scripts/operations-readiness-audit.mjs'
+      - 'tests/leads-notifications.test.mjs'
+      - '.github/workflows/operations-readiness-qa.yml'
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/leads-notifications.test.mjs
+      - run: npm run build
+      - run: node scripts/operations-readiness-audit.mjs
