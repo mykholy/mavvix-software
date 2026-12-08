@@ -18,13 +18,20 @@ function aggregate(rows: StoredLead[], days: number, incomplete: boolean) {
   const statuses: Record<LeadStatus, number> = {
     new: 0, contacted: 0, qualified: 0, won: 0, lost: 0,
   };
-  const daily: Counter = {};
-  const sources: Counter = {};
-  const services: Counter = {};
+  const kindCounts={customer:0,referral:0,agency:0};
+  const customerStatuses: Record<LeadStatus,number>={new:0,contacted:0,qualified:0,won:0,lost:0};
+  const daily: Counter = Object.create(null);
+  const sources: Counter = Object.create(null);
+  const services: Counter = Object.create(null);
+  const customerSources: Counter = Object.create(null);
+  const customerServices: Counter = Object.create(null);
 
   for (const lead of current) {
+    const kind=lead.lead_type==="partner"?"agency":lead.data.requestedService==="Referral partner application"?"referral":"customer";
+    kindCounts[kind]++;
     if (leadStatuses.includes(lead.status as LeadStatus)) {
       statuses[lead.status as LeadStatus] += 1;
+      if(kind==="customer")customerStatuses[lead.status as LeadStatus]++;
     }
     const date = lead.created_at.slice(0, 10);
     daily[date] = (daily[date] ?? 0) + 1;
@@ -32,6 +39,10 @@ function aggregate(rows: StoredLead[], days: number, incomplete: boolean) {
     const service = lead.data.requestedService || lead.data.need || "غير محدد";
     sources[source] = (sources[source] ?? 0) + 1;
     services[service] = (services[service] ?? 0) + 1;
+    if(kind==="customer"){
+      customerSources[source]=(customerSources[source]??0)+1;
+      customerServices[service]=(customerServices[service]??0)+1;
+    }
   }
 
   const ranking = (values: Counter, limit = 8) =>
@@ -45,12 +56,16 @@ function aggregate(rows: StoredLead[], days: number, incomplete: boolean) {
     totalLoaded: rows.length,
     incomplete,
     statuses,
+    kindCounts,
+    customerStatuses,
+    customerSources:ranking(customerSources),
+    customerServices:ranking(customerServices),
     daily: Object.entries(daily)
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([date, count]) => ({ date, count })),
     sources: ranking(sources),
     services: ranking(services),
-    recent: rows.slice(0, 6).map((lead) => ({
+    recent: current.slice(0, 6).map((lead) => ({
       id: lead.id,
       name: lead.data.name || "—",
       service: lead.data.requestedService || lead.data.need || "—",
