@@ -25,12 +25,13 @@ try{
    await page.locator("#admin-password").fill(password);await page.getByRole("button",{name:"دخول لوحة التحكم"}).click();await page.waitForURL("**/admin/dashboard");
    const mobile=width<1024;
    const toggle=page.locator('button[aria-controls="admin-navigation"]');
-   const navigation=page.locator("#admin-navigation");
+   const navigation=page.locator(mobile?"#admin-navigation":"#admin-desktop-navigation");
    if(mobile){
     assert.equal(await toggle.getAttribute("aria-expanded"),"false");
     assert.equal(await navigation.isVisible(),false);
     await toggle.click();
     await navigation.waitFor({state:"visible"});
+    assert.equal(await navigation.evaluate(el=>el.matches(":modal")),true,"Drawer must be native modal");
     assert.equal(await toggle.getAttribute("aria-expanded"),"true");
     const close=navigation.getByRole("button",{name:"إغلاق القائمة",exact:true});
     await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="إغلاق القائمة",null,{timeout:10000});
