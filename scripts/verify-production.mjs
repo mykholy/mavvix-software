@@ -12,10 +12,18 @@
 const origin=(process.env.SITE_ORIGIN??"https://mavvix.com").replace(/\/$/,"");
 const expected=process.env.EXPECTED_COMMIT?.trim().toLowerCase();
 const issues=[];
+let accessDenied=false;
+function checkResponse(resp,path){
+  if(resp.status===200)return;
+  if(resp.status===401||resp.status===403)accessDenied=true;
+  const diagnostics=Object.fromEntries(["server","via","cf-ray","cf-mitigated","x-cache","content-type","retry-after"].map(k=>[k,resp.headers.get(k)]).filter(([,v])=>v!==null));
+  console.error("HTTP diagnostic:",JSON.stringify({path:path.split("?")[0],status:resp.status,finalOrigin:new URL(resp.url).origin,headers:diagnostics}));
+  throw Error(path.split("?")[0]+" HTTP "+resp.status);
+}
 async function request(path,kind="html"){
   const u=origin+path;
   const resp=await fetch(u,{redirect:"follow",cache:"no-store",headers:{Accept:kind==="json"?"application/json":"text/html"},signal:AbortSignal.timeout(20000)});
-  if(resp.status!==200)throw Error(u+" HTTP "+resp.status);
+  checkResponse(resp,path);
   const text=await resp.text();
   return {text,headers:resp.headers,url:resp.url};
 }
@@ -54,12 +62,12 @@ for(const [locale,shareNav,shareText] of localizations){
 }
 try {
   const robots=await fetch(origin+"/robots.txt",{cache:"no-store",signal:AbortSignal.timeout(20000)});
-  assert("robots.txt HTTP 200",robots.status===200);
+  checkResponse(robots,"/robots.txt");
   const txt=await robots.text();
   assert("robots has canonical XML sitemap",/^Sitemap:\s*https:\/\/mavvix\.com\/sitemap\.xml\s*$/mi.test(txt));
   assert("robots does not advertise RSS as a sitemap",!/^Sitemap:.*\/feed\.xml\s*$/mi.test(txt));
   const feed=await fetch(origin+"/feed.xml",{cache:"no-store",signal:AbortSignal.timeout(20000)});
-  assert("RSS feed HTTP 200",feed.status===200);
+  checkResponse(feed,"/feed.xml");
 }catch(error){issues.push("Crawler metadata: "+String(error))}
 try {
   const {text}=await request("/api/leads","json");
@@ -67,5 +75,5 @@ try {
   assert("Lead intake capability enabled",capability.enabled===true);
   console.log("Lead intake capability:",capability.enabled===true?"enabled":"disabled");
 }catch(error){issues.push("Lead intake read-only capability: "+String(error))}
-if(issues.length){for(const i of issues)console.error("FAIL:",i);process.exitCode=1;}
+if(issues.length){for(const i of issues)console.error("FAIL:",i);process.exitCode=accessDenied?3:1;if(accessDenied)console.error("ACCESS DENIED: check hosting/CDN access logs and deployment from an authorized network; this is not proof of a failed deployment. Do not disable protection or bypass the challenge.");}
 else console.log("PASS: deployed revision, bilingual content, CTA, sharing and robots");

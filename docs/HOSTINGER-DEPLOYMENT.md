@@ -82,3 +82,15 @@ Test Arabic and English, mobile 390px / desktop 1440px, both light and dark. Ver
 ### Release acceptance record
 
 Record Hostinger website identifier, deployment ID, published Git SHA, build log result, audit results, screenshots, PageSpeed results, date/time, and rollback release. **Only a verified Hostinger deployment with passed smoke and live audits qualifies as fully released.**
+
+## 5. Investigate access denial (HTTP 401/403)
+
+CI observed 403 on the public release marker, Arabic/English pages and Lead capability GET. This does not identify the blocking layer or prove a deployment failed. Browser and other network checks were unavailable. Do not disable WAF, bypass authentication, or expose the origin. Open the actual Hostinger deployment logs and compare the published SHA to GitHub main. Check the relevant access/security event logs at the recorded UTC timestamps, including request IDs printed by the verifier. If the public site itself is blocked for legitimate visitors, correct the specific rule after identifying it. Keep unrelated protections active.
+
+From an authorized network with Node 22 and the repository checked out, run:
+
+```bash
+EXPECTED_COMMIT="$(git rev-parse HEAD)" node scripts/verify-production.mjs
+````
+
+Exit 0 means the sampled public checks passed; exit 3 means access denied; other nonzero means a failed check. The SHA must be the intended main revision. On a managed web app without shell, use the deployment log and open /release.json, /ar, /en and /api/leads in the normal browser. A capability GET is not proof of actual receipt persistence. Perform a disposable staging intake and confirm notification delivery separately.
