@@ -56,10 +56,17 @@ export function openSqlite(path, { production = false, durable = false } = {}) {
         return { id: record.id, duplicate: false };
       });
     },
-    async list({ status = '', offset = 0, limit = 50 } = {}) {
-      const rows = status
-        ? db.prepare('SELECT id,lead_type,data,created_at,status FROM mavvix_leads WHERE status=? ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').all(status, limit, offset)
-        : db.prepare('SELECT id,lead_type,data,created_at,status FROM mavvix_leads ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').all(limit, offset);
+    async list({ status = '', kind = '', offset = 0, limit = 50 } = {}) {
+      const conditions = [], params = [];
+      if (status) { conditions.push('status=?'); params.push(status); }
+      if (kind === 'agency') conditions.push("lead_type='partner'");
+      if (kind === 'referral' || kind === 'customer') {
+        conditions.push("lead_type='contact'");
+        conditions.push("COALESCE(json_extract(data,'$.requestedService'),'') "+(kind==='referral'?'=':'<>')+" ?");
+        params.push('Referral partner application');
+      }
+      const where = conditions.length ? ' WHERE '+conditions.join(' AND ') : '';
+      const rows = db.prepare('SELECT id,lead_type,data,created_at,status FROM mavvix_leads'+where+' ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?').all(...params,limit,offset);
       return rows.map(row => ({ ...row, data: JSON.parse(row.data) }));
     },
     async update(id, status) { return db.prepare('UPDATE mavvix_leads SET status=? WHERE id=?').run(status, id).changes > 0; },

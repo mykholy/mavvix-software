@@ -16,7 +16,7 @@ export async function notifyNewLead(record) {
   // Include only fields required to triage, never full free-form project descriptions.
   const name = clean(record.data?.name, 100);
   const service = clean(record.data?.requestedService || record.data?.need, 140);
-  const type = record.lead_type === "partner" ? "شراكة" : "طلب خدمة";
+  const type = record.lead_type === "partner" ? "شراكة" : record.data?.requestedService === "Referral partner application" ? "طلب مسوق بالعمولة" : "طلب خدمة";
   const text = [
     "تم تسجيل استفسار جديد على موقع Mavvix",
     "النوع: " + type,

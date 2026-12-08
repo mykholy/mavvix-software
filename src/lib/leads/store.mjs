@@ -65,9 +65,15 @@ export async function getStore() {
         if (typeof result.id !== 'string') throw new Error('Storage did not acknowledge persistence');
         return result;
       },
-      async list({ status = '', offset = 0, limit = 50 } = {}) {
+      async list({ status = '', kind = '', offset = 0, limit = 50 } = {}) {
         const query = new URLSearchParams({ select: 'id,lead_type,data,created_at,status', order: 'created_at.desc,id.desc', limit: String(limit), offset: String(offset) });
         if (status) query.set('status', 'eq.' + status);
+        if (kind === 'agency') query.set('lead_type','eq.partner');
+        if (kind === 'referral' || kind === 'customer') {
+          query.set('lead_type','eq.contact');
+          if(kind==='referral')query.set('data->>requestedService','eq.Referral partner application');
+          else query.set('or','(data->>requestedService.is.null,data->>requestedService.neq.Referral partner application)');
+        }
         return call('mavvix_leads?' + query);
       },
       async update(id, status) {

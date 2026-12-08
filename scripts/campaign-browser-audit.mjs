@@ -1,0 +1,68 @@
+// Browser-only QA for campaign pages (no real lead submissions).
+// npm install --no-save playwright && npx playwright install chromium
+// SITE_AUDIT_ORIGIN=http://127.0.0.1:3000 node scripts/campaign-browser-audit.mjs
+import { mkdir } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+const origin=(process.env.SITE_AUDIT_ORIGIN||"http://127.0.0.1:3000").replace(/\/$/,"");
+const folder=process.env.CAMPAIGN_AUDIT_OUTPUT||"artifacts/campaign-qa";
+await mkdir(folder,{recursive:true});
+const browser=await chromium.launch({headless:true});
+const failures=[];
+let passes=0;
+try {
+ for(const locale of ["ar","en"]) for(const route of ["campaigns/home-care","campaigns/travel","campaigns/construction","referral-partners"]) for(const width of [320,390,768,1440]) for(const theme of ["light","dark"]){
+  const ctx=await browser.newContext({viewport:{width,height:width<768?844:900},reducedMotion:"reduce",colorScheme:theme});
+  const page=await ctx.newPage();
+  const errors=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  await page.addInitScript(t=>{localStorage.setItem("mavvix-theme",t);localStorage.setItem("mavvix-analytics-consent-v1","rejected");},theme);
+  // Never create or alter real records.
+  await page.route("**/api/leads",async r=>{if(r.request().method()!=="GET")await r.abort();else await r.fulfill({json:{enabled:true}});});
+  const label=[locale,route.replaceAll("/","-"),width,theme].join("-");
+  try {
+   const response=await page.goto(origin+"/"+locale+"/"+route,{waitUntil:"domcontentloaded",timeout:30000});
+   assert.equal(response?.status(),200);
+   assert.equal(await page.locator("html").getAttribute("dir"),locale==="ar"?"rtl":"ltr");
+   await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme);
+   const fontResult=await page.evaluate(async locale=>{
+    await document.fonts.ready;
+    const family=getComputedStyle(document.body).fontFamily.split(",")[0].trim();
+    const expected=locale==="ar"?"tajawal":"manrope";
+    const faces=await document.fonts.load("700 18px "+family,locale==="ar"?"مافكس للبرمجيات":"Mavvix Software");
+    return {family,expected,loaded:faces.filter(f=>f.status==="loaded").length};
+   },locale);
+   assert.ok(fontResult.family.toLowerCase().includes(fontResult.expected),"Unexpected typeface: "+fontResult.family);
+   assert.ok(fontResult.loaded>0,"Typeface must actually load");
+   assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+   assert.equal(await page.locator("h1").count(),1);
+   assert.equal(await page.locator('a.fixed[href*="wa.me"]').count(),0,"Floating chat must not cover campaign controls");
+   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+   assert.equal(overflow,false,"Horizontal overflow");
+   const target=page.locator(route.startsWith("campaigns")?"#request":"#apply");
+   assert.equal(await target.count(),1);
+   assert.ok(await target.locator("form").count(),"Missing form");
+   if(route.startsWith("campaigns")){
+    const demo=page.locator("[data-campaign-preview]");
+    assert.equal(await demo.count(),1);
+    const qualification=target.locator("details").first();
+    assert.equal(await qualification.getAttribute("open"),"","Required qualification must be visible");
+    await qualification.locator("summary").click();
+    assert.equal(await qualification.evaluate(el=>el.open),true,"Required fields must not collapse");
+    assert.equal(await target.locator('input[autocomplete="organization"]').count(),1);
+
+    await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).click();
+    await demo.getByRole("button",{name:locale==="ar"?"محاكاة إرسال الطلب":"Simulate submission",exact:true}).click();
+    await demo.getByRole("button",{name:locale==="ar"?"إعادة التجربة":"Restart demo",exact:true}).click();
+    assert.ok(await demo.getByRole("button",{name:locale==="ar"?"جرّب طلب الخدمة":"Try an enquiry",exact:true}).isVisible());
+   }
+   assert.deepEqual(errors,[],"Uncaught browser errors");
+   await page.evaluate(()=>window.scrollTo(0,0));
+   if(width===390||width===1440)await page.screenshot({path:folder+"/"+label+".png",fullPage:true,animations:"disabled"});
+   passes++;console.log("PASS "+label);
+  }catch(e){failures.push({label,error:String(e)});console.error("FAIL "+label+" "+e);}
+  finally{await ctx.close();}
+ }
+}finally{await browser.close();}
+console.log(JSON.stringify({passes,failures},null,2));
+if(failures.length)process.exitCode=1;

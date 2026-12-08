@@ -10,14 +10,15 @@ import { join } from "node:path";
 
 const root=process.cwd();
 const packages=[
-  ["next","15.5.28"],
+  ["next","15.5.29"],
   ["sharp","0.35.5"],
+  ["zod","4.6.6"],
   ["postcss","8.5.31"],
   ["nanoid","3.3.20"],
   ["source-map-js","1.2.2"],
 ];
 if (existsSync(join(root,"node_modules","eslint-config-next","package.json")))
-  packages.push(["eslint-config-next","15.5.28"]);
+  packages.push(["eslint-config-next","15.5.29"]);
 
 let failures=0;
 for (const [name,want] of packages){

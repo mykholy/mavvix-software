@@ -1,0 +1,82 @@
+name: Campaign browser QA
+on:
+  pull_request:
+    paths:
+      - 'src/app/**'
+      - 'src/components/**'
+      - 'scripts/campaign-browser-audit.mjs'
+      - 'scripts/campaign-browser-intake.mjs'
+      - 'src/lib/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/check-security-versions.mjs'
+      - '.github/workflows/campaign-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  campaign-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Collect dependency advisory reports
+        shell: bash
+        run: |
+          mkdir -p artifacts/dependency-audit
+          npm audit --json > artifacts/dependency-audit/all.json || true
+          npm audit --omit=dev --json > artifacts/dependency-audit/production.json || true
+      - name: Upload dependency advisory reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-advisories
+          path: artifacts/dependency-audit/
+          retention-days: 7
+      - run: npm run build
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/mavvix-browser-qa" --no-save --package-lock=false playwright@1.56.1
+          mkdir -p node_modules
+          test ! -e node_modules/playwright
+          ln -s "$RUNNER_TEMP/mavvix-browser-qa/node_modules/playwright" node_modules/playwright
+      - run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Run local browser QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 4178 > /tmp/campaign-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4178/robots.txt >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4178/robots.txt >/dev/null
+          SITE_AUDIT_ORIGIN=http://127.0.0.1:4178 node scripts/campaign-browser-audit.mjs
+      - name: Verify real local form intake and retry
+        run: node scripts/campaign-browser-intake.mjs
+      - name: Upload campaign screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-browser-screenshots
+          path: artifacts/campaign-qa/
+          if-no-files-found: warn
+          retention-days: 7
+
+  production-dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify committed production lockfile
+        run: npm audit --omit=dev --audit-level=low

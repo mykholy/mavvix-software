@@ -43,3 +43,31 @@ export const partnerLeadSchema = z.object({
   attribution: leadAttributionSchema,
 });
 export type PartnerLeadInput = z.infer<typeof partnerLeadSchema>;
+
+/** Public intake contexts are for validation/routing, not authorization. Keep the persisted
+ * contact contract unchanged for legacy storage and Laravel control API compatibility. */
+export const growthContextSchema = z.discriminatedUnion("kind", [
+  z.object({kind:z.literal("campaign"),sector:z.enum(["home-care","travel","construction"]),company:z.string().trim().min(2).max(120),role:z.enum(["owner","decision-maker","researcher"])}),
+  z.object({kind:z.literal("referral"),region:z.string().trim().min(2).max(100),experience:z.string().trim().min(2).max(120),role:z.string().trim().min(2).max(120),network:z.string().trim().min(10).max(900),consent:z.literal(true)}),
+]);
+export type GrowthContext = z.infer<typeof growthContextSchema>;
+export function prepareGrowthContact(input: ContactLeadInput, raw:unknown, refererPath = ""): ContactLeadInput | null {
+  // First-touch attribution can belong to an earlier page; use the current referer only.
+  const page=refererPath;
+  const referral=input.requestedService==="Referral partner application"||input.businessType==="Referral partner"||/\/referral-partners(?:\/|$)/.test(page);
+  const campaign=/\/campaigns\//.test(page);
+  if(raw===undefined&&!referral&&!campaign)return input;
+  const parsed=growthContextSchema.safeParse(raw);
+  if(!parsed.success)return null;
+  const context=parsed.data;
+  if(referral&&context.kind!=="referral"||campaign&&context.kind!=="campaign")return null;
+  if(context.kind==="campaign"){
+    if(!input.businessType.trim()||!input.budget.trim()||!input.startTime.trim())return null;
+    if(campaign&&!page.endsWith("/"+context.sector)&&!page.endsWith("/"+context.sector+"/"))return null;
+    const description=["CAMPAIGN: "+context.sector,"Company: "+context.company.replace(/[\r\n]+/g," "),"Decision role: "+context.role,"",input.description].join("\n");
+    if(description.length>3000)return null;
+    return {...input,description,attribution:{...input.attribution,landingPage:"/"+input.locale+"/campaigns/"+context.sector}};
+  }
+  const description=["REFERRAL_PARTNER_APPLICATION","Region: "+context.region,"Experience: "+context.experience,"Role: "+context.role,"Network: "+context.network,"Commission-only cooperation acknowledged."].join("\n");
+  return {...input,businessType:"Referral partner",requestedService:"Referral partner application",description,attribution:{...input.attribution,landingPage:"/"+input.locale+"/referral-partners"}};
+}

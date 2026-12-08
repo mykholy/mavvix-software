@@ -13,6 +13,8 @@ import { siteConfig } from "@/lib/site";
 type ContactFormProps = {
   locale: Locale;
   initialService?: string;
+  requireQualification?: boolean;
+  campaignSector?: "home-care" | "travel" | "construction";
 };
 
 type FormState = "idle" | "sending" | "success" | "error" | "handoff";
@@ -46,17 +48,20 @@ function createInitialLead(locale: Locale, initialService = ""): LeadState {
   };
 }
 
-export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
+export function ContactForm({ locale, initialService = "", requireQualification = false, campaignSector }: ContactFormProps) {
   const dict = getDictionary(locale);
   const [lead, setLead] = useState<LeadState>(() => createInitialLead(locale, initialService));
   const [state, setState] = useState<FormState>("idle");
   const [error, setError] = useState("");
   const requestIdRef = useRef("");
+  const submittingRef = useRef(false);
   const previousPayloadRef = useRef("");
   const [requestId, setRequestId] = useState("");
   const [checking, setChecking] = useState(true);
   const [fax, setFax] = useState("");
-  const message = useMemo(() => buildLeadMessage(locale, lead), [lead, locale]);
+  const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
+  const message = useMemo(() => [buildLeadMessage(locale, lead), ...(campaignSector ? ["Campaign: "+campaignSector, "Company: "+company, "Decision role: "+role] : [])].join("\n"), [lead, locale, campaignSector, company, role]);
   const whatsappHref = createWhatsAppHref(message);
   const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(locale === "ar" ? "استفسار من موقع مافكس" : "Mavvix website inquiry")}&body=${encodeURIComponent(message)}`;
   const [leadApiEnabled, setLeadApiEnabled] = useState(false);
@@ -78,8 +83,13 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (checking || state === "sending" || state === "success") return;
+    if (checking || submittingRef.current || state === "sending" || state === "success") return;
     setError("");
+    if (requireQualification && (!lead.businessType.trim() || !lead.budget || !lead.startTime || company.trim().length < 2 || !role || !campaignSector)) {
+      setState("error");
+      setError(locale === "ar" ? "حدد اسم الشركة ونشاطها ودورك والميزانية وموعد التنفيذ." : "Please specify your company, role, business, budget and timeline.");
+      return;
+    }
 
     const payload: ContactLeadInput = {
       ...lead,
@@ -110,15 +120,17 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       return;
     }
 
+    submittingRef.current = true;
     setState("sending");
 
     try {
-      const serialized = JSON.stringify(parsed.data);
+      const submission = {...parsed.data, ...(campaignSector ? {growthContext:{kind:"campaign",sector:campaignSector,company,role}} : {})};
+      const serialized = JSON.stringify(submission);
       if (!requestIdRef.current || previousPayloadRef.current !== serialized) { requestIdRef.current = crypto.randomUUID(); previousPayloadRef.current = serialized; }
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": requestIdRef.current },
-        body: JSON.stringify({ ...parsed.data, fax }),
+        body: JSON.stringify({ ...submission, fax }),
         signal: AbortSignal.timeout(15000),
       });
 
@@ -139,29 +151,33 @@ export function ContactForm({ locale, initialService = "" }: ContactFormProps) {
       trackEvent("lead_submit_error", { locale, requestedService: lead.requestedService });
       setState("error");
       setError(dict.common.submissionError);
+    } finally {
+      submittingRef.current = false;
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} data-clarity-mask="true" className="brand-card p-6 sm:p-8">
+    <form onSubmit={handleSubmit} data-clarity-mask="true" className="brand-card min-w-0 p-4 sm:p-8">
       <h2 className="text-2xl font-black">{dict.contact.formTitle}</h2>
+      {requireQualification ? <p className="mt-2 text-sm leading-7 text-[var(--ui-muted)]">{locale==="ar"?"عرّفنا على مشروعك علشان نقدر نقترح نطاق وتكلفة مناسبين. إرسال الطلب لا يعني التزامك بالدفع.":"Tell us about your project so we can propose a suitable scope and price. Submitting does not commit you to payment."}</p>:null}
       <div hidden aria-hidden="true"><label>Fax<input name="fax" value={fax} onChange={e => setFax(e.target.value)} tabIndex={-1} autoComplete="off" /></label></div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Field label={dict.contact.name}><input className="form-field" name="name" autoComplete="name" required value={lead.name} onChange={e => updateLead(setLead, "name", e.target.value)} /></Field>
-        <Field label={dict.contact.phone}><input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={lead.phone} onChange={e => updateLead(setLead, "phone", e.target.value)} /></Field>
-        <Field label={dict.contact.requestedService}><Select value={lead.requestedService} options={dict.contact.options.service} onChange={value => updateLead(setLead, "requestedService", value)} /></Field>
-        <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
-        <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
+        <Field label={dict.contact.name}><input className="form-field" name="name" autoComplete="name" required minLength={2} maxLength={100} value={lead.name} onChange={e => updateLead(setLead, "name", e.target.value)} /></Field>
+        <Field label={dict.contact.phone}><input className="form-field" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required minLength={6} maxLength={32} value={lead.phone} onChange={e => updateLead(setLead, "phone", e.target.value)} /></Field>
+        <Field label={dict.contact.requestedService}><Select name="requestedService" label={dict.contact.requestedService} value={lead.requestedService} options={dict.contact.options.service} onChange={value => updateLead(setLead, "requestedService", value)} /></Field>
+        <Field label={dict.contact.email}><input className="form-field" name="email" type="email" autoComplete="email" dir="ltr" maxLength={150} required={prefersEmail} value={lead.email} onChange={e => updateLead(setLead, "email", e.target.value)} /></Field>
+        <div className="md:col-span-2"><Field label={dict.contact.description}><textarea className="form-field min-h-32 resize-y" required minLength={10} maxLength={requireQualification ? 2700 : 3000} value={lead.description} onChange={e => updateLead(setLead, "description", e.target.value)} /></Field></div>
       </div>
-      <details className="mt-5 rounded-xl border border-[var(--card-border)] p-4">
-        <summary className="cursor-pointer font-bold">{locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)"}</summary>
+      <details open={requireQualification || undefined} className="mt-5 rounded-xl border border-[var(--card-border)] p-4" onToggle={event=>{if(requireQualification&&!event.currentTarget.open)event.currentTarget.open=true;}}>
+        <summary className={requireQualification?"font-bold cursor-default":"cursor-pointer font-bold"} onClick={event=>{if(requireQualification)event.preventDefault();}}>{requireQualification ? (locale === "ar" ? "بيانات تأهيل المشروع (مطلوبة)" : "Project qualification (required)") : (locale === "ar" ? "تفاصيل إضافية (اختياري)" : "Additional details (optional)")}</summary>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <Field label={dict.contact.businessType}><input className="form-field" value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
-          <Field label={dict.contact.budget}><Select required={false} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
-          <Field label={dict.contact.currentLink}><input className="form-field" value={lead.currentLink} onChange={e => updateLead(setLead, "currentLink", e.target.value)} /></Field>
-          <Field label={dict.contact.contentReady}><Select required={false} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
-          <Field label={dict.contact.startTime}><Select required={false} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
-          <Field label={dict.contact.preferredContact}><Select required={false} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
+          {requireQualification ? <><Field label={locale === "ar" ? "اسم الشركة" : "Company name"}><input className="form-field" autoComplete="organization" required minLength={2} maxLength={120} value={company} onChange={e=>setCompany(e.target.value)} /></Field><Field label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"}><select className="form-field" name="role" aria-label={locale === "ar" ? "دورك في اتخاذ القرار" : "Decision-making role"} required value={role} onChange={e=>setRole(e.target.value)}><option value="">{locale==="ar"?"اختر":"Choose"}</option><option value="owner">{locale==="ar"?"صاحب الشركة":"Owner"}</option><option value="decision-maker">{locale==="ar"?"مسؤول عن القرار":"Decision-maker"}</option><option value="researcher">{locale==="ar"?"أجمع معلومات":"Researching options"}</option></select></Field></> : null}
+          <Field label={dict.contact.businessType}><input className="form-field" name="businessType" aria-label={dict.contact.businessType} required={requireQualification} maxLength={140} value={lead.businessType} onChange={e => updateLead(setLead, "businessType", e.target.value)} /></Field>
+          <Field label={dict.contact.budget}><Select required={requireQualification} name="budget" label={dict.contact.budget} value={lead.budget} options={dict.contact.options.budget} onChange={value => updateLead(setLead, "budget", value)} /></Field>
+          <Field label={dict.contact.currentLink}><input className="form-field" maxLength={300} value={lead.currentLink} onChange={e => updateLead(setLead, "currentLink", e.target.value)} /></Field>
+          <Field label={dict.contact.contentReady}><Select required={false} name="contentReady" label={dict.contact.contentReady} value={lead.contentReady} options={dict.contact.options.content} onChange={value => updateLead(setLead, "contentReady", value)} /></Field>
+          <Field label={dict.contact.startTime}><Select required={requireQualification} name="startTime" label={dict.contact.startTime} value={lead.startTime} options={dict.contact.options.start} onChange={value => updateLead(setLead, "startTime", value)} /></Field>
+          <Field label={dict.contact.preferredContact}><Select required={false} name="preferredContact" label={dict.contact.preferredContact} value={lead.preferredContact} options={dict.contact.options.contact} onChange={value => updateLead(setLead, "preferredContact", value)} /></Field>
         </div>
       </details>
       <p className="mt-4 text-xs leading-6 text-[var(--ui-muted)]">{locale === "ar" ? "نستخدم بياناتك للرد على طلبك ومتابعته. لا تكتب كلمات مرور أو بيانات حساسة." : "We use your details to respond to and follow up on your enquiry. Do not include passwords or sensitive information."}</p>
@@ -255,14 +271,18 @@ function Select({
   options,
   onChange,
   required = true,
+  name,
+  label,
 }: {
+  name: string;
+  label: string;
   value: string;
   options: string[];
   required?: boolean;
   onChange: (value: string) => void;
 }) {
   return (
-    <select className="form-field" required={required} value={value} onChange={(event) => onChange(event.target.value)}>
+    <select className="form-field" name={name} aria-label={label} required={required} value={value} onChange={(event) => onChange(event.target.value)}>
       <option value="">
         -
       </option>
