@@ -30,7 +30,7 @@ try{
    const pipeline=page.locator('[aria-label="مسار الفرص"]');
    assert.equal(await pipeline.locator("section").count(),5);
    const status=pipeline.getByRole("combobox",{name:"حالة طلب Fixture Customer",exact:true});
-   const next=width===320?"qualified":"contacted";
+   const next=await status.inputValue()==="qualified"?"contacted":"qualified";
    await status.selectOption(next);
    await page.getByText("تم تحديث حالة الطلب.",{exact:true}).waitFor();
    await page.getByRole("button",{name:"بطاقات",exact:true}).click();
