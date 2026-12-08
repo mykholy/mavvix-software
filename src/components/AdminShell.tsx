@@ -18,13 +18,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const drawerRef=useRef<HTMLElement>(null);
   const menuButtonRef=useRef<HTMLButtonElement>(null);
   const closeRef=useRef<HTMLButtonElement>(null);
+  const wasOpen=useRef(false);
   useEffect(()=>{
-    if(!menu)return;
+    if(!menu){
+      if(!wasOpen.current)return;
+      wasOpen.current=false;
+      const frame=requestAnimationFrame(()=>{if(!window.matchMedia("(min-width:1024px)").matches)menuButtonRef.current?.focus({preventScroll:true});});
+      return()=>cancelAnimationFrame(frame);
+    }
+    wasOpen.current=true;
     const desktop=window.matchMedia("(min-width:1024px)");
     if(desktop.matches){setMenu(false);return;}
     const previousOverflow=document.body.style.overflow;
     document.body.style.overflow="hidden";
-    closeRef.current?.focus();
+    const frame=requestAnimationFrame(()=>closeRef.current?.focus({preventScroll:true}));
     function onKey(event:KeyboardEvent){
       if(event.key==="Escape"){event.preventDefault();setMenu(false);return;}
       if(event.key!=="Tab")return;
@@ -36,7 +43,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
     const onResize=()=>{if(desktop.matches)setMenu(false);};
     desktop.addEventListener("change",onResize);document.addEventListener("keydown",onKey);
-    return()=>{desktop.removeEventListener("change",onResize);document.removeEventListener("keydown",onKey);document.body.style.overflow=previousOverflow;if(!desktop.matches)menuButtonRef.current?.focus();};
+    return()=>{cancelAnimationFrame(frame);desktop.removeEventListener("change",onResize);document.removeEventListener("keydown",onKey);document.body.style.overflow=previousOverflow;};
   },[menu]);
   async function signOut() {
     try {
@@ -46,7 +53,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     } catch { setError("تعذر تسجيل الخروج، حاول مرة أخرى."); }
   }
   return <div className="min-h-dvh bg-[#f4f7fb] text-[#11213a]">
-    <aside ref={drawerRef} id="admin-navigation" role={menu?"dialog":undefined} aria-modal={menu||undefined} aria-label={menu?"قائمة الإدارة":undefined} className={"fixed inset-y-0 right-0 z-50 w-[min(280px,calc(100vw-32px))] lg:w-[264px] border-l border-white/10 bg-[#091a34] text-white transition-transform duration-200 lg:translate-x-0 " + (menu ? "visible translate-x-0" : "invisible translate-x-full lg:visible")}>
+    <aside ref={drawerRef} id="admin-navigation" role={menu?"dialog":undefined} aria-modal={menu||undefined} aria-label={menu?"قائمة الإدارة":undefined} className={"fixed inset-y-0 right-0 z-50 w-[min(280px,calc(100vw-32px))] lg:w-[264px] border-l border-white/10 bg-[#091a34] text-white transition-transform duration-200 motion-reduce:transition-none lg:translate-x-0 " + (menu ? "visible translate-x-0" : "invisible translate-x-full lg:visible")}>
       <div className="flex h-full min-h-0 flex-col overflow-y-auto p-5">
         <div className="flex items-center justify-between border-b border-white/10 px-2 pb-7 pt-3">
           <Link href="/admin/dashboard" onClick={()=>setMenu(false)} className="min-w-0">
