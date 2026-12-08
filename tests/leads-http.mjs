@@ -52,6 +52,10 @@ try {
   result=await r.json();assert.equal(result.data.length,3);
   assert.ok(result.data.some(x=>x.data.description.includes('CAMPAIGN: home-care')&&x.data.description.includes('Company: Fixture Business')));
   assert.ok(result.data.some(x=>x.data.requestedService==='Referral partner application'&&x.data.description.startsWith('REFERRAL_PARTNER_APPLICATION')));
+  r=await fetch(base+'/api/admin/insights?days=7',{headers:{Cookie:cookie}});assert.equal(r.status,200);
+  const insight=(await r.json()).leads.data;assert.deepEqual(insight.kindCounts,{customer:2,referral:1,agency:0});
+  assert.equal(insight.customerStatuses.new,1);assert.equal(insight.customerStatuses.qualified,1);
+  assert.ok(!insight.customerServices.some(x=>x.name==='Referral partner application'));
   r=await fetch(base+'/api/admin/leads?kind=referral',{headers:{Cookie:cookie}});assert.equal(r.status,200);
   result=await r.json();assert.equal(result.data.length,1);assert.equal(result.data[0].data.requestedService,'Referral partner application');
   r=await fetch(base+'/api/admin/leads?kind=customer',{headers:{Cookie:cookie}});assert.equal(r.status,200);assert.equal((await r.json()).data.length,2);
