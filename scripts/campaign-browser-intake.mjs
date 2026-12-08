@@ -28,9 +28,10 @@ try {
    await page.addInitScript(()=>{localStorage.setItem("mavvix-analytics-consent-v1","rejected");});
    // External network and all non-local submissions are blocked.
    await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-   const keys=[];let receipt="";
+   const keys=[];let receipt="",routeError="";
    await page.route("**/api/leads",async route=>{
     if(route.request().method()!=="POST"){await route.continue();return;}
+    try {
     keys.push(route.request().headers()["idempotency-key"]);
     const response=await route.fetch();
     if(keys.length===1){
@@ -43,12 +44,14 @@ try {
      assert.equal((await response.json()).requestId,receipt);
      await route.fulfill({response});
     }
+    }catch(error){routeError=String(error);await route.fulfill({status:500,json:{ok:false}});}
    });
    const url=base+"/"+locale+"/"+(kind==="campaign"?"campaigns/home-care":"referral-partners")+"?utm_source=qa-fixture&utm_campaign=browser-intake";
    await page.goto(url,{waitUntil:"domcontentloaded"});
    const form=page.locator(kind==="campaign"?"#request form":"#apply form");
    if(kind==="campaign"){
     await form.locator('input[name="name"]').fill("Fixture Customer");
+    await form.locator('select[name="requestedService"]').selectOption({index:1});
     await form.locator('input[name="phone"]').fill("0000000000");
     await form.locator("textarea").fill("Disposable test request for a business website.");
     await form.locator('input[autocomplete="organization"]').fill("Fixture Company");
@@ -68,8 +71,12 @@ try {
     await form.locator('input[name="consent"]').check();
    }
    const submit=form.locator('button[type="submit"]');
+   await page.waitForFunction(()=>{const s=document.querySelector('main form button[type="submit"]');return s&&!s.disabled;});
+   assert.deepEqual(await form.evaluate(f=>Array.from(f.querySelectorAll(":invalid")).map(el=>el.name||el.tagName)),[],"All fixture controls must be valid");
    await submit.click();
-   await form.locator('[role="alert"]').waitFor({state:"visible"});
+   try{await form.locator('[role="alert"]').waitFor({state:"visible"});}catch(e){throw Error("Expected simulated receipt failure; POST attempts="+keys.length+"; route="+routeError+"; "+String(e));}
+   assert.equal(routeError,"","Local fixture must return expected response");
+   assert.equal(keys.length,1);
    assert.equal(await form.locator('[role="status"]').count(),0);
    const event=kind==="campaign"?"generate_lead":"referral_application_success";
    const countEvent=()=>page.evaluate(name=>(window.dataLayer||[]).filter(x=>x?.event===name).length,event);
@@ -77,7 +84,7 @@ try {
    await submit.click();
    await form.locator('[role="status"]').waitFor({state:"visible"});
    assert.ok((await form.locator('[role="status"]').innerText()).includes(receipt));
-   assert.equal(keys.length,2);assert.equal(keys[0],keys[1]);
+   assert.equal(routeError,"");assert.equal(keys.length,2);assert.equal(keys[0],keys[1]);
    assert.equal(await countEvent(),1);
    if(kind==="referral")assert.equal(await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x?.event==="generate_lead").length),0);
    console.log("PASS browser intake, retry, receipt and conversion "+locale+" "+kind);
