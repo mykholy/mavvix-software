@@ -45,7 +45,11 @@ jobs:
           SESSION_SECRET: fixture-only-local-preview-secret-2026
         run: |
           mkdir -p "$DATA_DIR"
+          if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
           npm ci
+          mkdir -p ../artifacts/seeded-projects/${{ matrix.key }}
+          cp package-lock.json ../artifacts/seeded-projects/${{ matrix.key }}/resolved-package-lock.json
+          sha256sum package-lock.json
           npm run seed
           if [ "${{ matrix.key }}" = nursing ]; then npm run seed:media; fi
           npm run build
