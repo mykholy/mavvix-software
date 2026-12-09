@@ -56,8 +56,8 @@ try {
     await explorer.locator("[data-portfolio-reset]").click();
     await explorer.locator("[data-portfolio-count='6']").waitFor();
     await explorer.locator("[data-portfolio-search]").fill(locale==="ar"?"واتساب":"WhatsApp");
-    await explorer.locator("[data-portfolio-count]").waitFor();
-    assert.ok(await explorer.locator("[data-portfolio-results] article").count()>0);
+    await explorer.locator("[data-portfolio-count='3']").waitFor();
+    assert.equal(await explorer.locator("[data-portfolio-results] article").count(),3);
     await explorer.locator("[data-portfolio-reset]").click();
     await explorer.locator("[data-portfolio-count='6']").waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Portfolio filter overflow");
