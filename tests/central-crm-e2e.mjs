@@ -26,7 +26,7 @@ function bootBackend(){return start("php",["artisan","serve","--host=127.0.0.1",
 async function management(path,method="GET",data,token=manage){return fetch(api+"/api/v1/"+path,{method,headers:{Authorization:"Bearer "+token,Accept:"application/json","Content-Type":"application/json"},...(data?{body:JSON.stringify(data)}:{})});}
 async function send(payload,key=randomUUID(),origin=web){return fetch(web+"/api/leads",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json","Idempotency-Key":key},body:JSON.stringify(payload)});}
 try{
- const verify=spawnSync("php",["-r",`require 'vendor/autoload.php'; $app=require 'bootstrap/app.php'; $app->make(Illuminate\\\\Contracts\\\\Console\\\\Kernel::class)->bootstrap(); if (!$app->environment('testing') || config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== getenv('DB_DATABASE') || config('database.connections.sqlite.url')) exit(1);`],{cwd:backend,env:phpEnv,encoding:"utf8"});
+ const verify=spawnSync("php",["-r",String.raw`require 'vendor/autoload.php'; $app=require 'bootstrap/app.php'; $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap(); if (!$app->environment('testing') || config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== getenv('DB_DATABASE') || config('database.connections.sqlite.url')) exit(1);`],{cwd:backend,env:phpEnv,encoding:"utf8"});
  assert.equal(verify.status,0,"Refusing to migrate: isolated database configuration not verified");
  const migration=spawnSync("php",["artisan","migrate","--force"],{cwd:backend,env:phpEnv,encoding:"utf8"});assert.equal(migration.status,0,"Isolated migration failed");
  let php=bootBackend();assert.equal((await ready(api+"/api/v1/health")).ok,true);
