@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         repository: [website, backend]
+        scope: [history, current-tree]
     steps:
       - uses: actions/checkout@v4
         if: matrix.repository == 'website'
@@ -32,10 +33,15 @@ jobs:
         run: |
           set -euo pipefail
           docker pull ghcr.io/gitleaks/gitleaks:v8.24.3
+          if [ "${{ matrix.scope }}" = history ]; then
+            scan_args=(git /repo --log-opts=--all)
+          else
+            scan_args=(dir /repo)
+          fi
           # Never print findings, matches, commit messages, or upload reports to public CI.
           mkdir -m 700 "$RUNNER_TEMP/private-scan"
           set +e
-          docker run --rm --network none --read-only -v "$RUNNER_TEMP/private-scan:/results:rw" -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --exit-code 42 --no-banner --report-format json --report-path /results/findings.json > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
+          docker run --rm --network none --read-only -v "$RUNNER_TEMP/private-scan:/results:rw" -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 "${scan_args[@]}" --redact=100 --exit-code 42 --no-banner --report-format json --report-path /results/findings.json > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
           result=$?
           set -e
           if [ "$result" = 42 ]; then
@@ -44,7 +50,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/private-scan"
           rm -f "$RUNNER_TEMP/gitleaks-private-output"
           case "$result" in
-            0) echo "PASS: no pattern matches in fetched Git refs";;
+            0) echo "PASS: no pattern matches in selected scan scope";;
             42) echo "::error::Potential secret detected. Run a private local investigation and rotate affected credentials before release."; exit 1;;
             *) echo "::error::Scanner execution failed; security status unknown."; exit 1;;
           esac
