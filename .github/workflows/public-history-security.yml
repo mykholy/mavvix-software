@@ -33,10 +33,15 @@ jobs:
           set -euo pipefail
           docker pull ghcr.io/gitleaks/gitleaks:v8.24.3
           # Never print findings, matches, commit messages, or upload reports to public CI.
+          mkdir -m 700 "$RUNNER_TEMP/private-scan"
           set +e
-          docker run --rm --network none --read-only -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --exit-code 42 --no-banner > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
+          docker run --rm --network none --read-only -v "$RUNNER_TEMP/private-scan:/results:rw" -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --exit-code 42 --no-banner --report-format json --report-path /results/findings.json > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
           result=$?
           set -e
+          if [ "$result" = 42 ]; then
+            python3 -c 'import json,sys,collections,re; rows=json.load(open(sys.argv[1])); counts=collections.Counter(x.get("RuleID","unknown") if re.fullmatch(r"[a-zA-Z0-9_-]{1,80}",x.get("RuleID","")) else "unknown" for x in rows); print("Detection counts by scanner rule:",json.dumps(counts,sort_keys=True))' "$RUNNER_TEMP/private-scan/findings.json"
+          fi
+          rm -rf "$RUNNER_TEMP/private-scan"
           rm -f "$RUNNER_TEMP/gitleaks-private-output"
           case "$result" in
             0) echo "PASS: no pattern matches in fetched Git refs";;
