@@ -1,6 +1,14 @@
 name: Central CRM integration (isolated)
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tests/central-crm-e2e.mjs'
+      - 'tests/fixtures/central-crm-loopback.mjs'
+      - 'src/app/api/leads/**'
+      - 'src/lib/leads/**'
+      - 'src/lib/validation.ts'
+      - '.github/workflows/central-crm-e2e.yml'
 permissions:
   contents: read
 jobs:
@@ -11,19 +19,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Require explicitly scoped repository read access
-        env:
-          BACKEND_READ_TOKEN: ${{ secrets.MAVVIX_BACKEND_READ_TOKEN }}
-        run: |
-          if [ -z "$BACKEND_READ_TOKEN" ]; then
-            echo "::error::Configure a read-only token scoped to mavvix-backend before running the integration test."
-            exit 1
-          fi
       - uses: actions/checkout@v4
         with:
           repository: mykholy/mavvix-backend
           ref: e42cc3aeccb3bfa2df86d9317330afe4b6d24d9d
-          token: ${{ secrets.MAVVIX_BACKEND_READ_TOKEN }}
           path: _central-backend
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
