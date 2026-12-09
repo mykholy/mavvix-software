@@ -1,0 +1,5 @@
+# Release verification
+
+Run `node --test tests/central-release.test.mjs` for isolated contract tests. On an authorized operator network run `EXPECTED_COMMIT=<full-main-sha> node scripts/verify-central-release.mjs` (replace the placeholder). This checks website release identity, intake capability and central CRM public health independently using GET only. An access-denied result means the execution network cannot verify the endpoint; do not disable or bypass protections. A healthy CRM does not prove active website provider, authenticated persistence or email delivery.
+
+Before cutover: review security findings privately, rotate any genuine exposed credentials, run Laravel's `mavvix:release-preflight` on the intended host, complete isolated staging acceptance, verify backups and reconcile existing leads. Record the deployed website revision and independently verify the deployed backend revision via the deployment system. Only then authorize provider changes and paid traffic. Never paste production keys, configuration dumps or customer records in public logs.
