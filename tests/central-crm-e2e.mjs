@@ -10,12 +10,14 @@ import {once} from "node:events";
 assert.ok(process.env.MAVVIX_BACKEND_CHECKOUT,"Explicit local Laravel checkout required");
 const backend=resolve(process.env.MAVVIX_BACKEND_CHECKOUT);
 assert.ok(existsSync(join(backend,"vendor/autoload.php")),"Install locked backend dependencies first");
+assert.ok(!existsSync(join(backend,".env")),"Use a disposable checkout without .env");
+assert.ok(!existsSync(join(backend,"bootstrap/cache/config.php")),"Remove cached configuration in disposable checkout");
 const dir=mkdtempSync(join(tmpdir(),"mavvix-central-fixture-"));
 const db=join(dir,"crm.sqlite");writeFileSync(db,"");
 const web="http://127.0.0.1:4185",api="http://127.0.0.1:4186";
 const ingest=randomBytes(32).toString("hex"),manage=randomBytes(32).toString("hex");
 const hash=v=>createHash("sha256").update(v).digest("hex");
-const phpEnv={...process.env,APP_ENV:"testing",APP_DEBUG:"false",APP_KEY:"base64:"+randomBytes(32).toString("base64"),APP_URL:api,DB_CONNECTION:"sqlite",DB_DATABASE:db,DB_URL:"",SESSION_DRIVER:"array",CACHE_STORE:"array",QUEUE_CONNECTION:"sync",MAVVIX_INGEST_TOKEN_SHA256:hash(ingest),MAVVIX_MANAGEMENT_TOKEN_SHA256:hash(manage),MAVVIX_SITE_ORIGIN:web};
+const phpEnv={...process.env,APP_ENV:"testing",APP_DEBUG:"false",APP_CONFIG_CACHE:join(dir,"config.php"),APP_KEY:"base64:"+randomBytes(32).toString("base64"),APP_URL:api,DB_CONNECTION:"sqlite",DB_DATABASE:db,DB_URL:"",SESSION_DRIVER:"array",CACHE_STORE:"array",QUEUE_CONNECTION:"sync",MAVVIX_INGEST_TOKEN_SHA256:hash(ingest),MAVVIX_MANAGEMENT_TOKEN_SHA256:hash(manage),MAVVIX_SITE_ORIGIN:web};
 const children=[];
 function start(command,args,options){const child=spawn(command,args,{...options,stdio:["ignore","ignore","ignore"]});children.push(child);return child;}
 async function stop(child){if(child.exitCode!==null||child.signalCode!==null)return;const exited=once(child,"exit");child.kill("SIGTERM");await exited;}
@@ -24,6 +26,8 @@ function bootBackend(){return start("php",["artisan","serve","--host=127.0.0.1",
 async function management(path,method="GET",data,token=manage){return fetch(api+"/api/v1/"+path,{method,headers:{Authorization:"Bearer "+token,Accept:"application/json","Content-Type":"application/json"},...(data?{body:JSON.stringify(data)}:{})});}
 async function send(payload,key=randomUUID(),origin=web){return fetch(web+"/api/leads",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json","Idempotency-Key":key},body:JSON.stringify(payload)});}
 try{
+ const verify=spawnSync("php",["-r",`require 'vendor/autoload.php'; $app=require 'bootstrap/app.php'; $app->make(Illuminate\\\\Contracts\\\\Console\\\\Kernel::class)->bootstrap(); if (!$app->environment('testing') || config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== getenv('DB_DATABASE') || config('database.connections.sqlite.url')) exit(1);`],{cwd:backend,env:phpEnv,encoding:"utf8"});
+ assert.equal(verify.status,0,"Refusing to migrate: isolated database configuration not verified");
  const migration=spawnSync("php",["artisan","migrate","--force"],{cwd:backend,env:phpEnv,encoding:"utf8"});assert.equal(migration.status,0,"Isolated migration failed");
  let php=bootBackend();assert.equal((await ready(api+"/api/v1/health")).ok,true);
  start(process.execPath,["--import",resolve("tests/fixtures/central-crm-loopback.mjs"),"node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port","4185"],{env:{...process.env,NODE_ENV:"production",NEXT_PUBLIC_SITE_URL:web,LEADS_STORAGE:"remote_api",LEADS_INTAKE_ENABLED:"true",MAVVIX_CONTROL_URL:"https://dash.mavvix.com",MAVVIX_CONTROL_TOKEN:ingest,LEADS_SESSION_SECRET:randomBytes(32).toString("hex"),LEADS_NOTIFY_RESEND_KEY:"",LEADS_NOTIFY_TO:"",LEADS_NOTIFY_FROM:"",MAVVIX_CRM_FIXTURE:"isolated-loopback"}});
