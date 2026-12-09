@@ -1,0 +1,44 @@
+name: Central CRM integration (isolated)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tests/central-crm-e2e.mjs'
+      - 'tests/fixtures/central-crm-loopback.mjs'
+      - 'src/app/api/leads/**'
+      - 'src/lib/leads/**'
+      - 'src/lib/validation.ts'
+      - '.github/workflows/central-crm-e2e.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: mykholy/mavvix-backend
+          ref: e42cc3aeccb3bfa2df86d9317330afe4b6d24d9d
+          path: _central-backend
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_sqlite, zip, bcmath
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: composer install --working-dir=_central-backend --prefer-dist --no-interaction --no-progress
+      - run: npm ci
+      - run: npm run build
+      - name: Real local integration
+        env:
+          MAVVIX_BACKEND_CHECKOUT: _central-backend
+        run: node tests/central-crm-e2e.mjs
