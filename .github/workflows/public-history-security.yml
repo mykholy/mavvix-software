@@ -1,0 +1,45 @@
+name: Public repository history security
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: [website, backend]
+    steps:
+      - uses: actions/checkout@v4
+        if: matrix.repository == 'website'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.repository == 'backend'
+        with:
+          repository: mykholy/mavvix-backend
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan fetched refs without exposing findings
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull ghcr.io/gitleaks/gitleaks:v8.24.3
+          # Never print findings, matches, commit messages, or upload reports to public CI.
+          set +e
+          docker run --rm --network none --read-only -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git /repo --log-opts="--all" --redact=100 --exit-code 42 --no-banner > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
+          result=$?
+          set -e
+          rm -f "$RUNNER_TEMP/gitleaks-private-output"
+          case "$result" in
+            0) echo "PASS: no pattern matches in fetched Git refs";;
+            42) echo "::error::Potential secret detected. Run a private local investigation and rotate affected credentials before release."; exit 1;;
+            *) echo "::error::Scanner execution failed; security status unknown."; exit 1;;
+          esac
