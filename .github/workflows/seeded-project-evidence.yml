@@ -34,8 +34,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Separate project from website build configuration
+        run: mv _project "$RUNNER_TEMP/mavvix-project-source"
       - name: Build isolated source
-        working-directory: _project
+        working-directory: ${{ runner.temp }}/mavvix-project-source
         env:
           DATA_DIR: ${{ runner.temp }}/mavvix-project-data
           SITE_URL: http://127.0.0.1:4187
@@ -48,8 +50,8 @@ jobs:
           mkdir -p "$DATA_DIR"
           if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
           npm ci
-          mkdir -p ../artifacts/seeded-projects/${{ matrix.key }}
-          cp package-lock.json ../artifacts/seeded-projects/${{ matrix.key }}/resolved-package-lock.json
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/seeded-projects/${{ matrix.key }}"
+          cp package-lock.json "$GITHUB_WORKSPACE/artifacts/seeded-projects/${{ matrix.key }}/resolved-package-lock.json"
           sha256sum package-lock.json
           npm run seed
           if [ "${{ matrix.key }}" = nursing ]; then npm run seed:media; fi
@@ -71,7 +73,7 @@ jobs:
           SESSION_SECRET: fixture-only-local-preview-secret-2026
         run: |
           set -euo pipefail
-          (cd _project && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4187) > "$RUNNER_TEMP/project-preview.log" 2>&1 &
+          (cd "$RUNNER_TEMP/mavvix-project-source" && exec node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4187) > "$RUNNER_TEMP/project-preview.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           node scripts/capture-seeded-projects.mjs "${{ matrix.key }}"
