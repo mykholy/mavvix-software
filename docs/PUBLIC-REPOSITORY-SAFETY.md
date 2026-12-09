@@ -1,0 +1,5 @@
+# Public repository safety gate
+
+The owner changed both Mavvix repositories to public. A public Actions run must never upload secret scan findings, production configuration, customer data, database exports or private client media. This job checks all fetched Git refs using Gitleaks; its output is limited to pass, possible finding or scanner failure. This is not evidence that all historical exposure is absent. Deleted refs, forks, caches, previously shared files and non-pattern personal information may remain outside its scope.
+
+If a potential finding is reported: investigate locally in a private environment, treat actual exposed credentials as compromised, revoke/rotate at the provider first, review access logs, and coordinate history cleanup with repository owners. Do not automatically rewrite shared history or print secrets. Check customer data manually, including old SQL/CSV/JSON exports and artifacts. Review artifact visibility before each run. Keep production credentials solely in the deployment environment. Do not enable paid traffic or switch the lead provider until critical release gates pass.
