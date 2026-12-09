@@ -9,7 +9,11 @@ export const runtime = "nodejs";
 function configured() { return controlApiConfigured() || (process.env.LEADS_INTAKE_ENABLED === "true" && storageConfigured() && adminConfigured()); }
 export async function GET(request: Request) {
   if (!configured()) return json({ enabled: false });
-  if (controlApiConfigured()) return json({ enabled: await controlApiHealth() });
+  if (controlApiConfigured()) {
+    const healthy = await controlApiHealth();
+    const visitorCookie = healthy ? ensureVisitorCookie(request.headers) : null;
+    return json({ enabled: healthy }, 200, visitorCookie ? { "Set-Cookie": visitorCookie } : {});
+  }
   try {
     const healthy = await (await getStore()).health();
     const visitorCookie = healthy ? ensureVisitorCookie(request.headers) : null;
