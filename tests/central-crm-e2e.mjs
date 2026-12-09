@@ -24,14 +24,17 @@ async function stop(child){if(child.exitCode!==null||child.signalCode!==null)ret
 async function ready(url){for(let i=0;i<80;i++){try{const r=await fetch(url,{signal:AbortSignal.timeout(1500)});if(r.ok)return await r.json();}catch{}await sleep(500);}throw Error("Local fixture did not become ready");}
 function bootBackend(){return start("php",["artisan","serve","--host=127.0.0.1","--port=4186","--no-reload"],{cwd:backend,env:phpEnv});}
 async function management(path,method="GET",data,token=manage){return fetch(api+"/api/v1/"+path,{method,headers:{Authorization:"Bearer "+token,Accept:"application/json","Content-Type":"application/json"},...(data?{body:JSON.stringify(data)}:{})});}
-async function send(payload,key=randomUUID(),origin=web){return fetch(web+"/api/leads",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json","Idempotency-Key":key},body:JSON.stringify(payload)});}
+let cookie="";
+async function send(payload,key=randomUUID(),origin=web){return fetch(web+"/api/leads",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json","Idempotency-Key":key,...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(payload)});}
 try{
  const verify=spawnSync("php",["-r",String.raw`require 'vendor/autoload.php'; $app=require 'bootstrap/app.php'; $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap(); if (!$app->environment('testing') || config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== getenv('DB_DATABASE') || config('database.connections.sqlite.url')) exit(1);`],{cwd:backend,env:phpEnv,encoding:"utf8"});
  assert.equal(verify.status,0,"Refusing to migrate: isolated database configuration not verified");
  const migration=spawnSync("php",["artisan","migrate","--force"],{cwd:backend,env:phpEnv,encoding:"utf8"});assert.equal(migration.status,0,"Isolated migration failed");
  let php=bootBackend();assert.equal((await ready(api+"/api/v1/health")).ok,true);
- start(process.execPath,["--import",resolve("tests/fixtures/central-crm-loopback.mjs"),"node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port","4185"],{env:{...process.env,NODE_ENV:"production",NEXT_PUBLIC_SITE_URL:web,LEADS_STORAGE:"remote_api",LEADS_INTAKE_ENABLED:"true",MAVVIX_CONTROL_URL:"https://dash.mavvix.com",MAVVIX_CONTROL_TOKEN:ingest,LEADS_SESSION_SECRET:randomBytes(32).toString("hex"),LEADS_NOTIFY_RESEND_KEY:"",LEADS_NOTIFY_TO:"",LEADS_NOTIFY_FROM:"",MAVVIX_CRM_FIXTURE:"isolated-loopback"}});
+ start(process.execPath,["--import",resolve("tests/fixtures/central-crm-loopback.mjs"),"node_modules/next/dist/bin/next","start","--hostname","127.0.0.1","--port","4185"],{env:{...process.env,NODE_ENV:"production",NEXT_PUBLIC_SITE_URL:web,LEADS_STORAGE:"remote_api",LEADS_INTAKE_ENABLED:"true",MAVVIX_CONTROL_URL:"https://dash.mavvix.com",MAVVIX_CONTROL_TOKEN:ingest,LEADS_SESSION_SECRET:randomBytes(32).toString("hex"),LEADS_TRUSTED_IP_HEADER:"",LEADS_NOTIFY_RESEND_KEY:"",LEADS_NOTIFY_TO:"",LEADS_NOTIFY_FROM:"",MAVVIX_CRM_FIXTURE:"isolated-loopback"}});
  assert.equal((await ready(web+"/api/leads")).enabled,true);
+ const initial=await fetch(web+"/api/leads");const issued=initial.headers.get("set-cookie");assert.ok(issued?.includes("HttpOnly")&&issued.includes("Secure")&&issued.includes("SameSite=Lax"));cookie=issued.split(";")[0];
+ assert.equal((await fetch(web+"/api/leads",{headers:{Cookie:cookie}})).headers.get("set-cookie"),null);
  const contact={locale:"ar",name:"Fixture customer",phone:"0000000000",requestedService:"Website",description:"Synthetic isolated integration test",email:"",businessType:"",budget:"",startTime:""};
  const key=randomUUID();let r=await send(contact,key);assert.equal(r.status,201);const receipt=(await r.json()).requestId;assert.match(receipt,/^MV-/);
  r=await send(contact,key);assert.equal(r.status,200);assert.equal((await r.json()).requestId,receipt);
@@ -49,5 +52,10 @@ try{
  await stop(php);php=bootBackend();await ready(api+"/api/v1/health");
  r=await management("leads/"+receipt);assert.equal(r.status,200);const saved=await r.json();assert.equal(saved.lead.status,"qualified");assert.equal(saved.lead.data.name,contact.name);assert.ok(saved.activities.some(x=>x.action==="status_changed"));
  r=await management("leads?kind=referral");assert.equal(r.status,200);assert.equal((await r.json()).total,1);
- console.log("PASS real Next API to Laravel API, 4 persisted leads, dedupe/conflict, origin protection, segmentation, token separation and restart persistence (SQLite fixture; email delivery excluded)");
+ assert.equal((await send({...contact,name:"Fixture fifth"})).status,201);
+ assert.equal((await send({...contact,name:"Fixture blocked"})).status,429);
+ const fresh=await fetch(web+"/api/leads");const second=fresh.headers.get("set-cookie").split(";")[0];assert.notEqual(second,cookie);cookie=second;
+ assert.equal((await send({...contact,name:"Fixture second visitor"})).status,201);
+ console.log("PASS remote signed visitor isolation: first visitor rate limit and independent second visitor");
+ console.log("PASS real Next API to Laravel API, 4 initial persisted leads plus rate-limit fixtures, dedupe/conflict, origin protection, segmentation, token separation and restart persistence (SQLite fixture; email delivery excluded)");
 }finally{for(const child of children.reverse())await stop(child);rmSync(dir,{recursive:true,force:true});}

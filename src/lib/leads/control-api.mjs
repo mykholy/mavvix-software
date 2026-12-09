@@ -23,6 +23,7 @@ export function controlApiOrigin() {
 export function controlApiConfigured() {
   return process.env.LEADS_STORAGE === "remote_api" &&
     process.env.LEADS_INTAKE_ENABLED === "true" &&
+    (process.env.LEADS_SESSION_SECRET || "").length >= 32 &&
     Boolean(controlApiOrigin());
 }
 
