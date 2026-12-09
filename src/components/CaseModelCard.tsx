@@ -11,7 +11,7 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
  const ar=locale==="ar";
  const visual=portfolioVisuals[model.id];
 
- return <article id={model.id} className="brand-card scroll-mt-32 group flex min-w-0 flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+ return <article id={model.id} className="brand-card scroll-mt-32 group flex min-w-0 flex-col overflow-hidden transition duration-200 motion-safe:hover:-translate-y-1 hover:shadow-xl">
   <div className="relative aspect-[16/10] overflow-hidden bg-slate-200">
    {visual
     ? <Image src={visual.src} alt={visual.alt[locale]} fill sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw" className={(visual.fit==="contain"?"object-contain p-1 sm:p-2":"object-cover")+" transition-transform duration-500 group-hover:scale-[1.035]"} quality={80}/>
@@ -35,10 +35,10 @@ export function CaseModelCard({model,locale}:{model:CaseModel;locale:Locale}) {
    <div className="mt-5 flex flex-wrap gap-2">
     {text(model.servicesUsed,locale).map(service=><span key={service} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--card-border)] bg-[var(--surface-secondary)] px-3 py-1.5 text-xs font-bold text-[var(--ui-muted)]"><Check size={12} className="text-[var(--ui-link)]"/>{service}</span>)}
    </div>
-   <div className="mt-auto border-t border-[var(--card-border)] pt-5">
+   <div className="mt-auto pt-5">
 
     {visual?.source && visual?.photographer?<a href={visual.source} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--ui-link)] hover:underline">{ar?"تصوير: ":"Photography: "}{visual.photographer} · Unsplash</a>:null}
-    <Link href={localizePath(locale,"/contact")} className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[var(--ui-link)] hover:underline">{ar?"اطلب حلًا لنشاطك":"Discuss a solution for your business"}<ArrowUpRight size={16}/></Link>
+    <Link href={localizePath(locale,"/contact")} className="mt-4 flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[var(--card-border)] px-4 py-3 text-sm font-black text-[var(--ui-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">{ar?"اطلب حلًا لنشاطك":"Discuss a solution for your business"}<ArrowUpRight size={16} className="shrink-0" aria-hidden="true"/></Link>
    </div>
   </div>
  </article>;
