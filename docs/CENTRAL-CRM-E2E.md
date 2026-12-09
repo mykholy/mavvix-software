@@ -1,6 +1,6 @@
 # Central CRM integration gate
 
-The two repositories are private. The manual workflow requires MAVVIX_BACKEND_READ_TOKEN with contents-read access limited to mavvix-backend; no production token or secret is needed. Do not make either repository public. No token is stored in source. The backend is pinned to e42cc3aeccb3bfa2df86d9317330afe4b6d24d9d.
+Both repositories are currently public by owner decision. Pull-request CI can check out the pinned backend using default contents-read permission; no cross-repository secret is needed. If visibility changes, use the local procedure below or an explicitly approved scoped read credential. Never expose production environment files, tokens, backups, or customer data. Public Actions logs and artifacts must contain synthetic fixtures only. The backend is pinned to e42cc3aeccb3bfa2df86d9317330afe4b6d24d9d.
 
 For local execution, install locked Composer dependencies in a trusted backend checkout, run npm ci and npm run build in this website repository, then run:
 ```sh
