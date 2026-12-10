@@ -46,6 +46,29 @@ try {
      assert.equal(await gallery.locator(`[data-project-experience="${sector}"] a`).getAttribute("href"),"/"+locale+"/campaigns/"+sector);
     }
     assert.equal(await page.locator("#industry-solutions-title").count(),1);
+    const explorer=page.locator("[data-portfolio-explorer]");
+    await explorer.locator("[data-portfolio-filter=ecommerce]").click();
+    await explorer.locator("[data-portfolio-count='1']").waitFor();
+    assert.equal(await explorer.locator("[data-portfolio-results] article").count(),1);
+    assert.equal(await explorer.locator("[data-portfolio-filter=ecommerce]").getAttribute("aria-pressed"),"true");
+    await explorer.locator("[data-portfolio-search]").fill("zz-no-match-fixture");
+    await explorer.locator("[data-portfolio-empty]").waitFor();
+    await explorer.locator("[data-portfolio-reset]").click();
+    await explorer.locator("[data-portfolio-count='6']").waitFor();
+    await explorer.locator("[data-portfolio-search]").fill(locale==="ar"?"واتساب":"WhatsApp");
+    await explorer.locator("[data-portfolio-count='3']").waitFor();
+    assert.equal(await explorer.locator("[data-portfolio-results] article").count(),3);
+    await explorer.locator("[data-portfolio-reset]").click();
+    await explorer.locator("[data-portfolio-count='6']").waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Portfolio filter overflow");
+    const images=explorer.locator("[data-portfolio-results] article img");
+    assert.equal(await images.count(),6,"All six solution visuals must be present");
+    for(let i=0;i<await images.count();i++){
+     const image=images.nth(i);
+     await image.scrollIntoViewIfNeeded();
+     await image.evaluate(async img=>{await img.decode();});
+     assert.ok(await image.evaluate(img=>img.complete&&img.naturalWidth>0),"Portfolio image did not load");
+    }
    }else{
    const target=page.locator(route.startsWith("campaigns")?"#request":"#apply");
    assert.equal(await target.count(),1);
