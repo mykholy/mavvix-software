@@ -54,27 +54,27 @@ jobs:
             # One-time operator triage: encrypt location metadata only; never include match or secret.
             python3 -c 'import json,sys; rows=json.load(open(sys.argv[1])); json.dump([{k:x.get(k) for k in ("File","StartLine","RuleID","Commit")} for x in rows],open(sys.argv[2],"w"))' "$RUNNER_TEMP/private-scan/findings.json" "$RUNNER_TEMP/private-scan/locations.json"
             cat > "$RUNNER_TEMP/private-scan/recipient.pem" <<'CERT'
-            -----BEGIN CERTIFICATE-----
-            MIIDRTCCAi2gAwIBAgIUUPGn7M4SW7mGA/S+c3qMFAz+IIAwDQYJKoZIhvcNAQEL
-            BQAwMjEwMC4GA1UEAwwnTWF2dml4IG9uZS10aW1lIHJlZGFjdGVkIHNjYW4gcmVj
-            aXBpZW50MB4XDTI2MTIxMDIxMTcxOVoXDTI2MTIxMjIxMTcxOVowMjEwMC4GA1UE
-            AwwnTWF2dml4IG9uZS10aW1lIHJlZGFjdGVkIHNjYW4gcmVjaXBpZW50MIIBIjAN
-            BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5+3Pzpo4NwsMIyPcn2bi4fzfZX8k
-            myFDm8KcOKnrP/nSfkiKIoDnFoxx9hUHma+eOpZbcuoGIE8psaXQ+vrSIT+zYS+k
-            NDSbHnj/XzSpZ4nbEQhIllGzLQ3F+4EjXB/mFM3BYnK7Jx0XEPxEov4/J4OWO6s5
-            A8+AlncNw20wU1P8uAezI5dTBbYo2TbloFic1cTOkPzFtOWhlavNCnj4s4LtdSr4
-            cO4lswFlY5QHslSnMxLeeNm9duLYFpS9pMypL79c5PLywKBJ/xUtoEJypHwD/3lZ
-            UbvSXLLH//0v13f8uC7G2iVsNsaGfPMPIiYW2d9v4DdDGHt4IZHrKjkVkQIDAQAB
-            o1MwUTAdBgNVHQ4EFgQU25dlGXd+VMiOIanUt7sbGY1mTbwwHwYDVR0jBBgwFoAU
-            25dlGXd+VMiOIanUt7sbGY1mTbwwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
-            AQsFAAOCAQEAr6ZmcIsL/i0izvlSsdFTKRCnf9IGcy2VKh5V+OWEtewM2yCAvFlS
-            RlcO8cJNyffuijBYV5Q22TwMDZNTkvK56V2mtbICkmN3XB1phwN+yx8hDywfLckp
-            yMGdvgm+djq9Bs4oA79eEjRkdTHn6P8TVUcavJCW4u14bQvZIBtJvtR/RnTBMq7W
-            003K7vXqaH8+8yaxCCCcFi5Ge4MYWJQMFHzKlheX6IG6zFivpeGnrZ8jrwogIvKR
-            Yp1LmzQ3lJ4gG2H08LS9LRqkCQbTJk1O+QB47kZEUg0WE86shvRAX9oeDYKkdppT
-            1UDRCR0dvpMh0iE+uoIYDVP7/7V3z2wYFQ==
-            -----END CERTIFICATE-----
-            CERT
+          -----BEGIN CERTIFICATE-----
+          MIIDRTCCAi2gAwIBAgIUUPGn7M4SW7mGA/S+c3qMFAz+IIAwDQYJKoZIhvcNAQEL
+          BQAwMjEwMC4GA1UEAwwnTWF2dml4IG9uZS10aW1lIHJlZGFjdGVkIHNjYW4gcmVj
+          aXBpZW50MB4XDTI2MTIxMDIxMTcxOVoXDTI2MTIxMjIxMTcxOVowMjEwMC4GA1UE
+          AwwnTWF2dml4IG9uZS10aW1lIHJlZGFjdGVkIHNjYW4gcmVjaXBpZW50MIIBIjAN
+          BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5+3Pzpo4NwsMIyPcn2bi4fzfZX8k
+          myFDm8KcOKnrP/nSfkiKIoDnFoxx9hUHma+eOpZbcuoGIE8psaXQ+vrSIT+zYS+k
+          NDSbHnj/XzSpZ4nbEQhIllGzLQ3F+4EjXB/mFM3BYnK7Jx0XEPxEov4/J4OWO6s5
+          A8+AlncNw20wU1P8uAezI5dTBbYo2TbloFic1cTOkPzFtOWhlavNCnj4s4LtdSr4
+          cO4lswFlY5QHslSnMxLeeNm9duLYFpS9pMypL79c5PLywKBJ/xUtoEJypHwD/3lZ
+          UbvSXLLH//0v13f8uC7G2iVsNsaGfPMPIiYW2d9v4DdDGHt4IZHrKjkVkQIDAQAB
+          o1MwUTAdBgNVHQ4EFgQU25dlGXd+VMiOIanUt7sbGY1mTbwwHwYDVR0jBBgwFoAU
+          25dlGXd+VMiOIanUt7sbGY1mTbwwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAQEAr6ZmcIsL/i0izvlSsdFTKRCnf9IGcy2VKh5V+OWEtewM2yCAvFlS
+          RlcO8cJNyffuijBYV5Q22TwMDZNTkvK56V2mtbICkmN3XB1phwN+yx8hDywfLckp
+          yMGdvgm+djq9Bs4oA79eEjRkdTHn6P8TVUcavJCW4u14bQvZIBtJvtR/RnTBMq7W
+          003K7vXqaH8+8yaxCCCcFi5Ge4MYWJQMFHzKlheX6IG6zFivpeGnrZ8jrwogIvKR
+          Yp1LmzQ3lJ4gG2H08LS9LRqkCQbTJk1O+QB47kZEUg0WE86shvRAX9oeDYKkdppT
+          1UDRCR0dvpMh0iE+uoIYDVP7/7V3z2wYFQ==
+          -----END CERTIFICATE-----
+          CERT
             openssl cms -encrypt -binary -aes-256-cbc -outform DER -in "$RUNNER_TEMP/private-scan/locations.json" -out "$RUNNER_TEMP/redacted-locations.cms" "$RUNNER_TEMP/private-scan/recipient.pem"
           fi
           rm -rf "$RUNNER_TEMP/private-scan"
