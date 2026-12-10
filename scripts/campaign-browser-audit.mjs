@@ -61,6 +61,14 @@ try {
     await explorer.locator("[data-portfolio-reset]").click();
     await explorer.locator("[data-portfolio-count='6']").waitFor();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Portfolio filter overflow");
+    const images=explorer.locator("[data-portfolio-results] article img");
+    assert.equal(await images.count(),6,"All six solution visuals must be present");
+    for(let i=0;i<await images.count();i++){
+     const image=images.nth(i);
+     await image.scrollIntoViewIfNeeded();
+     await image.evaluate(async img=>{await img.decode();});
+     assert.ok(await image.evaluate(img=>img.complete&&img.naturalWidth>0),"Portfolio image did not load");
+    }
    }else{
    const target=page.locator(route.startsWith("campaigns")?"#request":"#apply");
    assert.equal(await target.count(),1);
