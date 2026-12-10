@@ -10,6 +10,9 @@ globalThis.fetch=async function(input,init){
   const target=new URL(url.pathname,"http://127.0.0.1:4186");
   return originalFetch(target,{...init,redirect:"error"});
  }
+ if(process.env.MAVVIX_NOTIFICATION_FIXTURE==="isolated-sink"&&url.href==="https://api.resend.com/emails"&&init?.method==="POST"){
+  return originalFetch("http://127.0.0.1:4188/emails",{...init,redirect:"error"});
+ }
  if(allowed.has(url.origin))return originalFetch(input,{...init,redirect:"error"});
  throw new Error("External fetch blocked by isolated CRM fixture");
 };

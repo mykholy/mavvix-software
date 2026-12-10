@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: mykholy/mavvix-backend
-          ref: e42cc3aeccb3bfa2df86d9317330afe4b6d24d9d
+          ref: a3f6a305a7e80d7a7eac6d330b54b01b2673502f
           path: _central-backend
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
