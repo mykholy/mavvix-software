@@ -1,0 +1,70 @@
+name: Public repository history security
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        repository: [website, backend]
+        scope: [history, current-tree]
+    steps:
+      - uses: actions/checkout@v4
+        if: matrix.repository == 'website'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.repository == 'backend'
+        with:
+          repository: mykholy/mavvix-backend
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan fetched refs without exposing findings
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull ghcr.io/gitleaks/gitleaks:v8.24.3
+          source_dir="$GITHUB_WORKSPACE"
+          if [ "${{ matrix.scope }}" = history ]; then
+            scan_args=(git /repo --log-opts=--all)
+          else
+            source_dir="$RUNNER_TEMP/current-tracked-tree"
+            mkdir -m 700 "$source_dir"
+            git archive --format=tar HEAD | tar -xf - -C "$source_dir"
+            scan_args=(dir /repo)
+          fi
+          # Never print findings, matches, commit messages, or upload reports to public CI.
+          mkdir -m 700 "$RUNNER_TEMP/private-scan" "$RUNNER_TEMP/reviewed-scan-rules"
+          # Only two individually reviewed historical UUID fixtures; no current-tree suppression.
+          touch "$RUNNER_TEMP/reviewed-scan-rules/.gitleaksignore"
+          if [ "${{ matrix.scope }}" = history ]; then
+            if [ "${{ matrix.repository }}" = website ]; then
+              printf "%s\n" "a9bad715c303257de4b2aad5b694d9136414249c:tests/leads-control-api.test.mjs:generic-api-key:52" > "$RUNNER_TEMP/reviewed-scan-rules/.gitleaksignore"
+            else
+              printf "%s\n" "eef24a18a3e125a6e5f9fe44948d0a4126d7d416:README.md:generic-api-key:42" > "$RUNNER_TEMP/reviewed-scan-rules/.gitleaksignore"
+            fi
+          fi
+          trap 'rm -rf "$RUNNER_TEMP/private-scan" "$RUNNER_TEMP/current-tracked-tree" "$RUNNER_TEMP/reviewed-scan-rules"; rm -f "$RUNNER_TEMP/gitleaks-private-output"' EXIT
+          set +e
+          docker run --rm --network none --read-only -v "$RUNNER_TEMP/private-scan:/results:rw" -v "$source_dir:/repo:ro" -v "$RUNNER_TEMP/reviewed-scan-rules:/rules:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 "${scan_args[@]}" --gitleaks-ignore-path /rules/.gitleaksignore --redact=100 --exit-code 42 --no-banner --report-format json --report-path /results/findings.json > "$RUNNER_TEMP/gitleaks-private-output" 2>&1
+          result=$?
+          set -e
+          if [ "$result" = 42 ]; then
+            python3 -c 'import json,sys,collections,re; rows=json.load(open(sys.argv[1])); counts=collections.Counter(x.get("RuleID","unknown") if re.fullmatch(r"[a-zA-Z0-9_-]{1,80}",x.get("RuleID","")) else "unknown" for x in rows); print("Detection counts by scanner rule:",json.dumps(counts,sort_keys=True))' "$RUNNER_TEMP/private-scan/findings.json"
+          fi
+          rm -rf "$RUNNER_TEMP/private-scan"
+          rm -f "$RUNNER_TEMP/gitleaks-private-output"
+          case "$result" in
+            0) echo "PASS: no pattern matches in selected scan scope";;
+            42) echo "::error::Potential secret detected. Run a private local investigation and rotate affected credentials before release."; exit 1;;
+            *) echo "::error::Scanner execution failed; security status unknown."; exit 1;;
+          esac
