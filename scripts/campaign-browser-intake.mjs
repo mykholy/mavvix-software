@@ -28,11 +28,14 @@ try {
    await page.addInitScript(()=>{localStorage.setItem("mavvix-analytics-consent-v1","rejected");});
    // External network and all non-local submissions are blocked.
    await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-   const keys=[];let receipt="",routeError="";
+   const keys=[];let receipt="",routeError="",readyChecks=0;
    await page.route("**/api/leads",async route=>{
-    if(route.request().method()!=="POST"){await route.continue();return;}
+    if(route.request().method()!=="POST"){readyChecks++;await route.continue();return;}
     try {
     keys.push(route.request().headers()["idempotency-key"]);
+    assert.ok(readyChecks>0,"Visitor readiness GET must precede submission");
+    const headers=await route.request().allHeaders();
+    assert.match(headers.cookie||"",/__Host-mavvix-visitor=/,"Browser must send signed visitor cookie");
     const response=await route.fetch();
     if(keys.length===1){
      assert.equal(response.status(),201);
@@ -90,7 +93,8 @@ try {
    assert.equal(routeError,"");assert.equal(keys.length,2);assert.equal(keys[0],keys[1]);
    assert.equal(await countEvent(),1);
    if(kind==="referral")assert.equal(await page.evaluate(()=>(window.dataLayer||[]).filter(x=>x?.event==="generate_lead").length),0);
-   console.log("PASS browser intake, retry, receipt and conversion "+locale+" "+kind);
+   if(kind==="referral")assert.ok(readyChecks>=2,"Referral retry rechecks intake without changing idempotency key");
+   console.log("PASS browser intake, signed visitor cookie, retry, receipt and conversion "+locale+" "+kind);
   }finally{await ctx.close();}
  }
  const store=openSqlite(dbPath);
