@@ -32,6 +32,9 @@ export function ReferralApplicationForm({locale}:{locale:Locale}) {
   const body=JSON.stringify({...parsed.data,growthContext:context.data,fax:""});
   lock.current=true;setState("sending");
   try {
+   // Establish the signed visitor cookie before the first POST, even on a direct landing page.
+   const readiness=await fetch("/api/leads",{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(7000)});
+   if(!readiness.ok||(await readiness.json()).enabled!==true)throw new Error("intake unavailable");
    if(key.current.body!==body) key.current={body,id:crypto.randomUUID()};
    const res=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":key.current.id},body,signal:AbortSignal.timeout(15000)});
    if(!res.ok) throw new Error("intake unavailable");
